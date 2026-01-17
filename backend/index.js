@@ -1,5 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
+const userRoutes = require("./routes/user");
+
 require("dotenv").config();
 
 const authRoutes = require("./routes/auth");
@@ -14,6 +16,7 @@ mongoose.connect(process.env.MONGO_URI)
 
 // Routes
 app.use("/api/auth", authRoutes);
+app.use("/api/user", userRoutes);
 
 app.get("/", (req, res) => {
   res.send("UniPulse Backend running 🚀");
