@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 const userRoutes = require("./routes/user");
 const timetableRoutes = require("./routes/timetable");
 const attendanceRoutes = require("./routes/attendance");
+const examRoutes = require("./routes/exams");
 
 require("dotenv").config();
 
@@ -21,6 +22,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/user", userRoutes);
 app.use("/api/timetable", timetableRoutes);
 app.use("/api/attendance", attendanceRoutes);
+app.use("/api/exams", examRoutes);
 
 app.get("/", (req, res) => {
   res.send("UniPulse Backend running 🚀");
