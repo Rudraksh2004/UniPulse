@@ -2,16 +2,21 @@ const express = require("express");
 const mongoose = require("mongoose");
 require("dotenv").config();
 
+const authRoutes = require("./routes/auth");
+
 const app = express();
 app.use(express.json());
 
-// MongoDB connection
+// MongoDB
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB connected"))
   .catch(err => console.error("DB error:", err));
 
+// Routes
+app.use("/api/auth", authRoutes);
+
 app.get("/", (req, res) => {
-  res.send("UniPulse Backend + DB running 🚀");
+  res.send("UniPulse Backend running 🚀");
 });
 
 app.listen(5000, () => {
