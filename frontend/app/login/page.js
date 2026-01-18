@@ -18,9 +18,9 @@ export default function LoginPage() {
     const res = await fetch("http://localhost:5000/api/auth/login", {
       method: "POST",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
       },
-      body: JSON.stringify({ email, password })
+      body: JSON.stringify({ email, password }),
     });
 
     const data = await res.json();
@@ -32,6 +32,9 @@ export default function LoginPage() {
 
     // Save token
     localStorage.setItem("token", data.token);
+
+    // ✅ Save user (very important for UI later)
+    localStorage.setItem("user", JSON.stringify(data.user));
 
     // Redirect to dashboard
     router.push("/dashboard");
