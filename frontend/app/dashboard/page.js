@@ -7,7 +7,6 @@ export default function Dashboard() {
   const [token, setToken] = useState(null);
   const [notice, setNotice] = useState(null);
 
-  // Load user + token safely from browser
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
     const storedToken = localStorage.getItem("token");
@@ -16,79 +15,66 @@ export default function Dashboard() {
     if (storedToken) setToken(storedToken);
   }, []);
 
-  // Fetch notices only when token is ready
   useEffect(() => {
     if (!token) return;
 
     const fetchNotice = async () => {
-      try {
-        const res = await fetch("http://localhost:5000/api/notices", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
+      const res = await fetch("http://localhost:5000/api/notices", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
-        const data = await res.json();
-
-        if (data.length > 0) {
-          setNotice(data[0]);
-        }
-      } catch (err) {
-        console.error("Failed to fetch notice:", err);
-      }
+      const data = await res.json();
+      if (data.length > 0) setNotice(data[0]);
     };
 
     fetchNotice();
   }, [token]);
 
-  if (!user) {
-    return <p className="p-6">Loading dashboard...</p>;
-  }
+  if (!user) return <p className="p-6">Loading...</p>;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
+
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold">Welcome, {user.name} 👋</h1>
-        <p className="text-gray-600">Here’s your UniPulse overview</p>
+      <div className="bg-white p-6 rounded-2xl shadow flex flex-col gap-1">
+        <h1 className="text-3xl font-bold">Welcome back, {user.name} 👋</h1>
+        <p className="text-gray-500">Here’s your UniPulse overview for today</p>
       </div>
 
-      {/* Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div className="bg-white p-5 rounded-xl shadow">
-          <h2 className="text-lg font-semibold">📅 Today's Classes</h2>
-          <p className="text-gray-500 mt-2">Coming soon...</p>
-        </div>
-
-        <div className="bg-white p-5 rounded-xl shadow">
-          <h2 className="text-lg font-semibold">📊 Attendance</h2>
-          <p className="text-gray-500 mt-2">Coming soon...</p>
-        </div>
-
-        <div className="bg-white p-5 rounded-xl shadow">
-          <h2 className="text-lg font-semibold">🧪 Upcoming Exams</h2>
-          <p className="text-gray-500 mt-2">Coming soon...</p>
-        </div>
-
-        <div className="bg-white p-5 rounded-xl shadow">
-          <h2 className="text-lg font-semibold">📝 Assignments Due</h2>
-          <p className="text-gray-500 mt-2">Coming soon...</p>
-        </div>
-
-        <div className="bg-white p-5 rounded-xl shadow lg:col-span-2">
-          <h2 className="text-lg font-semibold">📢 Latest Notice</h2>
-
-          {notice ? (
-            <div className="mt-2">
-              <p className="font-medium">{notice.title}</p>
-              <p className="text-gray-600 text-sm">{notice.message}</p>
-              <p className="text-xs text-gray-400 mt-1">{notice.date}</p>
-            </div>
-          ) : (
-            <p className="text-gray-500 mt-2">No notices yet</p>
-          )}
-        </div>
+      {/* Stats Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <Card title="📅 Classes Today" value="3" subtitle="DSA, OS, DBMS" />
+        <Card title="📊 Attendance" value="82%" subtitle="Overall" />
+        <Card title="🧪 Upcoming Exams" value="2" subtitle="This week" />
+        <Card title="📝 Pending Assignments" value="4" subtitle="Due soon" />
       </div>
+
+      {/* Notice Section */}
+      <div className="bg-white p-6 rounded-2xl shadow">
+        <h2 className="text-xl font-semibold mb-3">📢 Latest Notice</h2>
+
+        {notice ? (
+          <div className="space-y-1">
+            <p className="font-medium text-lg">{notice.title}</p>
+            <p className="text-gray-600">{notice.message}</p>
+            <p className="text-xs text-gray-400">{notice.date}</p>
+          </div>
+        ) : (
+          <p className="text-gray-500">No notices yet</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Card({ title, value, subtitle }) {
+  return (
+    <div className="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+      <p className="text-gray-500 text-sm">{title}</p>
+      <h2 className="text-3xl font-bold mt-1">{value}</h2>
+      <p className="text-gray-400 text-sm mt-1">{subtitle}</p>
     </div>
   );
 }
