@@ -4,6 +4,7 @@ const userRoutes = require("./routes/user");
 const timetableRoutes = require("./routes/timetable");
 const attendanceRoutes = require("./routes/attendance");
 const examRoutes = require("./routes/exams");
+const assignmentRoutes = require("./routes/assignments");
 
 require("dotenv").config();
 
@@ -23,6 +24,7 @@ app.use("/api/user", userRoutes);
 app.use("/api/timetable", timetableRoutes);
 app.use("/api/attendance", attendanceRoutes);
 app.use("/api/exams", examRoutes);
+app.use("/api/assignments", assignmentRoutes);
 
 app.get("/", (req, res) => {
   res.send("UniPulse Backend running 🚀");
