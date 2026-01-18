@@ -6,12 +6,14 @@ const attendanceRoutes = require("./routes/attendance");
 const examRoutes = require("./routes/exams");
 const assignmentRoutes = require("./routes/assignments");
 const noticeRoutes = require("./routes/notices");
+const cors = require("cors");
 
 require("dotenv").config();
 
 const authRoutes = require("./routes/auth");
 
 const app = express();
+app.use(cors());
 app.use(express.json());
 
 // MongoDB
