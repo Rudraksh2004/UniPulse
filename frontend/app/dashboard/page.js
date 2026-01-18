@@ -6,6 +6,7 @@ export default function Dashboard() {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
   const [notice, setNotice] = useState(null);
+  const [assignments, setAssignments] = useState([]);
 
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
@@ -31,12 +32,30 @@ export default function Dashboard() {
 
     fetchNotice();
   }, [token]);
+  useEffect(() => {
+    if (!token) return;
 
+    const fetchAssignments = async () => {
+      try {
+        const res = await fetch("http://localhost:5000/api/assignments", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        const data = await res.json();
+        setAssignments(data);
+      } catch (err) {
+        console.error("Failed to fetch assignments", err);
+      }
+    };
+
+    fetchAssignments();
+  }, [token]);
   if (!user) return <p className="p-6">Loading...</p>;
 
   return (
     <div className="space-y-8">
-
       {/* Header */}
       <div className="bg-white p-6 rounded-2xl shadow flex flex-col gap-1">
         <h1 className="text-3xl font-bold">Welcome back, {user.name} 👋</h1>
@@ -48,7 +67,11 @@ export default function Dashboard() {
         <Card title="📅 Classes Today" value="3" subtitle="DSA, OS, DBMS" />
         <Card title="📊 Attendance" value="82%" subtitle="Overall" />
         <Card title="🧪 Upcoming Exams" value="2" subtitle="This week" />
-        <Card title="📝 Pending Assignments" value="4" subtitle="Due soon" />
+        <Card
+          title="📝 Pending Assignments"
+          value={assignments.filter((a) => a.status === "pending").length}
+          subtitle="Due soon"
+        />
       </div>
 
       {/* Notice Section */}
