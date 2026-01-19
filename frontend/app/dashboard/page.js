@@ -8,6 +8,8 @@ export default function Dashboard() {
   const [token, setToken] = useState(null);
   const [notice, setNotice] = useState(null);
   const [assignments, setAssignments] = useState([]);
+  const [attendanceSummary, setAttendanceSummary] = useState([]);
+  const [timetable, setTimetable] = useState([]);
 
   const pathname = usePathname(); // 👈 Important for syncing
 
@@ -65,7 +67,56 @@ export default function Dashboard() {
     fetchAssignments();
   }, [token, pathname]); // 👈 KEY FIX
 
+  // Fetch attendance summary
+  useEffect(() => {
+    if (!token) return;
+
+    const fetchAttendance = async () => {
+      try {
+        const res = await fetch(
+          "http://localhost:5000/api/attendance/summary",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          },
+        );
+
+        const data = await res.json();
+        setAttendanceSummary(data);
+      } catch (err) {
+        console.error("Failed to fetch attendance", err);
+      }
+    };
+
+    fetchAttendance();
+  }, [token, pathname]);
+
+  // Fetch timetable
+  useEffect(() => {
+    if (!token) return;
+
+    const fetchTimetable = async () => {
+      try {
+        const res = await fetch("http://localhost:5000/api/timetable", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        const data = await res.json();
+        setTimetable(data);
+      } catch (err) {
+        console.error("Failed to fetch timetable", err);
+      }
+    };
+
+    fetchTimetable();
+  }, [token, pathname]);
+
   if (!user) return <p className="p-6">Loading...</p>;
+  const today = new Date().toLocaleString("en-US", { weekday: "long" });
+  const todaysClasses = timetable.filter((c) => c.day === today);
 
   return (
     <div className="space-y-8">
@@ -77,8 +128,34 @@ export default function Dashboard() {
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card title="📅 Classes Today" value="3" subtitle="DSA, OS, DBMS" />
-        <Card title="📊 Attendance" value="82%" subtitle="Overall" />
+        <Card
+          title="📅 Classes Today"
+          value={todaysClasses.length}
+          subtitle={
+            todaysClasses.length > 0
+              ? todaysClasses
+                  .map((c) => c.subject)
+                  .slice(0, 3)
+                  .join(", ")
+              : "No classes"
+          }
+        />
+
+        <Card
+          title="📊 Attendance"
+          value={
+            attendanceSummary.length === 0
+              ? "0%"
+              : `${Math.round(
+                  attendanceSummary.reduce(
+                    (acc, s) => acc + Number(s.percentage),
+                    0,
+                  ) / attendanceSummary.length,
+                )}%`
+          }
+          subtitle="Overall"
+        />
+
         <Card title="🧪 Upcoming Exams" value="2" subtitle="This week" />
         <Card
           title="📝 Pending Assignments"
