@@ -10,25 +10,19 @@ router.post("/", authMiddleware, async (req, res) => {
   try {
     const { title, message, date } = req.body;
 
-    if (!title || !message || !date) {
-      return res.status(400).json({ message: "All fields are required" });
-    }
-
     const notice = new Notice({
-      user: req.user.id,
       title,
       message,
-      date
+      date,              // 👈 ADD THIS
+      user: req.user.id,
     });
 
     await notice.save();
     res.status(201).json(notice);
-
-  } catch (error) {
+  } catch (err) {
     res.status(500).json({ message: "Server error" });
   }
 });
-
 
 // 📥 Get all notices
 router.get("/", authMiddleware, async (req, res) => {
