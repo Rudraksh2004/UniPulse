@@ -28,7 +28,7 @@ router.post("/", authMiddleware, async (req, res) => {
 router.get("/", authMiddleware, async (req, res) => {
   try {
     const notices = await Notice.find({ user: req.user.id })
-      .sort({ date: -1 });
+      .sort({ createdAt: -1 });
 
     res.json(notices);
   } catch (error) {

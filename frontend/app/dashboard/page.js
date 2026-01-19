@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 export default function Dashboard() {
   const [user, setUser] = useState(null);
@@ -8,6 +9,9 @@ export default function Dashboard() {
   const [notice, setNotice] = useState(null);
   const [assignments, setAssignments] = useState([]);
 
+  const pathname = usePathname(); // 👈 Important for syncing
+
+  // Load user + token once
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
     const storedToken = localStorage.getItem("token");
@@ -16,22 +20,30 @@ export default function Dashboard() {
     if (storedToken) setToken(storedToken);
   }, []);
 
+  // Fetch latest notice (runs again when returning to /dashboard)
   useEffect(() => {
     if (!token) return;
 
     const fetchNotice = async () => {
-      const res = await fetch("http://localhost:5000/api/notices", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      try {
+        const res = await fetch("http://localhost:5000/api/notices", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
 
-      const data = await res.json();
-      if (data.length > 0) setNotice(data[0]);
+        const data = await res.json();
+        if (data.length > 0) setNotice(data[0]);
+        else setNotice(null);
+      } catch (err) {
+        console.error("Failed to fetch notice", err);
+      }
     };
 
     fetchNotice();
-  }, [token]);
+  }, [token, pathname]); // 👈 KEY FIX
+
+  // Fetch assignments (also reruns on route change)
   useEffect(() => {
     if (!token) return;
 
@@ -51,7 +63,8 @@ export default function Dashboard() {
     };
 
     fetchAssignments();
-  }, [token]);
+  }, [token, pathname]); // 👈 KEY FIX
+
   if (!user) return <p className="p-6">Loading...</p>;
 
   return (
