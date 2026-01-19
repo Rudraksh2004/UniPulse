@@ -13,6 +13,7 @@ const authMiddleware = (req, res, next) => {
 
     const token = req.headers.authorization?.split(" ")[1];
     console.log("TOKEN RECEIVED:", token);
+    console.log("JWT_SECRET:", process.env.JWT_SECRET);
 
     // Verify token
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
