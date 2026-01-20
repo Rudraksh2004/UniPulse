@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 export default function Dashboard() {
   const [user, setUser] = useState(null);
@@ -128,40 +129,46 @@ export default function Dashboard() {
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card
-          title="📅 Classes Today"
-          value={todaysClasses.length}
-          subtitle={
-            todaysClasses.length > 0
-              ? todaysClasses
-                  .map((c) => c.subject)
-                  .slice(0, 3)
-                  .join(", ")
-              : "No classes"
-          }
-        />
-
-        <Card
-          title="📊 Attendance"
-          value={
-            attendanceSummary.length === 0
-              ? "0%"
-              : `${Math.round(
-                  attendanceSummary.reduce(
-                    (acc, s) => acc + Number(s.percentage),
-                    0,
-                  ) / attendanceSummary.length,
-                )}%`
-          }
-          subtitle="Overall"
-        />
-
-        <Card title="🧪 Upcoming Exams" value="2" subtitle="This week" />
-        <Card
-          title="📝 Pending Assignments"
-          value={assignments.filter((a) => a.status === "pending").length}
-          subtitle="Due soon"
-        />
+        <Link href="/timetable">
+          <Card
+            title="📅 Classes Today"
+            value={todaysClasses.length}
+            subtitle={
+              todaysClasses.length > 0
+                ? todaysClasses
+                    .map((c) => c.subject)
+                    .slice(0, 3)
+                    .join(", ")
+                : "No classes"
+            }
+          />
+        </Link>
+        <Link href="/attendance">
+          <Card
+            title="📊 Attendance"
+            value={
+              attendanceSummary.length === 0
+                ? "0%"
+                : `${Math.round(
+                    attendanceSummary.reduce(
+                      (acc, s) => acc + Number(s.percentage),
+                      0,
+                    ) / attendanceSummary.length,
+                  )}%`
+            }
+            subtitle="Overall"
+          />
+        </Link>
+        <Link href="/exams">
+          <Card title="🧪 Upcoming Exams" value="2" subtitle="This week" />
+        </Link>
+        <Link href="/assignments">
+          <Card
+            title="📝 Pending Assignments"
+            value={assignments.filter((a) => a.status === "pending").length}
+            subtitle="Due soon"
+          />
+        </Link>
       </div>
 
       {/* Notice Section */}
@@ -184,10 +191,11 @@ export default function Dashboard() {
 
 function Card({ title, value, subtitle }) {
   return (
-    <div className="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+    <div className="bg-white p-6 rounded-2xl shadow hover:shadow-xl hover:scale-[1.02] transition cursor-pointer">
       <p className="text-gray-500 text-sm">{title}</p>
       <h2 className="text-3xl font-bold mt-1">{value}</h2>
       <p className="text-gray-400 text-sm mt-1">{subtitle}</p>
     </div>
   );
 }
+
