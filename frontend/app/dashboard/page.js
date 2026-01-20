@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import AttendanceChart from "../../components/AttendanceChart";
+import AttendanceDonutChart from "../../components/AttendanceDonutChart";
 
 export default function Dashboard() {
   const [user, setUser] = useState(null);
@@ -183,10 +184,21 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* 📊 Attendance Chart (NEW) */}
-      <div className="bg-white p-6 rounded-2xl shadow">
-        <h2 className="text-xl font-semibold mb-4">📊 Attendance Overview</h2>
-        <AttendanceChart data={attendanceSummary} />
+      {/* Charts Section */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Bar Chart */}
+        <div className="bg-white p-6 rounded-2xl shadow">
+          <h2 className="text-xl font-semibold mb-4">📊 Attendance Overview</h2>
+          <AttendanceChart data={attendanceSummary} />
+        </div>
+
+        {/* Donut Chart */}
+        <div className="bg-white p-6 rounded-2xl shadow">
+          <h2 className="text-xl font-semibold mb-4">
+            🎯 Subject Distribution
+          </h2>
+          <AttendanceDonutChart data={attendanceSummary} />
+        </div>
       </div>
 
       {/* Notices Section */}
