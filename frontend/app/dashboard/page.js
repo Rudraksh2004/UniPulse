@@ -120,82 +120,102 @@ export default function Dashboard() {
   const todaysClasses = timetable.filter((c) => c.day === today);
 
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div className="bg-white p-6 rounded-2xl shadow flex flex-col gap-1">
-        <h1 className="text-3xl font-bold">Welcome back, {user.name} 👋</h1>
-        <p className="text-gray-500">Here’s your UniPulse overview for today</p>
+    <div className="space-y-10">
+      {/* Hero Header */}
+      <div className="bg-gradient-to-br from-black to-gray-800 text-white p-8 rounded-3xl shadow-lg">
+        <h1 className="text-4xl font-bold tracking-tight">
+          Welcome back, {user.name} 👋
+        </h1>
+        <p className="text-gray-300 mt-2">
+          Here’s your productivity snapshot for today
+        </p>
       </div>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Link href="/timetable">
-          <Card
-            title="📅 Classes Today"
-            value={todaysClasses.length}
-            subtitle={
-              todaysClasses.length > 0
-                ? todaysClasses
-                    .map((c) => c.subject)
-                    .slice(0, 3)
-                    .join(", ")
-                : "No classes"
-            }
-          />
-        </Link>
-        <Link href="/attendance">
-          <Card
-            title="📊 Attendance"
-            value={
-              attendanceSummary.length === 0
-                ? "0%"
-                : `${Math.round(
-                    attendanceSummary.reduce(
-                      (acc, s) => acc + Number(s.percentage),
-                      0,
-                    ) / attendanceSummary.length,
-                  )}%`
-            }
-            subtitle="Overall"
-          />
-        </Link>
-        <Link href="/exams">
-          <Card title="🧪 Upcoming Exams" value="2" subtitle="This week" />
-        </Link>
-        <Link href="/assignments">
-          <Card
-            title="📝 Pending Assignments"
-            value={assignments.filter((a) => a.status === "pending").length}
-            subtitle="Due soon"
-          />
-        </Link>
+      {/* Stats Section */}
+      <div>
+        <h2 className="text-lg font-semibold text-gray-800 mb-4">Overview</h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Link href="/timetable">
+            <Card
+              title="📅 Classes Today"
+              value={todaysClasses.length}
+              subtitle={
+                todaysClasses.length > 0
+                  ? todaysClasses
+                      .map((c) => c.subject)
+                      .slice(0, 3)
+                      .join(", ")
+                  : "No classes"
+              }
+            />
+          </Link>
+
+          <Link href="/attendance">
+            <Card
+              title="📊 Attendance"
+              value={
+                attendanceSummary.length === 0
+                  ? "0%"
+                  : `${Math.round(
+                      attendanceSummary.reduce(
+                        (acc, s) => acc + Number(s.percentage),
+                        0,
+                      ) / attendanceSummary.length,
+                    )}%`
+              }
+              subtitle="Overall"
+            />
+          </Link>
+
+          <Link href="/exams">
+            <Card title="🧪 Upcoming Exams" value="2" subtitle="This week" />
+          </Link>
+
+          <Link href="/assignments">
+            <Card
+              title="📝 Pending Assignments"
+              value={assignments.filter((a) => a.status === "pending").length}
+              subtitle="Due soon"
+            />
+          </Link>
+        </div>
       </div>
 
-      {/* Notice Section */}
-      <div className="bg-white p-6 rounded-2xl shadow">
-        <h2 className="text-xl font-semibold mb-3">📢 Latest Notice</h2>
+      {/* Notices Section */}
+      <div>
+        <h2 className="text-lg font-semibold text-gray-800 mb-4">
+          Latest Notices
+        </h2>
 
-        {notice ? (
-          <div className="space-y-1">
-            <p className="font-medium text-lg">{notice.title}</p>
-            <p className="text-gray-600">{notice.message}</p>
-            <p className="text-xs text-gray-400">{notice.date}</p>
-          </div>
-        ) : (
-          <p className="text-gray-500">No notices yet</p>
-        )}
+        <div className="bg-white/80 backdrop-blur p-6 rounded-3xl shadow space-y-4">
+          {notice ? (
+            <div className="space-y-2">
+              <p className="font-semibold text-lg text-gray-900">
+                {notice.title}
+              </p>
+              <p className="text-gray-700">{notice.message}</p>
+              <p className="text-sm text-gray-500">{notice.date}</p>
+            </div>
+          ) : (
+            <p className="text-gray-600">No notices yet</p>
+          )}
+        </div>
       </div>
     </div>
   );
-}
 
-function Card({ title, value, subtitle }) {
-  return (
-    <div className="bg-white p-6 rounded-2xl shadow hover:shadow-xl hover:scale-[1.02] transition cursor-pointer">
-      <p className="text-gray-500 text-sm">{title}</p>
-      <h2 className="text-3xl font-bold mt-1">{value}</h2>
-      <p className="text-gray-400 text-sm mt-1">{subtitle}</p>
-    </div>
-  );
-}
+  function Card({ title, value, subtitle }) {
+    return (
+      <div className="bg-white/80 backdrop-blur p-6 rounded-3xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 cursor-pointer border border-gray-100">
+        <p className="text-gray-700 text-sm font-medium">{title}</p>
 
+        <h2 className="text-5xl font-bold mt-3 text-gray-900 tracking-tight">
+          {value}
+        </h2>
+
+        <p className="text-gray-600 text-sm mt-2">{subtitle}</p>
+      </div>
+    );
+  }
+}
