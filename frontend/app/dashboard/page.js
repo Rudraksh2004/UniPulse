@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import AttendanceChart from "../../components/AttendanceChart";
 
 export default function Dashboard() {
   const [user, setUser] = useState(null);
@@ -180,6 +181,12 @@ export default function Dashboard() {
             />
           </Link>
         </div>
+      </div>
+
+      {/* 📊 Attendance Chart (NEW) */}
+      <div className="bg-white p-6 rounded-2xl shadow">
+        <h2 className="text-xl font-semibold mb-4">📊 Attendance Overview</h2>
+        <AttendanceChart data={attendanceSummary} />
       </div>
 
       {/* Notices Section */}
