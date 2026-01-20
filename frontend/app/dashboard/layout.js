@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import PageTransition from "../../components/PageTransition";
 
 import {
   LayoutDashboard,
@@ -45,11 +46,8 @@ export default function DashboardLayout({ children }) {
       {/* Top Navbar */}
       <header className="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-
           {/* Logo */}
-          <h1 className="text-2xl font-bold text-indigo-600">
-            UniPulse
-          </h1>
+          <h1 className="text-2xl font-bold text-indigo-600">UniPulse</h1>
 
           {/* Navigation */}
           <nav className="flex items-center gap-2">
@@ -104,7 +102,7 @@ export default function DashboardLayout({ children }) {
 
       {/* Page Content */}
       <main className="max-w-7xl mx-auto px-6 py-8">
-        {children}
+        <PageTransition>{children}</PageTransition>
       </main>
     </div>
   );
