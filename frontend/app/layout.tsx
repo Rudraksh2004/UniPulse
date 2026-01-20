@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { AuthProvider } from "../context/AuthContext"; // 👈 ADD THIS
+import { AuthProvider } from "../context/AuthContext";
+import Navbar from "../components/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,17 +21,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50 dark:bg-black transition-colors`}
       >
-        {/* 👇 WRAP ENTIRE APP HERE */}
         <AuthProvider>
-          {children}
+          <main className="max-w-7xl mx-auto px-6 py-8">{children}</main>
         </AuthProvider>
       </body>
     </html>
