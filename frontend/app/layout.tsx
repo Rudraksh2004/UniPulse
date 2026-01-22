@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "../context/AuthContext";
@@ -14,23 +16,26 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "UniPulse",
-  description: "Your smart college companion",
-};
-
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
+
+  // Hide navbar only on login page
+  const hideNavbar = pathname === "/login";
+
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50 dark:bg-black transition-colors`}
       >
         <AuthProvider>
-          <main className="max-w-7xl mx-auto px-6 py-8">{children}</main>
+          {!hideNavbar && <Navbar />}
+          <main className="max-w-7xl mx-auto px-6 py-8">
+            {children}
+          </main>
         </AuthProvider>
       </body>
     </html>
