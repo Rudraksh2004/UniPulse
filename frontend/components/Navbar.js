@@ -38,10 +38,15 @@ export default function Navbar() {
     const u = localStorage.getItem("user");
     if (u) setUser(JSON.parse(u));
 
-    const theme = localStorage.getItem("theme");
-    if (theme === "dark") {
+    // Proper theme initialization
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
       document.documentElement.classList.add("dark");
       setDark(true);
+    } else {
+      document.documentElement.classList.remove("dark");
+      setDark(false);
     }
   }, []);
 
@@ -60,11 +65,8 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/70 dark:bg-zinc-950/70 border-b border-gray-200 dark:border-zinc-800">
       <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
-
         {/* Logo */}
-        <h1 className="text-2xl font-bold text-indigo-600">
-          UniPulse
-        </h1>
+        <h1 className="text-2xl font-bold text-indigo-600">UniPulse</h1>
 
         {/* Nav */}
         <nav className="hidden md:flex items-center gap-1 bg-gray-100 dark:bg-zinc-900 p-1 rounded-2xl">
@@ -93,7 +95,6 @@ export default function Navbar() {
 
         {/* Right controls */}
         <div className="flex items-center gap-3 relative">
-
           {/* Theme toggle */}
           <button
             onClick={toggleTheme}

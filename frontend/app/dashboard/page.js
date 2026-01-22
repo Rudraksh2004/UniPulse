@@ -14,9 +14,8 @@ export default function Dashboard() {
   const [attendanceSummary, setAttendanceSummary] = useState([]);
   const [timetable, setTimetable] = useState([]);
 
-  const pathname = usePathname(); // 👈 Important for syncing
+  const pathname = usePathname();
 
-  // Load user + token once
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
     const storedToken = localStorage.getItem("token");
@@ -25,16 +24,13 @@ export default function Dashboard() {
     if (storedToken) setToken(storedToken);
   }, []);
 
-  // Fetch latest notice (runs again when returning to /dashboard)
   useEffect(() => {
     if (!token) return;
 
     const fetchNotice = async () => {
       try {
         const res = await fetch("http://localhost:5000/api/notices", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+          headers: { Authorization: `Bearer ${token}` },
         });
 
         const data = await res.json();
@@ -46,18 +42,15 @@ export default function Dashboard() {
     };
 
     fetchNotice();
-  }, [token, pathname]); // 👈 KEY FIX
+  }, [token, pathname]);
 
-  // Fetch assignments (also reruns on route change)
   useEffect(() => {
     if (!token) return;
 
     const fetchAssignments = async () => {
       try {
         const res = await fetch("http://localhost:5000/api/assignments", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+          headers: { Authorization: `Bearer ${token}` },
         });
 
         const data = await res.json();
@@ -68,22 +61,16 @@ export default function Dashboard() {
     };
 
     fetchAssignments();
-  }, [token, pathname]); // 👈 KEY FIX
+  }, [token, pathname]);
 
-  // Fetch attendance summary
   useEffect(() => {
     if (!token) return;
 
     const fetchAttendance = async () => {
       try {
-        const res = await fetch(
-          "http://localhost:5000/api/attendance/summary",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          },
-        );
+        const res = await fetch("http://localhost:5000/api/attendance/summary", {
+          headers: { Authorization: `Bearer ${token}` },
+        });
 
         const data = await res.json();
         setAttendanceSummary(data);
@@ -95,16 +82,13 @@ export default function Dashboard() {
     fetchAttendance();
   }, [token, pathname]);
 
-  // Fetch timetable
   useEffect(() => {
     if (!token) return;
 
     const fetchTimetable = async () => {
       try {
         const res = await fetch("http://localhost:5000/api/timetable", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+          headers: { Authorization: `Bearer ${token}` },
         });
 
         const data = await res.json();
@@ -117,13 +101,14 @@ export default function Dashboard() {
     fetchTimetable();
   }, [token, pathname]);
 
-  if (!user) return <p className="p-6">Loading...</p>;
+  if (!user) return <p className="p-6 text-slate-900 dark:text-white">Loading...</p>;
+
   const today = new Date().toLocaleString("en-US", { weekday: "long" });
   const todaysClasses = timetable.filter((c) => c.day === today);
 
   return (
     <div className="space-y-12">
-      {/* Hero Header */}
+      {/* Hero */}
       <div className="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 text-white p-10 rounded-[2.5rem] shadow-xl">
         <div className="absolute inset-0 bg-black/10 backdrop-blur-sm" />
         <div className="relative">
@@ -136,9 +121,11 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Stats Section */}
+      {/* Overview */}
       <div>
-        <h2 className="text-xl font-semibold text-slate-900 mb-6">Overview</h2>
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-6">
+          Overview
+        </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <Link href="/timetable">
@@ -147,10 +134,7 @@ export default function Dashboard() {
               value={todaysClasses.length}
               subtitle={
                 todaysClasses.length > 0
-                  ? todaysClasses
-                      .map((c) => c.subject)
-                      .slice(0, 3)
-                      .join(", ")
+                  ? todaysClasses.map((c) => c.subject).slice(0, 3).join(", ")
                   : "No classes"
               }
             />
@@ -165,8 +149,8 @@ export default function Dashboard() {
                   : `${Math.round(
                       attendanceSummary.reduce(
                         (acc, s) => acc + Number(s.percentage),
-                        0,
-                      ) / attendanceSummary.length,
+                        0
+                      ) / attendanceSummary.length
                     )}%`
               }
               subtitle="Overall"
@@ -187,20 +171,22 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Charts Section */}
+      {/* Analytics */}
       <div>
-        <h2 className="text-xl font-semibold text-slate-900 mb-6">Analytics</h2>
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-6">
+          Analytics
+        </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white/80 backdrop-blur-xl p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition">
-            <h2 className="text-lg font-semibold mb-4 text-slate-900">
+          <div className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl p-8 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-sm">
+            <h2 className="text-lg font-semibold mb-4 text-slate-900 dark:text-white">
               📊 Attendance Overview
             </h2>
             <AttendanceChart data={attendanceSummary} />
           </div>
 
-          <div className="bg-white/80 backdrop-blur-xl p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition">
-            <h2 className="text-lg font-semibold mb-4 text-slate-900">
+          <div className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl p-8 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-sm">
+            <h2 className="text-lg font-semibold mb-4 text-slate-900 dark:text-white">
               🎯 Subject Distribution
             </h2>
             <AttendanceDonutChart data={attendanceSummary} />
@@ -208,23 +194,27 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Notices Section */}
+      {/* Notices */}
       <div>
-        <h2 className="text-xl font-semibold text-slate-900 mb-6">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-6">
           Latest Notices
         </h2>
 
-        <div className="bg-white/80 backdrop-blur-xl p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+        <div className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl p-8 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-sm space-y-4">
           {notice ? (
             <div className="space-y-2">
-              <p className="font-semibold text-xl text-slate-900">
+              <p className="font-semibold text-xl text-slate-900 dark:text-white">
                 {notice.title}
               </p>
-              <p className="text-slate-700 leading-relaxed">{notice.message}</p>
-              <p className="text-sm text-slate-500">{notice.date}</p>
+              <p className="text-slate-700 dark:text-zinc-300 leading-relaxed">
+                {notice.message}
+              </p>
+              <p className="text-sm text-slate-500 dark:text-zinc-400">
+                {notice.date}
+              </p>
             </div>
           ) : (
-            <p className="text-slate-500">No notices yet</p>
+            <p className="text-slate-500 dark:text-zinc-400">No notices yet</p>
           )}
         </div>
       </div>
@@ -235,25 +225,27 @@ export default function Dashboard() {
     return (
       <div
         className="
-      bg-white/80 backdrop-blur-xl 
-      p-7 rounded-3xl 
-      border border-slate-200
-      shadow-sm
-      hover:shadow-xl hover:-translate-y-1 
-      transition-all duration-300
-      cursor-pointer
-      group
-    "
+        bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl 
+        p-7 rounded-3xl 
+        border border-slate-200 dark:border-zinc-800
+        shadow-sm
+        hover:shadow-xl hover:-translate-y-1 
+        transition-all duration-300
+        cursor-pointer
+        group
+      "
       >
-        <p className="text-slate-600 text-sm font-medium group-hover:text-indigo-600 transition">
+        <p className="text-slate-600 dark:text-zinc-400 text-sm font-medium group-hover:text-indigo-600 transition">
           {title}
         </p>
 
-        <h2 className="text-5xl font-bold mt-3 text-slate-900 tracking-tight">
+        <h2 className="text-5xl font-bold mt-3 text-slate-900 dark:text-white tracking-tight">
           {value}
         </h2>
 
-        <p className="text-slate-500 text-sm mt-2">{subtitle}</p>
+        <p className="text-slate-500 dark:text-zinc-400 text-sm mt-2">
+          {subtitle}
+        </p>
       </div>
     );
   }
