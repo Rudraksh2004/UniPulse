@@ -68,9 +68,12 @@ export default function Dashboard() {
 
     const fetchAttendance = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/attendance/summary", {
-          headers: { Authorization: `Bearer ${token}` },
-        });
+        const res = await fetch(
+          "http://localhost:5000/api/attendance/summary",
+          {
+            headers: { Authorization: `Bearer ${token}` },
+          },
+        );
 
         const data = await res.json();
         setAttendanceSummary(data);
@@ -101,16 +104,23 @@ export default function Dashboard() {
     fetchTimetable();
   }, [token, pathname]);
 
-  if (!user) return <p className="p-6 text-slate-900 dark:text-white">Loading...</p>;
+  if (!user)
+    return <p className="p-6 text-slate-900 dark:text-white">Loading...</p>;
 
   const today = new Date().toLocaleString("en-US", { weekday: "long" });
   const todaysClasses = timetable.filter((c) => c.day === today);
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-14">
       {/* Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 text-white p-10 rounded-[2.5rem] shadow-xl">
-        <div className="absolute inset-0 bg-black/10 backdrop-blur-sm" />
+      <div
+        className="relative overflow-hidden 
+bg-gradient-to-br from-indigo-600 via-purple-600 to-fuchsia-600 
+text-white p-10 rounded-[2.5rem]
+shadow-[0_20px_80px_rgba(99,102,241,0.4)]
+dark:shadow-[0_20px_80px_rgba(99,102,241,0.25)]"
+      >
+        <div className="absolute -inset-10 bg-gradient-to-r from-indigo-500/40 via-purple-500/40 to-pink-500/40 blur-3xl opacity-40" />
         <div className="relative">
           <h1 className="text-4xl font-bold tracking-tight">
             Welcome back, {user.name} 👋
@@ -123,7 +133,7 @@ export default function Dashboard() {
 
       {/* Overview */}
       <div>
-        <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-6">
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 mb-6">
           Overview
         </h2>
 
@@ -134,7 +144,10 @@ export default function Dashboard() {
               value={todaysClasses.length}
               subtitle={
                 todaysClasses.length > 0
-                  ? todaysClasses.map((c) => c.subject).slice(0, 3).join(", ")
+                  ? todaysClasses
+                      .map((c) => c.subject)
+                      .slice(0, 3)
+                      .join(", ")
                   : "No classes"
               }
             />
@@ -149,8 +162,8 @@ export default function Dashboard() {
                   : `${Math.round(
                       attendanceSummary.reduce(
                         (acc, s) => acc + Number(s.percentage),
-                        0
-                      ) / attendanceSummary.length
+                        0,
+                      ) / attendanceSummary.length,
                     )}%`
               }
               subtitle="Overall"
@@ -173,34 +186,28 @@ export default function Dashboard() {
 
       {/* Analytics */}
       <div>
-        <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-6">
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 mb-6">
           Analytics
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl p-8 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-sm">
-            <h2 className="text-lg font-semibold mb-4 text-slate-900 dark:text-white">
-              📊 Attendance Overview
-            </h2>
+          <SectionCard title="📊 Attendance Overview">
             <AttendanceChart data={attendanceSummary} />
-          </div>
+          </SectionCard>
 
-          <div className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl p-8 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-sm">
-            <h2 className="text-lg font-semibold mb-4 text-slate-900 dark:text-white">
-              🎯 Subject Distribution
-            </h2>
+          <SectionCard title="🎯 Subject Distribution">
             <AttendanceDonutChart data={attendanceSummary} />
-          </div>
+          </SectionCard>
         </div>
       </div>
 
       {/* Notices */}
       <div>
-        <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-6">
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 mb-6">
           Latest Notices
         </h2>
 
-        <div className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl p-8 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-sm space-y-4">
+        <div className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl p-8 rounded-3xl border border-slate-200/60 dark:border-zinc-800/60 shadow-[0_10px_40px_rgba(0,0,0,0.05)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.6)] space-y-4">
           {notice ? (
             <div className="space-y-2">
               <p className="font-semibold text-xl text-slate-900 dark:text-white">
@@ -225,27 +232,38 @@ export default function Dashboard() {
     return (
       <div
         className="
-        bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl 
-        p-7 rounded-3xl 
-        border border-slate-200 dark:border-zinc-800
-        shadow-sm
-        hover:shadow-xl hover:-translate-y-1 
+        bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl
+        border border-slate-200/60 dark:border-zinc-800/60
+        p-7 rounded-3xl
+        shadow-[0_8px_30px_rgba(0,0,0,0.04)]
+        dark:shadow-[0_8px_30px_rgba(0,0,0,0.6)]
+        hover:-translate-y-1 hover:shadow-xl
         transition-all duration-300
-        cursor-pointer
-        group
+        cursor-pointer group
       "
       >
-        <p className="text-slate-600 dark:text-zinc-400 text-sm font-medium group-hover:text-indigo-600 transition">
+        <p className="text-slate-500 dark:text-zinc-400 text-sm font-medium group-hover:text-indigo-500 transition">
           {title}
         </p>
 
-        <h2 className="text-5xl font-bold mt-3 text-slate-900 dark:text-white tracking-tight">
+        <h2 className="text-4xl font-bold mt-3 text-slate-900 dark:text-white tracking-tight">
           {value}
         </h2>
 
-        <p className="text-slate-500 dark:text-zinc-400 text-sm mt-2">
+        <p className="text-slate-500 dark:text-zinc-500 text-sm mt-2">
           {subtitle}
         </p>
+      </div>
+    );
+  }
+
+  function SectionCard({ title, children }) {
+    return (
+      <div className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl p-8 rounded-3xl border border-slate-200/60 dark:border-zinc-800/60 shadow-[0_10px_40px_rgba(0,0,0,0.05)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.6)]">
+        <h2 className="text-lg font-semibold mb-4 text-slate-900 dark:text-white">
+          {title}
+        </h2>
+        {children}
       </div>
     );
   }
