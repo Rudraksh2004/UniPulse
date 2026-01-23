@@ -27,85 +27,48 @@ export default function Dashboard() {
   useEffect(() => {
     if (!token) return;
 
-    const fetchNotice = async () => {
-      try {
-        const res = await fetch("http://localhost:5000/api/notices", {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-
-        const data = await res.json();
-        if (data.length > 0) setNotice(data[0]);
-        else setNotice(null);
-      } catch (err) {
-        console.error("Failed to fetch notice", err);
-      }
-    };
-
-    fetchNotice();
+    fetch("http://localhost:5000/api/notices", {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => res.json())
+      .then((data) => setNotice(data?.[0] || null))
+      .catch(console.error);
   }, [token, pathname]);
 
   useEffect(() => {
     if (!token) return;
 
-    const fetchAssignments = async () => {
-      try {
-        const res = await fetch("http://localhost:5000/api/assignments", {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-
-        const data = await res.json();
-        setAssignments(data);
-      } catch (err) {
-        console.error("Failed to fetch assignments", err);
-      }
-    };
-
-    fetchAssignments();
+    fetch("http://localhost:5000/api/assignments", {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => res.json())
+      .then(setAssignments)
+      .catch(console.error);
   }, [token, pathname]);
 
   useEffect(() => {
     if (!token) return;
 
-    const fetchAttendance = async () => {
-      try {
-        const res = await fetch(
-          "http://localhost:5000/api/attendance/summary",
-          {
-            headers: { Authorization: `Bearer ${token}` },
-          },
-        );
-
-        const data = await res.json();
-        setAttendanceSummary(data);
-      } catch (err) {
-        console.error("Failed to fetch attendance", err);
-      }
-    };
-
-    fetchAttendance();
+    fetch("http://localhost:5000/api/attendance/summary", {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => res.json())
+      .then(setAttendanceSummary)
+      .catch(console.error);
   }, [token, pathname]);
 
   useEffect(() => {
     if (!token) return;
 
-    const fetchTimetable = async () => {
-      try {
-        const res = await fetch("http://localhost:5000/api/timetable", {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-
-        const data = await res.json();
-        setTimetable(data);
-      } catch (err) {
-        console.error("Failed to fetch timetable", err);
-      }
-    };
-
-    fetchTimetable();
+    fetch("http://localhost:5000/api/timetable", {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => res.json())
+      .then(setTimetable)
+      .catch(console.error);
   }, [token, pathname]);
 
-  if (!user)
-    return <p className="p-6 text-slate-900 dark:text-white">Loading...</p>;
+  if (!user) return <p className="p-6">Loading...</p>;
 
   const today = new Date().toLocaleString("en-US", { weekday: "long" });
   const todaysClasses = timetable.filter((c) => c.day === today);
@@ -114,26 +77,23 @@ export default function Dashboard() {
     <div className="space-y-14">
       {/* Hero */}
       <div
-        className="relative overflow-hidden 
-bg-gradient-to-br from-indigo-600 via-purple-600 to-fuchsia-600 
-text-white p-10 rounded-[2.5rem]
-shadow-[0_20px_80px_rgba(99,102,241,0.4)]
-dark:shadow-[0_20px_80px_rgba(99,102,241,0.25)]"
+        className="
+  bg-linear-to-r 
+  from-[#4F46E5] to-[#6366F1]
+  dark:from-[#6366F1] dark:to-[#38BDF8]
+  text-white p-10 rounded-3xl
+  shadow-xl
+"
       >
-        <div className="absolute -inset-10 bg-gradient-to-r from-indigo-500/40 via-purple-500/40 to-pink-500/40 blur-3xl opacity-40" />
-        <div className="relative">
-          <h1 className="text-4xl font-bold tracking-tight">
-            Welcome back, {user.name} 👋
-          </h1>
-          <p className="text-white/80 mt-2 text-lg">
-            Here’s your productivity snapshot for today
-          </p>
-        </div>
+        <h1 className="text-4xl font-bold">Welcome back, {user.name} 👋</h1>
+        <p className="text-white/80 mt-2 text-lg">
+          Here’s your productivity snapshot for today
+        </p>
       </div>
 
       {/* Overview */}
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 mb-6">
+      <section>
+        <h2 className="text-2xl font-semibold mb-6 text-[#4F46E5] dark:text-[#38BDF8]">
           Overview
         </h2>
 
@@ -142,14 +102,7 @@ dark:shadow-[0_20px_80px_rgba(99,102,241,0.25)]"
             <Card
               title="📅 Classes Today"
               value={todaysClasses.length}
-              subtitle={
-                todaysClasses.length > 0
-                  ? todaysClasses
-                      .map((c) => c.subject)
-                      .slice(0, 3)
-                      .join(", ")
-                  : "No classes"
-              }
+              subtitle="Today"
             />
           </Link>
 
@@ -182,49 +135,43 @@ dark:shadow-[0_20px_80px_rgba(99,102,241,0.25)]"
             />
           </Link>
         </div>
-      </div>
+      </section>
 
       {/* Analytics */}
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 mb-6">
-          Analytics
-        </h2>
+      <section>
+        <h2 className="text-2xl font-semibold mb-6">Analytics</h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <SectionCard title="📊 Attendance Overview">
+          <div className="card">
+            <h3 className="font-semibold mb-4">📊 Attendance Overview</h3>
             <AttendanceChart data={attendanceSummary} />
-          </SectionCard>
+          </div>
 
-          <SectionCard title="🎯 Subject Distribution">
+          <div className="card">
+            <h3 className="font-semibold mb-4">🎯 Subject Distribution</h3>
             <AttendanceDonutChart data={attendanceSummary} />
-          </SectionCard>
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* Notices */}
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 mb-6">
-          Latest Notices
-        </h2>
+      <section>
+        <h2 className="text-2xl font-semibold mb-6">Latest Notices</h2>
 
-        <div className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl p-8 rounded-3xl border border-slate-200/60 dark:border-zinc-800/60 shadow-[0_10px_40px_rgba(0,0,0,0.05)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.6)] space-y-4">
+        <div className="card">
           {notice ? (
-            <div className="space-y-2">
-              <p className="font-semibold text-xl text-slate-900 dark:text-white">
-                {notice.title}
-              </p>
-              <p className="text-slate-700 dark:text-zinc-300 leading-relaxed">
+            <>
+              <h3 className="text-xl font-semibold">{notice.title}</h3>
+              <p className="text-slate-600 dark:text-slate-300">
                 {notice.message}
               </p>
-              <p className="text-sm text-slate-500 dark:text-zinc-400">
-                {notice.date}
-              </p>
-            </div>
+              <p className="text-sm text-slate-500 mt-2">{notice.date}</p>
+            </>
           ) : (
-            <p className="text-slate-500 dark:text-zinc-400">No notices yet</p>
+            <p className="text-slate-500">No notices yet</p>
           )}
         </div>
-      </div>
+      </section>
     </div>
   );
 
@@ -232,38 +179,24 @@ dark:shadow-[0_20px_80px_rgba(99,102,241,0.25)]"
     return (
       <div
         className="
-        bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl
-        border border-slate-200/60 dark:border-zinc-800/60
-        p-7 rounded-3xl
-        shadow-[0_8px_30px_rgba(0,0,0,0.04)]
-        dark:shadow-[0_8px_30px_rgba(0,0,0,0.6)]
-        hover:-translate-y-1 hover:shadow-xl
-        transition-all duration-300
-        cursor-pointer group
-      "
+  bg-white dark:bg-[#0F172A]
+  border border-slate-200 dark:border-slate-800
+  p-7 rounded-2xl
+  shadow-sm
+  hover:border-[#22C55E] dark:hover:border-[#38BDF8]
+  transition-all duration-300
+  cursor-pointer
+"
       >
-        <p className="text-slate-500 dark:text-zinc-400 text-sm font-medium group-hover:text-indigo-500 transition">
-          {title}
-        </p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">{title}</p>
 
-        <h2 className="text-4xl font-bold mt-3 text-slate-900 dark:text-white tracking-tight">
+        <h2 className="text-4xl font-bold mt-2 text-slate-900 dark:text-white">
           {value}
         </h2>
 
-        <p className="text-slate-500 dark:text-zinc-500 text-sm mt-2">
+        <p className="text-sm text-slate-500 mt-1 dark:text-slate-400">
           {subtitle}
         </p>
-      </div>
-    );
-  }
-
-  function SectionCard({ title, children }) {
-    return (
-      <div className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl p-8 rounded-3xl border border-slate-200/60 dark:border-zinc-800/60 shadow-[0_10px_40px_rgba(0,0,0,0.05)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.6)]">
-        <h2 className="text-lg font-semibold mb-4 text-slate-900 dark:text-white">
-          {title}
-        </h2>
-        {children}
       </div>
     );
   }

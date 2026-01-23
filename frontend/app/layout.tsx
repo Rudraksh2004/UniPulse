@@ -33,23 +33,16 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`
-    ${geistSans.variable} ${geistMono.variable} antialiased
+          ${geistSans.variable} ${geistMono.variable} antialiased
 
-    /* Light mode background */
-    bg-[radial-gradient(1200px_circle_at_top,#eef2ff,transparent)]
-    bg-gradient-to-br from-slate-50 via-white to-indigo-50
+          bg-linear-to-br from-[#d88d37] to-white text-slate-900
+          dark:bg-linear-to-br dark:from-[#4217da] dark:to-[#020617] dark:text-slate-100
 
-    /* Dark mode background */
-    dark:bg-[radial-gradient(1000px_circle_at_top,#1e1b4b,transparent)]
-    dark:bg-gradient-to-br dark:from-black dark:via-zinc-950 dark:to-indigo-950
-
-    text-slate-900 dark:text-zinc-100
-    transition-colors duration-500
-  `}
+          transition-colors duration-300
+        `}
       >
         <AuthProvider>
           {!hideNavbar && <Navbar />}
-
           <main className="max-w-7xl mx-auto px-6 py-10">{children}</main>
         </AuthProvider>
       </body>

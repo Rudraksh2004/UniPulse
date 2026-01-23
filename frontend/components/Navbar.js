@@ -108,7 +108,7 @@ export default function Navbar() {
             onClick={() => setOpen(!open)}
             className="flex items-center gap-2 bg-gray-100 dark:bg-zinc-900 px-3 py-2 rounded-full hover:bg-gray-200 dark:hover:bg-zinc-800 transition"
           >
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center text-white text-sm font-bold">
+            <div className="w-8 h-8 rounded-full bg-linear-to-br from-indigo-500 to-violet-500 flex items-center justify-center text-white text-sm font-bold">
               {user?.name?.[0] || "U"}
             </div>
 
