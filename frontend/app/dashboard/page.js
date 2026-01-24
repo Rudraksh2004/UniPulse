@@ -76,24 +76,21 @@ export default function Dashboard() {
   return (
     <div className="space-y-14">
       {/* Hero */}
-      <div
-        className="
-  bg-linear-to-r 
-  from-[#4F46E5] to-[#6366F1]
-  dark:from-[#6366F1] dark:to-[#38BDF8]
-  text-white p-10 rounded-3xl
-  shadow-xl
-"
-      >
-        <h1 className="text-4xl font-bold">Welcome back, {user.name} 👋</h1>
-        <p className="text-white/80 mt-2 text-lg">
-          Here’s your productivity snapshot for today
-        </p>
+      <div className="relative overflow-hidden bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-10 rounded-[2.5rem] shadow-xl">
+        <div className="absolute inset-0 bg-black/10" />
+        <div className="relative">
+          <h1 className="text-4xl font-bold tracking-tight">
+            Welcome back, {user.name} 👋
+          </h1>
+          <p className="text-white/90 mt-2 text-lg">
+            Here’s your productivity snapshot for today
+          </p>
+        </div>
       </div>
 
       {/* Overview */}
-      <section>
-        <h2 className="text-2xl font-semibold mb-6 text-[#4F46E5] dark:text-[#38BDF8]">
+      <div>
+        <h2 className="text-2xl font-semibold tracking-tight text-[var(--text)] mb-6">
           Overview
         </h2>
 
@@ -102,7 +99,14 @@ export default function Dashboard() {
             <Card
               title="📅 Classes Today"
               value={todaysClasses.length}
-              subtitle="Today"
+              subtitle={
+                todaysClasses.length > 0
+                  ? todaysClasses
+                      .map((c) => c.subject)
+                      .slice(0, 3)
+                      .join(", ")
+                  : "No classes"
+              }
             />
           </Link>
 
@@ -135,43 +139,53 @@ export default function Dashboard() {
             />
           </Link>
         </div>
-      </section>
+      </div>
 
       {/* Analytics */}
-      <section>
-        <h2 className="text-2xl font-semibold mb-6">Analytics</h2>
+      <div>
+        <h2 className="text-2xl font-semibold tracking-tight text-[var(--text)] mb-6">
+          Analytics
+        </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="card">
-            <h3 className="font-semibold mb-4">📊 Attendance Overview</h3>
+          <div className="bg-[var(--surface)] border border-white/10 p-8 rounded-3xl shadow-lg">
+            <h2 className="text-lg font-semibold mb-4 text-[var(--text)]">
+              📊 Attendance Overview
+            </h2>
             <AttendanceChart data={attendanceSummary} />
           </div>
 
-          <div className="card">
-            <h3 className="font-semibold mb-4">🎯 Subject Distribution</h3>
+          <div className="bg-[var(--surface)] border border-white/10 p-8 rounded-3xl shadow-lg">
+            <h2 className="text-lg font-semibold mb-4 text-[var(--text)]">
+              🎯 Subject Distribution
+            </h2>
             <AttendanceDonutChart data={attendanceSummary} />
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Notices */}
-      <section>
-        <h2 className="text-2xl font-semibold mb-6">Latest Notices</h2>
+      <div>
+        <h2 className="text-2xl font-semibold tracking-tight text-[var(--text)] mb-6">
+          Latest Notices
+        </h2>
 
-        <div className="card">
+        <div className="bg-[var(--surface)] border border-white/10 p-8 rounded-3xl shadow-lg space-y-4">
           {notice ? (
-            <>
-              <h3 className="text-xl font-semibold">{notice.title}</h3>
-              <p className="text-slate-600 dark:text-slate-300">
+            <div className="space-y-2">
+              <p className="font-semibold text-xl text-[var(--text)]">
+                {notice.title}
+              </p>
+              <p className="text-[var(--muted)] leading-relaxed">
                 {notice.message}
               </p>
-              <p className="text-sm text-slate-500 mt-2">{notice.date}</p>
-            </>
+              <p className="text-sm text-[var(--muted)]">{notice.date}</p>
+            </div>
           ) : (
-            <p className="text-slate-500">No notices yet</p>
+            <p className="text-[var(--muted)]">No notices yet</p>
           )}
         </div>
-      </section>
+      </div>
     </div>
   );
 
@@ -179,24 +193,23 @@ export default function Dashboard() {
     return (
       <div
         className="
-  bg-white dark:bg-[#0F172A]
-  border border-slate-200 dark:border-slate-800
-  p-7 rounded-2xl
-  shadow-sm
-  hover:border-[#22C55E] dark:hover:border-[#38BDF8]
-  transition-all duration-300
-  cursor-pointer
-"
+        bg-[var(--surface)]
+        border border-white/10
+        p-7 rounded-3xl
+        shadow-lg hover:-translate-y-1 hover:shadow-xl
+        transition-all duration-300
+        cursor-pointer group
+      "
       >
-        <p className="text-sm text-slate-500 dark:text-slate-400">{title}</p>
+        <p className="text-[var(--muted)] text-sm font-medium group-hover:text-[var(--primary)] transition">
+          {title}
+        </p>
 
-        <h2 className="text-4xl font-bold mt-2 text-slate-900 dark:text-white">
+        <h2 className="text-4xl font-bold mt-3 text-[var(--text)] tracking-tight">
           {value}
         </h2>
 
-        <p className="text-sm text-slate-500 mt-1 dark:text-slate-400">
-          {subtitle}
-        </p>
+        <p className="text-[var(--muted)] text-sm mt-2">{subtitle}</p>
       </div>
     );
   }

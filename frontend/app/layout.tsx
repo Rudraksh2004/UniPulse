@@ -33,13 +33,9 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`
-          ${geistSans.variable} ${geistMono.variable} antialiased
-
-          bg-linear-to-br from-[#d88d37] to-white text-slate-900
-          dark:bg-linear-to-br dark:from-[#4217da] dark:to-[#020617] dark:text-slate-100
-
-          transition-colors duration-300
-        `}
+    ${geistSans.variable} ${geistMono.variable}
+    antialiased transition-colors duration-300
+  `}
       >
         <AuthProvider>
           {!hideNavbar && <Navbar />}
