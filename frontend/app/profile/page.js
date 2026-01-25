@@ -1,20 +1,86 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function ProfilePage() {
   const [editing, setEditing] = useState(false);
+  const [token, setToken] = useState(null);
 
   const [form, setForm] = useState({
-    name: "Rudraksh",
-    email: "rudraksh@gmail.com",
-    college: "Techno Main Salt Lake",
-    state: "West Bengal",
-    year: "2nd Year",
+    name: "",
+    email: "",
+    college: "",
+    state: "",
+    year: "",
   });
+
+  // Load user + token from localStorage
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    const storedToken = localStorage.getItem("token");
+
+    if (storedUser) {
+      const user = JSON.parse(storedUser);
+      setForm({
+        name: user.name || "",
+        email: user.email || "",
+        college: user.college || "",
+        state: user.state || "",
+        year: user.year || "",
+      });
+    }
+
+    if (storedToken) {
+      setToken(storedToken);
+    }
+  }, []);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  // Save to backend
+  const handleSave = async () => {
+    try {
+      const res = await fetch("http://localhost:5000/api/auth/update", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          name: form.name,
+          college: form.college,
+          state: form.state,
+          year: form.year,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        alert(data.message || "Failed to update profile");
+        return;
+      }
+
+      // Update localStorage with new user
+      localStorage.setItem("user", JSON.stringify(data));
+
+      // Update UI
+      setForm({
+        name: data.name || "",
+        email: data.email || "",
+        college: data.college || "",
+        state: data.state || "",
+        year: data.year || "",
+      });
+
+      setEditing(false);
+      alert("Profile updated successfully ✅");
+    } catch (err) {
+      console.error("Update failed", err);
+      alert("Something went wrong");
+    }
   };
 
   return (
@@ -25,7 +91,7 @@ export default function ProfilePage() {
         <div className="flex items-center gap-6">
           <div className="relative">
             <div className="w-24 h-24 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white text-3xl font-bold shadow-lg">
-              R
+              {form.name?.[0] || "U"}
             </div>
             <div className="absolute -bottom-1 -right-1 bg-green-500 w-5 h-5 rounded-full border-4 border-white dark:border-zinc-900" />
           </div>
@@ -54,6 +120,7 @@ export default function ProfilePage() {
               disabled={!editing}
               className="mt-2 w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition"
             >
+              <option value="">Select year</option>
               <option>1st Year</option>
               <option>2nd Year</option>
               <option>3rd Year</option>
@@ -81,6 +148,7 @@ export default function ProfilePage() {
               </button>
 
               <button
+                onClick={handleSave}
                 className="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 text-white font-medium shadow-lg hover:opacity-90 transition"
               >
                 Save Changes

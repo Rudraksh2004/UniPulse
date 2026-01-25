@@ -13,7 +13,22 @@ const userSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true
+  },
+
+  // 👇 NEW FIELDS
+  college: {
+    type: String,
+    default: ""
+  },
+  state: {
+    type: String,
+    default: ""
+  },
+  year: {
+    type: String,
+    default: ""
   }
+
 }, { timestamps: true });
 
 module.exports = mongoose.model("User", userSchema);
