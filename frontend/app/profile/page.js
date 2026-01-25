@@ -1,144 +1,73 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export default function ProfilePage() {
-  const [user, setUser] = useState(null);
   const [editing, setEditing] = useState(false);
 
   const [form, setForm] = useState({
-    name: "",
-    email: "",
-    college: "",
-    state: "",
-    year: "",
+    name: "Rudraksh",
+    email: "rudraksh@gmail.com",
+    college: "Techno Main Salt Lake",
+    state: "West Bengal",
+    year: "2nd Year",
   });
-
-  // Load user from localStorage
-  useEffect(() => {
-    const stored = localStorage.getItem("user");
-    if (stored) {
-      const parsed = JSON.parse(stored);
-      setUser(parsed);
-
-      setForm({
-        name: parsed.name || "",
-        email: parsed.email || "",
-        college: parsed.college || "",
-        state: parsed.state || "",
-        year: parsed.year || "",
-      });
-    }
-  }, []);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const saveProfile = () => {
-    const updatedUser = {
-      ...user,
-      ...form,
-    };
-
-    localStorage.setItem("user", JSON.stringify(updatedUser));
-    setUser(updatedUser);
-    setEditing(false);
-  };
-
-  if (!user) return <p className="p-6">Loading...</p>;
-
   return (
-    <div className="max-w-3xl mx-auto space-y-8">
-      {/* Header */}
-      <div className="bg-gradient-to-br from-indigo-600 to-violet-600 text-white p-8 rounded-3xl shadow">
-        <h1 className="text-4xl font-bold">Your Profile</h1>
-        <p className="text-indigo-100 mt-2">
-          Manage your personal and academic details
-        </p>
-      </div>
+    <div className="max-w-4xl mx-auto">
+      <div className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border border-gray-200 dark:border-zinc-800 rounded-3xl p-8 shadow-xl space-y-8">
 
-      {/* Card */}
-      <div className="bg-white dark:bg-zinc-900 rounded-3xl shadow p-8 space-y-6 border dark:border-zinc-800">
-        {/* Avatar */}
-        <div className="flex items-center gap-4">
-          <div className="w-20 h-20 rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center text-white text-2xl font-bold">
-            {user.name?.[0]}
+        {/* Header */}
+        <div className="flex items-center gap-6">
+          <div className="relative">
+            <div className="w-24 h-24 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white text-3xl font-bold shadow-lg">
+              R
+            </div>
+            <div className="absolute -bottom-1 -right-1 bg-green-500 w-5 h-5 rounded-full border-4 border-white dark:border-zinc-900" />
           </div>
 
           <div>
-            <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">
-              {user.name}
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+              {form.name}
             </h2>
-            <p className="text-gray-500">{user.email}</p>
+            <p className="text-gray-500">{form.email}</p>
           </div>
         </div>
 
-        {/* Fields */}
+        {/* Form */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Field label="Full Name">
-            <input
-              name="name"
-              value={form.name}
-              onChange={handleChange}
-              disabled={!editing}
-              className={inputClass(editing)}
-            />
-          </Field>
+          <Input label="Full Name" name="name" value={form.name} onChange={handleChange} disabled={!editing} />
+          <Input label="Email" name="email" value={form.email} onChange={handleChange} disabled />
+          <Input label="College" name="college" value={form.college} onChange={handleChange} disabled={!editing} />
+          <Input label="State" name="state" value={form.state} onChange={handleChange} disabled={!editing} />
 
-          <Field label="Email">
-            <input
-              value={form.email}
-              disabled
-              className="w-full p-3 rounded-xl bg-gray-100 dark:bg-zinc-800 border dark:border-zinc-700"
-            />
-          </Field>
-
-          <Field label="College">
-            <input
-              name="college"
-              value={form.college}
-              onChange={handleChange}
-              disabled={!editing}
-              placeholder="e.g. IIT Delhi"
-              className={inputClass(editing)}
-            />
-          </Field>
-
-          <Field label="State">
-            <input
-              name="state"
-              value={form.state}
-              onChange={handleChange}
-              disabled={!editing}
-              placeholder="e.g. Maharashtra"
-              className={inputClass(editing)}
-            />
-          </Field>
-
-          <Field label="Year of Study">
+          <div>
+            <label className="text-sm font-medium text-gray-600 dark:text-gray-400">Year of Study</label>
             <select
               name="year"
               value={form.year}
               onChange={handleChange}
               disabled={!editing}
-              className={inputClass(editing)}
+              className="mt-2 w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition"
             >
-              <option value="">Select year</option>
-              <option value="1st Year">1st Year</option>
-              <option value="2nd Year">2nd Year</option>
-              <option value="3rd Year">3rd Year</option>
-              <option value="4th Year">4th Year</option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
             </select>
-          </Field>
+          </div>
         </div>
 
-        {/* Actions */}
-        <div className="flex justify-end gap-3 pt-4">
+        {/* Buttons */}
+        <div className="flex justify-end gap-3">
           {!editing ? (
             <button
               onClick={() => setEditing(true)}
-              className="px-6 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 transition"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 text-white font-medium shadow-lg hover:opacity-90 transition"
             >
               Edit Profile
             </button>
@@ -146,18 +75,13 @@ export default function ProfilePage() {
             <>
               <button
                 onClick={() => setEditing(false)}
-                className="px-5 py-2 rounded-xl 
-             bg-gray-200 text-gray-800 
-             dark:bg-zinc-800 dark:text-gray-100
-             hover:bg-gray-300 dark:hover:bg-zinc-700
-             transition"
+                className="px-6 py-3 rounded-xl bg-gray-200 dark:bg-zinc-800 text-gray-900 dark:text-white hover:bg-gray-300 dark:hover:bg-zinc-700 transition"
               >
                 Cancel
               </button>
 
               <button
-                onClick={saveProfile}
-                className="px-6 py-2 rounded-xl bg-green-600 text-white hover:bg-green-700 transition"
+                className="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 text-white font-medium shadow-lg hover:opacity-90 transition"
               >
                 Save Changes
               </button>
@@ -169,27 +93,19 @@ export default function ProfilePage() {
   );
 }
 
-/* Small reusable UI components */
-function Field({ label, children }) {
+function Input({ label, name, value, onChange, disabled }) {
   return (
-    <div className="space-y-1">
-      <label className="text-sm text-gray-600 dark:text-gray-400">
+    <div>
+      <label className="text-sm font-medium text-gray-600 dark:text-gray-400">
         {label}
       </label>
-      {children}
+      <input
+        name={name}
+        value={value}
+        onChange={onChange}
+        disabled={disabled}
+        className="mt-2 w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition disabled:opacity-60"
+      />
     </div>
   );
-}
-
-function inputClass(editing) {
-  return `
-    w-full p-3 rounded-xl border transition
-    text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400
-    dark:bg-zinc-900 dark:border-zinc-700
-    ${
-      editing
-        ? "bg-white dark:bg-zinc-900 border-gray-300 focus:ring-2 focus:ring-indigo-500"
-        : "bg-gray-100 dark:bg-zinc-800 cursor-not-allowed"
-    }
-  `;
 }
