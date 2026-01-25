@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 
 export default function ProfilePage() {
   const [editing, setEditing] = useState(false);
   const [token, setToken] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState({
     name: "",
@@ -30,18 +32,23 @@ export default function ProfilePage() {
       });
     }
 
-    if (storedToken) {
-      setToken(storedToken);
-    }
+    if (storedToken) setToken(storedToken);
   }, []);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // Save to backend
+  // Save profile to backend
   const handleSave = async () => {
+    if (!form.name || !form.college || !form.state || !form.year) {
+      toast.error("Please fill all fields");
+      return;
+    }
+
     try {
+      setLoading(true);
+
       const res = await fetch("http://localhost:5000/api/auth/update", {
         method: "PUT",
         headers: {
@@ -59,14 +66,12 @@ export default function ProfilePage() {
       const data = await res.json();
 
       if (!res.ok) {
-        alert(data.message || "Failed to update profile");
+        toast.error(data.message || "Update failed");
         return;
       }
 
-      // Update localStorage with new user
+      // Save updated user everywhere
       localStorage.setItem("user", JSON.stringify(data));
-
-      // Update UI
       setForm({
         name: data.name || "",
         email: data.email || "",
@@ -76,10 +81,13 @@ export default function ProfilePage() {
       });
 
       setEditing(false);
-      alert("Profile updated successfully ✅");
+      toast.success("Profile updated successfully 🎉");
+
     } catch (err) {
-      console.error("Update failed", err);
-      alert("Something went wrong");
+      console.error(err);
+      toast.error("Something went wrong");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -149,9 +157,10 @@ export default function ProfilePage() {
 
               <button
                 onClick={handleSave}
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 text-white font-medium shadow-lg hover:opacity-90 transition"
+                disabled={loading}
+                className="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 text-white font-medium shadow-lg hover:opacity-90 transition disabled:opacity-60"
               >
-                Save Changes
+                {loading ? "Saving..." : "Save Changes"}
               </button>
             </>
           )}
