@@ -31,17 +31,22 @@ export default function RootLayout({
   }, []);
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`
-    ${geistSans.variable} ${geistMono.variable}
-    antialiased transition-colors duration-300
-  `}
+          ${geistSans.variable} ${geistMono.variable}
+          antialiased transition-colors duration-300
+          bg-gray-50 dark:bg-[#0b0f1a]
+          text-gray-900 dark:text-gray-100
+        `}
       >
         <AuthProvider>
           {!hideNavbar && <Navbar />}
           <Toaster position="top-right" />
-          <main className="max-w-7xl mx-auto px-6 py-8">{children}</main>
+
+          <main className="max-w-7xl mx-auto px-6 py-8">
+            {children}
+          </main>
         </AuthProvider>
       </body>
     </html>

@@ -2,20 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
+import { CalendarDays, Trash2 } from "lucide-react";
 
-const days = [
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-];
+const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 export default function TimetablePage() {
   const { user } = useAuth();
   const [token, setToken] = useState(null);
-
   const [classes, setClasses] = useState([]);
 
   const [subject, setSubject] = useState("");
@@ -23,20 +16,16 @@ export default function TimetablePage() {
   const [startTime, setStartTime] = useState("");
   const [endTime, setEndTime] = useState("");
 
-  // Get token
   useEffect(() => {
     const t = localStorage.getItem("token");
     setToken(t);
   }, []);
 
-  // Fetch timetable
   const fetchClasses = async () => {
     if (!token) return;
 
     const res = await fetch("http://localhost:5000/api/timetable", {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
 
     const data = await res.json();
@@ -47,10 +36,8 @@ export default function TimetablePage() {
     fetchClasses();
   }, [token]);
 
-  // Add class
   const handleAdd = async (e) => {
     e.preventDefault();
-
     if (!subject || !startTime || !endTime) return;
 
     await fetch("http://localhost:5000/api/timetable", {
@@ -65,17 +52,13 @@ export default function TimetablePage() {
     setSubject("");
     setStartTime("");
     setEndTime("");
-
     fetchClasses();
   };
 
-  // Delete class
   const deleteClass = async (id) => {
     await fetch(`http://localhost:5000/api/timetable/${id}`, {
       method: "DELETE",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
 
     fetchClasses();
@@ -84,135 +67,109 @@ export default function TimetablePage() {
   if (!user) return null;
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       {/* Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-10 rounded-[2.5rem] shadow-xl">
-        <div className="absolute inset-0 bg-black/10" />
-        <div className="relative">
-          <h1 className="text-4xl font-bold tracking-tight">
-            📅 Timetable
-          </h1>
-          <p className="text-white/90 mt-2 text-lg">
-            Manage your weekly class schedule easily
-          </p>
+      <div className="rounded-[2.5rem] bg-gradient-to-r from-primary via-secondary to-accent p-10 text-white shadow-2xl">
+        <div className="flex items-center gap-4">
+          <div className="bg-white/20 p-4 rounded-2xl">
+            <CalendarDays size={32} />
+          </div>
+          <div>
+            <h1 className="text-4xl font-bold">Timetable</h1>
+            <p className="text-white/80">
+              Manage your weekly class schedule easily
+            </p>
+          </div>
         </div>
       </div>
 
       {/* Add Class */}
       <form
         onSubmit={handleAdd}
-        className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border border-gray-200 dark:border-zinc-800 rounded-3xl p-8 shadow-xl space-y-6"
+        className="bg-surface border border-muted rounded-3xl p-8 shadow-xl space-y-6"
       >
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-          Add New Class
-        </h2>
+        <h2 className="text-xl font-semibold text-text">Add New Class</h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Input
-            placeholder="Subject"
-            value={subject}
-            onChange={(e) => setSubject(e.target.value)}
-          />
-
-          <select
-            value={day}
-            onChange={(e) => setDay(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl 
-             bg-white dark:bg-zinc-900 
-             text-black dark:text-white
-             border border-gray-300 dark:border-zinc-700"
-          >
-            {days.map((d) => (
-              <option
-                key={d}
-                value={d}
-                className="text-black bg-white dark:text-white dark:bg-zinc-900"
-              >
-                {d}
-              </option>
-            ))}
-          </select>
-
-          <Input
-            type="time"
-            value={startTime}
-            onChange={(e) => setStartTime(e.target.value)}
-          />
-          <Input
-            type="time"
-            value={endTime}
-            onChange={(e) => setEndTime(e.target.value)}
-          />
+        <div className="grid md:grid-cols-2 gap-6">
+          <Input placeholder="Subject" value={subject} onChange={setSubject} />
+          <Select value={day} onChange={setDay} />
+          <Input type="time" value={startTime} onChange={setStartTime} />
+          <Input type="time" value={endTime} onChange={setEndTime} />
         </div>
 
-        <button className="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 text-white font-medium shadow-lg hover:opacity-90 transition">
+        <button className="px-6 py-3 rounded-xl bg-primary text-white font-medium shadow-lg hover:opacity-90 transition">
           Add Class
         </button>
       </form>
 
-      {/* Weekly Timetable */}
-      <div className="space-y-6">
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-          Weekly Schedule
-        </h2>
+      {/* Weekly Cards */}
+      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
+        {days.map((d) => {
+          const dayClasses = classes.filter((c) => c.day === d);
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {days.map((d) => (
+          return (
             <div
               key={d}
-              className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur border border-gray-200 dark:border-zinc-800 rounded-3xl p-6 shadow-lg space-y-4"
+              className="bg-surface border border-muted rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all"
             >
-              <h3 className="text-lg font-semibold">{d}</h3>
+              <h3 className="text-xl font-semibold text-text mb-4">{d}</h3>
 
-              {classes.filter((c) => c.day === d).length === 0 ? (
-                <p className="text-gray-500 text-sm">No classes</p>
+              {dayClasses.length === 0 ? (
+                <p className="text-sm text-muted">No classes</p>
               ) : (
-                <div className="space-y-3">
-                  {classes
-                    .filter((c) => c.day === d)
-                    .map((c) => (
-                      <ClassItem
-                        key={c._id}
-                        subject={c.subject}
-                        time={`${c.startTime} – ${c.endTime}`}
-                        onDelete={() => deleteClass(c._id)}
-                      />
-                    ))}
+                <div className="space-y-4">
+                  {dayClasses.map((c) => (
+                    <div
+                      key={c._id}
+                      className="p-4 rounded-2xl bg-primary/10 border border-primary/20 flex justify-between items-center"
+                    >
+                      <div>
+                        <p className="font-medium text-text">{c.subject}</p>
+                        <p className="text-sm text-muted">
+                          {c.startTime} - {c.endTime}
+                        </p>
+                      </div>
+
+                      <button
+                        onClick={() => deleteClass(c._id)}
+                        className="p-2 rounded-lg bg-red-500/10 text-red-500 hover:bg-red-500/20 transition"
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </div>
   );
 }
 
-/* Reusable Components */
-
-function Input(props) {
+function Input({ value, onChange, type = "text", placeholder }) {
   return (
     <input
-      {...props}
-      className="w-full px-5 py-3 rounded-xl bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition"
+      type={type}
+      placeholder={placeholder}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="w-full px-4 py-3 rounded-xl bg-surface border border-muted text-text focus:ring-2 focus:ring-primary outline-none transition"
     />
   );
 }
 
-function ClassItem({ subject, time, onDelete }) {
+function Select({ value, onChange }) {
   return (
-    <div className="flex justify-between items-center bg-gray-100 dark:bg-zinc-800 p-4 rounded-xl">
-      <div>
-        <p className="font-medium text-gray-900 dark:text-white">{subject}</p>
-        <p className="text-sm text-gray-500">{time}</p>
-      </div>
-
-      <button
-        onClick={onDelete}
-        className="text-red-500 hover:text-red-600 font-medium text-sm"
-      >
-        Delete
-      </button>
-    </div>
+    <select
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="w-full px-4 py-3 rounded-xl bg-surface border border-muted text-text focus:ring-2 focus:ring-primary outline-none transition"
+    >
+      {days.map((d) => (
+        <option key={d}>{d}</option>
+      ))}
+    </select>
   );
 }
