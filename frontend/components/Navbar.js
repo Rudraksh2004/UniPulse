@@ -16,6 +16,8 @@ import {
   ChevronDown,
   User,
 } from "lucide-react";
+import Logo from "./ui/Logo";
+import LogoIcon from "./ui/LogoIcon";
 
 const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -33,41 +35,36 @@ export default function Navbar() {
   const [user, setUser] = useState(null);
   const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  // Load user + theme
   useEffect(() => {
     const u = localStorage.getItem("user");
     if (u) setUser(JSON.parse(u));
 
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "dark") {
+    const theme = localStorage.getItem("theme");
+    if (theme === "dark") {
       document.documentElement.classList.add("dark");
       setDark(true);
     }
-  }, []);
 
-  // Close dropdown on route change
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  // Close dropdown on outside click
-  useEffect(() => {
-    const handleClick = (e) => {
-      if (!e.target.closest(".profile-menu")) {
-        setOpen(false);
-      }
+    const onScroll = () => {
+      setScrolled(window.scrollY > 10);
     };
 
-    document.addEventListener("click", handleClick);
-    return () => document.removeEventListener("click", handleClick);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const toggleTheme = () => {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("theme", next ? "dark" : "light");
+    if (document.documentElement.classList.contains("dark")) {
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+      setDark(false);
+    } else {
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+      setDark(true);
+    }
   };
 
   const logout = () => {
@@ -76,16 +73,33 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/70 dark:bg-zinc-950/70 border-b border-gray-200 dark:border-zinc-800 transition-all duration-300">
-      <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
-        
-        {/* Logo */}
-        <h1 className="text-2xl font-bold text-indigo-600 tracking-tight">
-          UniPulse
-        </h1>
+    <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl">
+      <div
+        className={`
+          backdrop-blur-xl
+          border
+          rounded-2xl
+          px-6
+          flex items-center justify-between
+          transition-all duration-300
 
-        {/* Navigation */}
-        <nav className="hidden md:flex items-center gap-1 bg-gray-100 dark:bg-zinc-900 p-1 rounded-2xl">
+          ${
+            scrolled
+              ? "py-2 bg-white/80 dark:bg-zinc-950/80 shadow-xl border-slate-200/60 dark:border-zinc-800/60"
+              : "py-3 bg-white/60 dark:bg-zinc-950/60 shadow-lg border-slate-200/40 dark:border-zinc-800/40"
+          }
+        `}
+      >
+        {/* Logo */}
+        <div className="flex items-center gap-3">
+          <LogoIcon size={38} />
+          <span className="hidden sm:block font-bold text-lg bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent">
+            UniPulse
+          </span>
+        </div>
+
+        {/* Nav */}
+        <nav className="hidden md:flex items-center gap-1 bg-slate-100/70 dark:bg-zinc-900/70 p-1 rounded-xl">
           {navItems.map((item) => {
             const active = pathname === item.href;
             const Icon = item.icon;
@@ -94,11 +108,11 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl transition-all
+                className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl transition
                   ${
                     active
-                      ? "bg-white dark:bg-zinc-800 text-indigo-600 shadow-md ring-1 ring-indigo-100 dark:ring-zinc-700"
-                      : "text-gray-600 dark:text-gray-300 hover:bg-white/60 dark:hover:bg-zinc-800/60"
+                      ? "bg-white dark:bg-zinc-800 text-indigo-600 shadow"
+                      : "text-slate-600 dark:text-zinc-300 hover:bg-white/60 dark:hover:bg-zinc-800/60"
                   }
                 `}
               >
@@ -109,27 +123,30 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right controls */}
-        <div className="flex items-center gap-3 relative profile-menu">
-          
+        {/* Right Controls */}
+        <div className="flex items-center gap-3 relative">
           {/* Theme toggle */}
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-zinc-800 transition"
+            className="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-zinc-800 transition"
           >
-            {dark ? <Sun size={18} /> : <Moon size={18} />}
+            {dark ? (
+              <Sun className="w-5 h-5 text-yellow-400" />
+            ) : (
+              <Moon className="w-5 h-5 text-slate-700" />
+            )}
           </button>
 
-          {/* Profile button */}
+          {/* Profile */}
           <button
             onClick={() => setOpen(!open)}
-            className="flex items-center gap-2 bg-gray-100 dark:bg-zinc-900 px-3 py-2 rounded-full hover:bg-gray-200 dark:hover:bg-zinc-800 transition"
+            className="flex items-center gap-2 bg-slate-100/70 dark:bg-zinc-900/70 px-3 py-2 rounded-full hover:bg-slate-200 dark:hover:bg-zinc-800 transition"
           >
             <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center text-white text-sm font-bold">
               {user?.name?.[0] || "U"}
             </div>
 
-            <span className="hidden sm:block text-sm font-medium">
+            <span className="hidden sm:block text-sm font-medium text-slate-800 dark:text-zinc-200">
               {user?.name || "Student"}
             </span>
 
@@ -138,22 +155,18 @@ export default function Navbar() {
 
           {/* Dropdown */}
           {open && (
-            <div className="absolute right-0 top-14 w-56 bg-white dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-2xl shadow-xl p-2 animate-fade">
-              
+            <div className="absolute right-0 top-14 w-56 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-xl p-2">
               <div className="px-3 py-2">
                 <p className="text-sm font-medium">{user?.name}</p>
-                <p className="text-xs text-gray-500">{user?.email}</p>
+                <p className="text-xs text-slate-500">{user?.email}</p>
               </div>
 
               <div className="border-t my-2 dark:border-zinc-800" />
 
-              <Link
-                href="/profile"
-                className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 text-sm flex items-center gap-2"
-              >
+              <button className="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm flex items-center gap-2">
                 <User size={16} />
                 Profile
-              </Link>
+              </button>
 
               <button
                 onClick={logout}

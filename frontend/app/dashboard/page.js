@@ -3,9 +3,12 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { motion } from "framer-motion";
+
 import AttendanceChart from "../../components/AttendanceChart";
 import AttendanceDonutChart from "../../components/AttendanceDonutChart";
 import Skeleton from "../../components/ui/Skeleton";
+import Reveal from "../../components/ui/Reveal";
 
 export default function Dashboard() {
   const [user, setUser] = useState(null);
@@ -97,146 +100,162 @@ export default function Dashboard() {
       </div>
 
       {/* Overview */}
-      <div>
-        <h2 className="text-2xl font-semibold tracking-tight text-[var(--text)] mb-6">
-          Overview
-        </h2>
+      <Reveal>
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight text-[var(--text)] mb-6">
+            Overview
+          </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {loadingOverview
-            ? Array.from({ length: 4 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="bg-[var(--surface)] border border-[var(--border)] p-7 rounded-3xl space-y-4"
-                >
-                  <Skeleton className="h-4 w-1/2" />
-                  <Skeleton className="h-10 w-2/3" />
-                  <Skeleton className="h-4 w-1/3" />
-                </div>
-              ))
-            : (
-              <>
-                <Link href="/timetable">
-                  <Card
-                    title="📅 Classes Today"
-                    value={todaysClasses.length}
-                    subtitle={
-                      todaysClasses.length > 0
-                        ? todaysClasses.map((c) => c.subject).slice(0, 3).join(", ")
-                        : "No classes"
-                    }
-                  />
-                </Link>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {loadingOverview
+              ? Array.from({ length: 4 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="bg-[var(--surface)] border border-[var(--border)] p-7 rounded-3xl space-y-4"
+                  >
+                    <Skeleton className="h-4 w-1/2" />
+                    <Skeleton className="h-10 w-2/3" />
+                    <Skeleton className="h-4 w-1/3" />
+                  </div>
+                ))
+              : (
+                <>
+                  <Reveal delay={0.1}>
+                    <Link href="/timetable">
+                      <Card
+                        title="📅 Classes Today"
+                        value={todaysClasses.length}
+                        subtitle={
+                          todaysClasses.length > 0
+                            ? todaysClasses.map((c) => c.subject).slice(0, 3).join(", ")
+                            : "No classes"
+                        }
+                      />
+                    </Link>
+                  </Reveal>
 
-                <Link href="/attendance">
-                  <Card
-                    title="📊 Attendance"
-                    value={
-                      attendanceSummary.length === 0
-                        ? "0%"
-                        : `${Math.round(
-                            attendanceSummary.reduce(
-                              (acc, s) => acc + Number(s.percentage),
-                              0,
-                            ) / attendanceSummary.length,
-                          )}%`
-                    }
-                    subtitle="Overall"
-                  />
-                </Link>
+                  <Reveal delay={0.2}>
+                    <Link href="/attendance">
+                      <Card
+                        title="📊 Attendance"
+                        value={
+                          attendanceSummary.length === 0
+                            ? "0%"
+                            : `${Math.round(
+                                attendanceSummary.reduce(
+                                  (acc, s) => acc + Number(s.percentage),
+                                  0,
+                                ) / attendanceSummary.length,
+                              )}%`
+                        }
+                        subtitle="Overall"
+                      />
+                    </Link>
+                  </Reveal>
 
-                <Link href="/exams">
-                  <Card title="🧪 Upcoming Exams" value="2" subtitle="This week" />
-                </Link>
+                  <Reveal delay={0.3}>
+                    <Link href="/exams">
+                      <Card title="🧪 Upcoming Exams" value="2" subtitle="This week" />
+                    </Link>
+                  </Reveal>
 
-                <Link href="/assignments">
-                  <Card
-                    title="📝 Pending Assignments"
-                    value={assignments.filter((a) => a.status === "pending").length}
-                    subtitle="Due soon"
-                  />
-                </Link>
-              </>
-            )}
+                  <Reveal delay={0.4}>
+                    <Link href="/assignments">
+                      <Card
+                        title="📝 Pending Assignments"
+                        value={assignments.filter((a) => a.status === "pending").length}
+                        subtitle="Due soon"
+                      />
+                    </Link>
+                  </Reveal>
+                </>
+              )}
+          </div>
         </div>
-      </div>
+      </Reveal>
 
       {/* Analytics */}
-      <div>
-        <h2 className="text-2xl font-semibold tracking-tight text-[var(--text)] mb-6">
-          Analytics
-        </h2>
+      <Reveal>
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight text-[var(--text)] mb-6">
+            Analytics
+          </h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {loadingCharts ? (
-            Array.from({ length: 2 }).map((_, i) => (
-              <div
-                key={i}
-                className="bg-[var(--surface)] border border-[var(--border)] p-8 rounded-3xl space-y-4"
-              >
-                <Skeleton className="h-6 w-1/2" />
-                <Skeleton className="h-40 w-full" />
-              </div>
-            ))
-          ) : (
-            <>
-              <div className="bg-[var(--surface)] border border-white/10 p-8 rounded-3xl shadow-lg">
-                <h2 className="text-lg font-semibold mb-4 text-[var(--text)]">
-                  📊 Attendance Overview
-                </h2>
-                <AttendanceChart data={attendanceSummary} />
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {loadingCharts ? (
+              Array.from({ length: 2 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="bg-[var(--surface)] border border-[var(--border)] p-8 rounded-3xl space-y-4"
+                >
+                  <Skeleton className="h-6 w-1/2" />
+                  <Skeleton className="h-40 w-full" />
+                </div>
+              ))
+            ) : (
+              <>
+                <div className="bg-[var(--surface)] border border-white/10 p-8 rounded-3xl shadow-lg">
+                  <h2 className="text-lg font-semibold mb-4 text-[var(--text)]">
+                    📊 Attendance Overview
+                  </h2>
+                  <AttendanceChart data={attendanceSummary} />
+                </div>
 
-              <div className="bg-[var(--surface)] border border-white/10 p-8 rounded-3xl shadow-lg">
-                <h2 className="text-lg font-semibold mb-4 text-[var(--text)]">
-                  🎯 Subject Distribution
-                </h2>
-                <AttendanceDonutChart data={attendanceSummary} />
-              </div>
-            </>
-          )}
+                <div className="bg-[var(--surface)] border border-white/10 p-8 rounded-3xl shadow-lg">
+                  <h2 className="text-lg font-semibold mb-4 text-[var(--text)]">
+                    🎯 Subject Distribution
+                  </h2>
+                  <AttendanceDonutChart data={attendanceSummary} />
+                </div>
+              </>
+            )}
+          </div>
         </div>
-      </div>
+      </Reveal>
 
       {/* Notices */}
-      <div>
-        <h2 className="text-2xl font-semibold tracking-tight text-[var(--text)] mb-6">
-          Latest Notices
-        </h2>
+      <Reveal>
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight text-[var(--text)] mb-6">
+            Latest Notices
+          </h2>
 
-        <div className="bg-[var(--surface)] border border-white/10 p-8 rounded-3xl shadow-lg space-y-4">
-          {loadingNotice ? (
-            <>
-              <Skeleton className="h-6 w-2/3" />
-              <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-4 w-5/6" />
-            </>
-          ) : notice ? (
-            <div className="space-y-2">
-              <p className="font-semibold text-xl text-[var(--text)]">
-                {notice.title}
-              </p>
-              <p className="text-[var(--muted)] leading-relaxed">
-                {notice.message}
-              </p>
-              <p className="text-sm text-[var(--muted)]">{notice.date}</p>
-            </div>
-          ) : (
-            <p className="text-[var(--muted)]">No notices yet</p>
-          )}
+          <div className="bg-[var(--surface)] border border-white/10 p-8 rounded-3xl shadow-lg space-y-4">
+            {loadingNotice ? (
+              <>
+                <Skeleton className="h-6 w-2/3" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-5/6" />
+              </>
+            ) : notice ? (
+              <div className="space-y-2">
+                <p className="font-semibold text-xl text-[var(--text)]">
+                  {notice.title}
+                </p>
+                <p className="text-[var(--muted)] leading-relaxed">
+                  {notice.message}
+                </p>
+                <p className="text-sm text-[var(--muted)]">{notice.date}</p>
+              </div>
+            ) : (
+              <p className="text-[var(--muted)]">No notices yet</p>
+            )}
+          </div>
         </div>
-      </div>
+      </Reveal>
     </div>
   );
 
   function Card({ title, value, subtitle }) {
     return (
-      <div
+      <motion.div
+        whileHover={{ y: -4 }}
+        transition={{ type: "spring", stiffness: 300, damping: 20 }}
         className="
           bg-[var(--surface)]
           border border-white/10
           p-7 rounded-3xl
-          shadow-lg hover:-translate-y-1 hover:shadow-xl
+          shadow-lg hover:shadow-xl
           transition-all duration-300
           cursor-pointer group
         "
@@ -250,7 +269,7 @@ export default function Dashboard() {
         </h2>
 
         <p className="text-[var(--muted)] text-sm mt-2">{subtitle}</p>
-      </div>
+      </motion.div>
     );
   }
 }

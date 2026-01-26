@@ -44,9 +44,7 @@ export default function RootLayout({
           {!hideNavbar && <Navbar />}
           <Toaster position="top-right" />
 
-          <main className="max-w-7xl mx-auto px-6 py-8">
-            {children}
-          </main>
+          <main className="max-w-7xl mx-auto px-6 pt-28 pb-10">{children}</main>
         </AuthProvider>
       </body>
     </html>
