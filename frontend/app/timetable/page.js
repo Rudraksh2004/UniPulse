@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { Trash2 } from "lucide-react";
+import toast from "react-hot-toast";
 
 const days = [
   "Monday",
@@ -45,30 +46,45 @@ export default function TimetablePage() {
 
   const handleAdd = async (e) => {
     e.preventDefault();
-    if (!subject || !startTime || !endTime) return;
 
-    await fetch("http://localhost:5000/api/timetable", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ subject, day, startTime, endTime }),
-    });
+    if (!subject || !startTime || !endTime) {
+      toast.error("All fields are required");
+      return;
+    }
 
-    setSubject("");
-    setStartTime("");
-    setEndTime("");
-    fetchClasses();
+    try {
+      await fetch("http://localhost:5000/api/timetable", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ subject, day, startTime, endTime }),
+      });
+
+      setSubject("");
+      setStartTime("");
+      setEndTime("");
+
+      toast.success("Class added");
+      fetchClasses();
+    } catch {
+      toast.error("Failed to add class");
+    }
   };
 
   const deleteClass = async (id) => {
-    await fetch(`http://localhost:5000/api/timetable/${id}`, {
-      method: "DELETE",
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    try {
+      await fetch(`http://localhost:5000/api/timetable/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
-    fetchClasses();
+      toast.success("Class deleted");
+      fetchClasses();
+    } catch {
+      toast.error("Failed to delete class");
+    }
   };
 
   if (!user) return null;

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
+import toast from "react-hot-toast";
 
 export default function AssignmentsPage() {
   const { user } = useAuth();
@@ -34,43 +35,62 @@ export default function AssignmentsPage() {
 
   const handleAdd = async (e) => {
     e.preventDefault();
-    if (!title || !subject || !dueDate) return;
+    if (!title || !subject || !dueDate) {
+      toast.error("All fields are required");
+      return;
+    }
 
-    await fetch("http://localhost:5000/api/assignments", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ title, subject, dueDate }),
-    });
+    try {
+      await fetch("http://localhost:5000/api/assignments", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ title, subject, dueDate }),
+      });
 
-    setTitle("");
-    setSubject("");
-    setDueDate("");
-    fetchAssignments();
+      setTitle("");
+      setSubject("");
+      setDueDate("");
+
+      toast.success("Assignment added");
+      fetchAssignments();
+    } catch {
+      toast.error("Failed to add assignment");
+    }
   };
 
   const markSubmitted = async (id) => {
-    await fetch(`http://localhost:5000/api/assignments/${id}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ status: "submitted" }),
-    });
+    try {
+      await fetch(`http://localhost:5000/api/assignments/${id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ status: "submitted" }),
+      });
 
-    fetchAssignments();
+      toast.success("Marked as submitted");
+      fetchAssignments();
+    } catch {
+      toast.error("Failed to update assignment");
+    }
   };
 
   const deleteAssignment = async (id) => {
-    await fetch(`http://localhost:5000/api/assignments/${id}`, {
-      method: "DELETE",
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    try {
+      await fetch(`http://localhost:5000/api/assignments/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
-    fetchAssignments();
+      toast.success("Assignment deleted");
+      fetchAssignments();
+    } catch {
+      toast.error("Failed to delete assignment");
+    }
   };
 
   if (!user) return null;

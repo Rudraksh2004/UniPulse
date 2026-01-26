@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
+import toast from "react-hot-toast";
 
 export default function NoticesPage() {
   const { user } = useAuth();
@@ -36,32 +37,45 @@ export default function NoticesPage() {
     e.preventDefault();
 
     if (!title || !message || !date) {
-      alert("All fields are required");
+      toast.error("All fields are required");
       return;
     }
 
-    await fetch("http://localhost:5000/api/notices", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ title, message, date }),
-    });
+    try {
+      await fetch("http://localhost:5000/api/notices", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ title, message, date }),
+      });
 
-    setTitle("");
-    setMessage("");
-    setDate("");
-    fetchNotices();
+      setTitle("");
+      setMessage("");
+      setDate("");
+
+      toast.success("Notice posted successfully");
+      fetchNotices();
+    } catch (err) {
+      toast.error("Failed to post notice");
+    }
   };
 
   const deleteNotice = async (id) => {
-    await fetch(`http://localhost:5000/api/notices/${id}`, {
-      method: "DELETE",
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    try {
+      await fetch(`http://localhost:5000/api/notices/${id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
-    fetchNotices();
+      toast.success("Notice deleted");
+      fetchNotices();
+    } catch (err) {
+      toast.error("Failed to delete notice");
+    }
   };
 
   if (!user) return null;

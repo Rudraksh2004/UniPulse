@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
+import toast from "react-hot-toast";
 
 export default function ExamsPage() {
   const { user } = useAuth();
@@ -36,32 +37,45 @@ export default function ExamsPage() {
 
   const handleAdd = async (e) => {
     e.preventDefault();
-    if (!subject || !date || !time) return;
+    if (!subject || !date || !time) {
+      toast.error("All fields are required");
+      return;
+    }
 
-    await fetch("http://localhost:5000/api/exams", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ subject, date, time, type }),
-    });
+    try {
+      await fetch("http://localhost:5000/api/exams", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ subject, date, time, type }),
+      });
 
-    setSubject("");
-    setDate("");
-    setTime("");
-    setType("Exam");
+      setSubject("");
+      setDate("");
+      setTime("");
+      setType("Exam");
 
-    fetchExams();
+      toast.success("Exam added");
+      fetchExams();
+    } catch {
+      toast.error("Failed to add exam");
+    }
   };
 
   const deleteExam = async (id) => {
-    await fetch(`http://localhost:5000/api/exams/${id}`, {
-      method: "DELETE",
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    try {
+      await fetch(`http://localhost:5000/api/exams/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
-    fetchExams();
+      toast.success("Exam deleted");
+      fetchExams();
+    } catch {
+      toast.error("Failed to delete exam");
+    }
   };
 
   if (!user) return null;
@@ -89,7 +103,11 @@ export default function ExamsPage() {
         </h2>
 
         <div className="grid md:grid-cols-4 gap-6">
-          <Input placeholder="Subject name" value={subject} onChange={setSubject} />
+          <Input
+            placeholder="Subject name"
+            value={subject}
+            onChange={setSubject}
+          />
           <Input type="date" value={date} onChange={setDate} />
           <Input type="time" value={time} onChange={setTime} />
           <Select value={type} onChange={setType} />

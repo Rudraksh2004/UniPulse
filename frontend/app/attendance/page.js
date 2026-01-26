@@ -48,23 +48,31 @@ export default function AttendancePage() {
 
   const handleAdd = async (e) => {
     e.preventDefault();
-    if (!subject || !date) return;
+    if (!subject || !date) {
+      toast.error("All fields are required");
+      return;
+    }
 
-    await fetch("http://localhost:5000/api/attendance", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ subject, date, status }),
-    });
+    try {
+      await fetch("http://localhost:5000/api/attendance", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ subject, date, status }),
+      });
 
-    setSubject("");
-    setDate("");
-    setStatus("present");
+      setSubject("");
+      setDate("");
+      setStatus("present");
 
-    fetchRecords();
-    fetchSummary();
+      toast.success("Attendance added");
+      fetchRecords();
+      fetchSummary();
+    } catch {
+      toast.error("Failed to add attendance");
+    }
   };
 
   if (!user) return null;
@@ -156,9 +164,7 @@ export default function AttendancePage() {
                 <span className="text-[var(--muted)]">{r.date}</span>
                 <span
                   className={`font-medium ${
-                    r.status === "present"
-                      ? "text-green-500"
-                      : "text-red-500"
+                    r.status === "present" ? "text-green-500" : "text-red-500"
                   }`}
                 >
                   {r.status}
