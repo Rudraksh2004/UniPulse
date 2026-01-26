@@ -14,20 +14,16 @@ export default function ExamsPage() {
   const [time, setTime] = useState("");
   const [type, setType] = useState("Exam");
 
-  // Get token safely
   useEffect(() => {
     const t = localStorage.getItem("token");
     setToken(t);
   }, []);
 
-  // Fetch exams
   const fetchExams = async () => {
     if (!token) return;
 
     const res = await fetch("http://localhost:5000/api/exams", {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
 
     const data = await res.json();
@@ -38,10 +34,8 @@ export default function ExamsPage() {
     fetchExams();
   }, [token]);
 
-  // Add exam
   const handleAdd = async (e) => {
     e.preventDefault();
-
     if (!subject || !date || !time) return;
 
     await fetch("http://localhost:5000/api/exams", {
@@ -61,13 +55,10 @@ export default function ExamsPage() {
     fetchExams();
   };
 
-  // Delete exam
   const deleteExam = async (id) => {
     await fetch(`http://localhost:5000/api/exams/${id}`, {
       method: "DELETE",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
 
     fetchExams();
@@ -76,77 +67,66 @@ export default function ExamsPage() {
   if (!user) return null;
 
   return (
-    <div className="space-y-10">
-      <h1 className="text-3xl font-bold">🧪 Exams</h1>
+    <div className="space-y-14">
+      {/* Hero */}
+      <div className="relative overflow-hidden bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-10 rounded-[2.5rem] shadow-xl">
+        <div className="absolute inset-0 bg-black/10" />
+        <div className="relative">
+          <h1 className="text-4xl font-bold tracking-tight">🧪 Exams</h1>
+          <p className="text-white/90 mt-2 text-lg">
+            Organize and track your upcoming exams easily
+          </p>
+        </div>
+      </div>
 
       {/* Add Exam */}
       <form
         onSubmit={handleAdd}
-        className="bg-white p-6 rounded-xl shadow space-y-4"
+        className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.5rem] p-10 shadow-xl space-y-8"
       >
-        <h2 className="font-semibold text-lg">Add New Exam</h2>
+        <h2 className="text-xl font-semibold text-[var(--text)]">
+          Add New Exam
+        </h2>
 
-        <input
-          placeholder="Subject"
-          value={subject}
-          onChange={(e) => setSubject(e.target.value)}
-          className="w-full border p-2 rounded"
-        />
+        <div className="grid md:grid-cols-4 gap-6">
+          <Input placeholder="Subject name" value={subject} onChange={setSubject} />
+          <Input type="date" value={date} onChange={setDate} />
+          <Input type="time" value={time} onChange={setTime} />
+          <Select value={type} onChange={setType} />
+        </div>
 
-        <input
-          type="date"
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-          className="w-full border p-2 rounded"
-        />
-
-        <input
-          type="time"
-          value={time}
-          onChange={(e) => setTime(e.target.value)}
-          className="w-full border p-2 rounded"
-        />
-
-        <select
-          value={type}
-          onChange={(e) => setType(e.target.value)}
-          className="w-full border p-2 rounded"
-        >
-          <option value="Exam">Exam</option>
-          <option value="Endsem">Endsem</option>
-          <option value="Midsem">Midsem</option>
-          <option value="Quiz">Quiz</option>
-          <option value="Test">Test</option>
-        </select>
-
-        <button className="bg-black text-white px-4 py-2 rounded">
+        <button className="px-7 py-3 rounded-xl bg-[var(--primary)] text-white font-medium shadow-lg hover:opacity-90 active:scale-[0.98] transition">
           Add Exam
         </button>
       </form>
 
-      {/* List Exams */}
-      <div className="bg-white p-6 rounded-xl shadow">
-        <h2 className="font-semibold text-lg mb-4">📋 Upcoming Exams</h2>
+      {/* Upcoming Exams */}
+      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.5rem] p-10 shadow-xl space-y-6">
+        <h2 className="text-xl font-semibold text-[var(--text)]">
+          📋 Upcoming Exams
+        </h2>
 
         {exams.length === 0 ? (
-          <p className="text-gray-500">No exams added yet</p>
+          <p className="text-[var(--muted)] italic">No exams added yet</p>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-4">
             {exams.map((e) => (
               <div
                 key={e._id}
-                className="flex justify-between items-center border-b pb-2 text-sm"
+                className="flex justify-between items-center p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:shadow-md transition"
               >
                 <div>
-                  <p className="font-semibold">{e.subject}</p>
-                  <p className="text-gray-500">
+                  <p className="font-semibold text-[var(--text)] text-lg">
+                    {e.subject}
+                  </p>
+                  <p className="text-[var(--muted)] text-sm">
                     {e.type} • {e.date} at {e.time}
                   </p>
                 </div>
 
                 <button
                   onClick={() => deleteExam(e._id)}
-                  className="bg-red-500 text-white px-3 py-1 rounded"
+                  className="px-4 py-2 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500/20 transition font-medium"
                 >
                   Delete
                 </button>
@@ -156,5 +136,35 @@ export default function ExamsPage() {
         )}
       </div>
     </div>
+  );
+}
+
+/* ---------- Inputs ---------- */
+
+function Input({ value, onChange, type = "text", placeholder }) {
+  return (
+    <input
+      type={type}
+      placeholder={placeholder}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="w-full px-5 py-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition"
+    />
+  );
+}
+
+function Select({ value, onChange }) {
+  return (
+    <select
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="w-full px-5 py-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition"
+    >
+      <option value="Exam">Exam</option>
+      <option value="Endsem">Endsem</option>
+      <option value="Midsem">Midsem</option>
+      <option value="Quiz">Quiz</option>
+      <option value="Test">Test</option>
+    </select>
   );
 }
