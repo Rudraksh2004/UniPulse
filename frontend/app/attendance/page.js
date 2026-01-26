@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
+import toast from "react-hot-toast";
 
 export default function AttendancePage() {
   const { user } = useAuth();
@@ -22,23 +23,31 @@ export default function AttendancePage() {
   const fetchRecords = async () => {
     if (!token) return;
 
-    const res = await fetch("http://localhost:5000/api/attendance", {
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    try {
+      const res = await fetch("http://localhost:5000/api/attendance", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
-    const data = await res.json();
-    setRecords(data);
+      const data = await res.json();
+      setRecords(data);
+    } catch {
+      toast.error("Failed to load attendance records");
+    }
   };
 
   const fetchSummary = async () => {
     if (!token) return;
 
-    const res = await fetch("http://localhost:5000/api/attendance/summary", {
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    try {
+      const res = await fetch("http://localhost:5000/api/attendance/summary", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
-    const data = await res.json();
-    setSummary(data);
+      const data = await res.json();
+      setSummary(data);
+    } catch {
+      toast.error("Failed to load summary");
+    }
   };
 
   useEffect(() => {
@@ -48,8 +57,9 @@ export default function AttendancePage() {
 
   const handleAdd = async (e) => {
     e.preventDefault();
+
     if (!subject || !date) {
-      toast.error("All fields are required");
+      toast.error("Please fill all fields");
       return;
     }
 
@@ -78,8 +88,8 @@ export default function AttendancePage() {
   if (!user) return null;
 
   return (
-    <div className="space-y-14">
-      {/* Hero (same style as other pages) */}
+    <div className="space-y-16">
+      {/* Hero (unchanged) */}
       <div className="relative overflow-hidden bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-10 rounded-[2.5rem] shadow-xl">
         <div className="absolute inset-0 bg-black/10" />
         <div className="relative">
@@ -93,43 +103,51 @@ export default function AttendancePage() {
       {/* Add Attendance */}
       <form
         onSubmit={handleAdd}
-        className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.5rem] p-10 shadow-xl space-y-8"
+        className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.6rem] p-10 shadow-xl space-y-8"
       >
-        <h2 className="text-xl font-semibold text-[var(--text)]">
-          Mark Attendance
-        </h2>
+        <div className="space-y-1">
+          <h2 className="text-2xl font-semibold text-[var(--text)]">
+            Mark Attendance
+          </h2>
+          <p className="text-sm text-[var(--muted)]">
+            Record today's attendance details
+          </p>
+        </div>
 
         <div className="grid md:grid-cols-3 gap-6">
           <Input
-            placeholder="Subject name"
+            label="Subject"
+            placeholder="e.g. DBMS"
             value={subject}
             onChange={setSubject}
           />
 
-          <Input type="date" value={date} onChange={setDate} />
+          <Input label="Date" type="date" value={date} onChange={setDate} />
 
           <Select value={status} onChange={setStatus} />
         </div>
 
-        <button className="px-7 py-3 rounded-xl bg-[var(--primary)] text-white font-medium shadow-lg hover:opacity-90 active:scale-[0.98] transition">
+        <button className="px-8 py-3.5 rounded-xl bg-[var(--primary)] text-white font-medium shadow-lg hover:opacity-90 active:scale-[0.97] transition">
           Add Record
         </button>
       </form>
 
       {/* Summary */}
-      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.5rem] p-10 shadow-xl space-y-6">
-        <h2 className="text-xl font-semibold text-[var(--text)]">
+      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.6rem] p-10 shadow-xl space-y-6">
+        <h2 className="text-2xl font-semibold text-[var(--text)]">
           📈 Attendance Summary
         </h2>
 
         {summary.length === 0 ? (
-          <p className="text-[var(--muted)] italic">No data yet</p>
+          <p className="text-[var(--muted)] italic">
+            No summary yet — start marking attendance 📘
+          </p>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-5">
             {summary.map((s, i) => (
               <div
                 key={i}
-                className="flex justify-between items-center p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)]"
+                className="flex justify-between items-center p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:shadow-md transition"
               >
                 <span className="font-medium text-[var(--text)]">
                   {s.subject}
@@ -144,19 +162,21 @@ export default function AttendancePage() {
       </div>
 
       {/* Records */}
-      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.5rem] p-10 shadow-xl space-y-6">
-        <h2 className="text-xl font-semibold text-[var(--text)]">
+      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.6rem] p-10 shadow-xl space-y-6">
+        <h2 className="text-2xl font-semibold text-[var(--text)]">
           📋 All Records
         </h2>
 
         {records.length === 0 ? (
-          <p className="text-[var(--muted)] italic">No attendance marked yet</p>
+          <p className="text-[var(--muted)] italic">
+            No attendance marked yet
+          </p>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-5">
             {records.map((r) => (
               <div
                 key={r._id}
-                className="grid grid-cols-3 gap-4 p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)]"
+                className="grid grid-cols-3 gap-4 p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:shadow-md transition"
               >
                 <span className="text-[var(--text)] font-medium">
                   {r.subject}
@@ -178,29 +198,39 @@ export default function AttendancePage() {
   );
 }
 
-/* ---------- Reusable Inputs ---------- */
+/* ---------- Inputs ---------- */
 
-function Input({ value, onChange, type = "text", placeholder }) {
+function Input({ value, onChange, type = "text", placeholder, label }) {
   return (
-    <input
-      type={type}
-      placeholder={placeholder}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className="w-full px-5 py-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition"
-    />
+    <div className="space-y-1.5">
+      {label && (
+        <label className="text-sm font-medium text-[var(--text)]">
+          {label}
+        </label>
+      )}
+      <input
+        type={type}
+        placeholder={placeholder}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full px-5 py-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition"
+      />
+    </div>
   );
 }
 
 function Select({ value, onChange }) {
   return (
-    <select
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className="w-full px-5 py-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition"
-    >
-      <option value="present">Present</option>
-      <option value="absent">Absent</option>
-    </select>
+    <div className="space-y-1.5">
+      <label className="text-sm font-medium text-[var(--text)]">Status</label>
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full px-5 py-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition"
+      >
+        <option value="present">Present</option>
+        <option value="absent">Absent</option>
+      </select>
+    </div>
   );
 }
