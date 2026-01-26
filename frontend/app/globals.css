@@ -8,6 +8,7 @@
   --accent: #F97316;
   --text: #042F2E;
   --muted: #334155;
+  --border: rgba(0, 0, 0, 0.12);
 }
 
 .dark {
@@ -18,6 +19,7 @@
   --accent: #22C55E;
   --text: #F8FAFC;
   --muted: #94A3B8;
+  --border: rgba(255, 255, 255, 0.06);
 }
 
 body {
