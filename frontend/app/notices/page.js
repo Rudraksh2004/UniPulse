@@ -21,12 +21,16 @@ export default function NoticesPage() {
   const fetchNotices = async () => {
     if (!token) return;
 
-    const res = await fetch("http://localhost:5000/api/notices", {
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    try {
+      const res = await fetch("http://localhost:5000/api/notices", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
-    const data = await res.json();
-    setNotices(data);
+      const data = await res.json();
+      setNotices(data);
+    } catch {
+      toast.error("Failed to load notices");
+    }
   };
 
   useEffect(() => {
@@ -37,7 +41,7 @@ export default function NoticesPage() {
     e.preventDefault();
 
     if (!title || !message || !date) {
-      toast.error("All fields are required");
+      toast.error("Please fill all fields");
       return;
     }
 
@@ -55,14 +59,16 @@ export default function NoticesPage() {
       setMessage("");
       setDate("");
 
-      toast.success("Notice posted successfully");
+      toast.success("Notice posted");
       fetchNotices();
-    } catch (err) {
+    } catch {
       toast.error("Failed to post notice");
     }
   };
 
   const deleteNotice = async (id) => {
+    if (!confirm("Delete this notice?")) return;
+
     try {
       await fetch(`http://localhost:5000/api/notices/${id}`, {
         method: "DELETE",
@@ -73,7 +79,7 @@ export default function NoticesPage() {
 
       toast.success("Notice deleted");
       fetchNotices();
-    } catch (err) {
+    } catch {
       toast.error("Failed to delete notice");
     }
   };
@@ -81,8 +87,8 @@ export default function NoticesPage() {
   if (!user) return null;
 
   return (
-    <div className="space-y-14">
-      {/* Hero */}
+    <div className="space-y-16">
+      {/* Hero (unchanged) */}
       <div className="relative overflow-hidden bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-10 rounded-[2.5rem] shadow-xl">
         <div className="absolute inset-0 bg-black/10" />
         <div className="relative">
@@ -96,24 +102,35 @@ export default function NoticesPage() {
       {/* Add Notice */}
       <form
         onSubmit={handleAdd}
-        className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.5rem] p-10 shadow-xl space-y-8"
+        className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.6rem] p-10 shadow-xl space-y-8"
       >
-        <h2 className="text-xl font-semibold text-[var(--text)]">
-          Post New Notice
-        </h2>
+        <div className="space-y-1">
+          <h2 className="text-2xl font-semibold text-[var(--text)]">
+            Post New Notice
+          </h2>
+          <p className="text-sm text-[var(--muted)]">
+            Share important updates with students
+          </p>
+        </div>
 
         <div className="grid md:grid-cols-2 gap-6">
-          <Input placeholder="Title" value={title} onChange={setTitle} />
-          <Input type="date" value={date} onChange={setDate} />
+          <Input
+            label="Title"
+            placeholder="e.g. Midsem postponed"
+            value={title}
+            onChange={setTitle}
+          />
+          <Input label="Date" type="date" value={date} onChange={setDate} />
         </div>
 
         <Textarea
-          placeholder="Write the notice message here..."
+          label="Message"
+          placeholder="Write the notice details here..."
           value={message}
           onChange={setMessage}
         />
 
-        <button className="px-7 py-3 rounded-xl bg-[var(--primary)] text-white font-medium shadow-lg hover:opacity-90 active:scale-[0.98] transition">
+        <button className="px-8 py-3.5 rounded-xl bg-[var(--primary)] text-white font-medium shadow-lg hover:opacity-90 active:scale-[0.97] transition">
           Post Notice
         </button>
       </form>
@@ -121,16 +138,18 @@ export default function NoticesPage() {
       {/* Notices List */}
       <div className="space-y-6">
         {notices.length === 0 ? (
-          <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.5rem] p-10 shadow-xl text-center">
-            <p className="text-[var(--muted)] italic">No notices yet</p>
+          <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.6rem] p-10 shadow-xl text-center">
+            <p className="text-[var(--muted)] italic">
+              No notices yet — post your first one 📌
+            </p>
           </div>
         ) : (
           notices.map((n) => (
             <div
               key={n._id}
-              className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.2rem] p-8 shadow-lg space-y-4 hover:shadow-xl transition-all"
+              className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.3rem] p-8 shadow-lg space-y-4 hover:shadow-xl transition"
             >
-              <div className="flex justify-between items-start gap-4">
+              <div className="flex justify-between items-start gap-6">
                 <div>
                   <h3 className="text-lg font-semibold text-[var(--text)]">
                     {n.title}
@@ -140,7 +159,7 @@ export default function NoticesPage() {
 
                 <button
                   onClick={() => deleteNotice(n._id)}
-                  className="px-4 py-2 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500/20 transition font-medium"
+                  className="px-4 py-2 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500/20 active:scale-95 transition font-medium text-sm"
                 >
                   Delete
                 </button>
@@ -159,26 +178,40 @@ export default function NoticesPage() {
 
 /* ---------- Inputs ---------- */
 
-function Input({ value, onChange, type = "text", placeholder }) {
+function Input({ value, onChange, type = "text", placeholder, label }) {
   return (
-    <input
-      type={type}
-      placeholder={placeholder}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className="w-full px-5 py-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition"
-    />
+    <div className="space-y-1.5">
+      {label && (
+        <label className="text-sm font-medium text-[var(--text)]">
+          {label}
+        </label>
+      )}
+      <input
+        type={type}
+        placeholder={placeholder}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full px-5 py-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition"
+      />
+    </div>
   );
 }
 
-function Textarea({ value, onChange, placeholder }) {
+function Textarea({ value, onChange, placeholder, label }) {
   return (
-    <textarea
-      rows={4}
-      placeholder={placeholder}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className="w-full px-5 py-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition resize-none"
-    />
+    <div className="space-y-1.5">
+      {label && (
+        <label className="text-sm font-medium text-[var(--text)]">
+          {label}
+        </label>
+      )}
+      <textarea
+        rows={5}
+        placeholder={placeholder}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full px-5 py-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition resize-none"
+      />
+    </div>
   );
 }
