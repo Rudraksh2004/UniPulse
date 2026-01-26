@@ -21,12 +21,16 @@ export default function AssignmentsPage() {
   const fetchAssignments = async () => {
     if (!token) return;
 
-    const res = await fetch("http://localhost:5000/api/assignments", {
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    try {
+      const res = await fetch("http://localhost:5000/api/assignments", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
-    const data = await res.json();
-    setAssignments(data);
+      const data = await res.json();
+      setAssignments(data);
+    } catch {
+      toast.error("Failed to load assignments");
+    }
   };
 
   useEffect(() => {
@@ -35,8 +39,9 @@ export default function AssignmentsPage() {
 
   const handleAdd = async (e) => {
     e.preventDefault();
+
     if (!title || !subject || !dueDate) {
-      toast.error("All fields are required");
+      toast.error("Please fill all fields");
       return;
     }
 
@@ -96,8 +101,8 @@ export default function AssignmentsPage() {
   if (!user) return null;
 
   return (
-    <div className="space-y-14">
-      {/* Hero */}
+    <div className="space-y-16">
+      {/* Hero (unchanged) */}
       <div className="relative overflow-hidden bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-10 rounded-[2.5rem] shadow-xl">
         <div className="absolute inset-0 bg-black/10" />
         <div className="relative">
@@ -108,22 +113,42 @@ export default function AssignmentsPage() {
         </div>
       </div>
 
-      {/* Add Form */}
+      {/* Add Assignment */}
       <form
         onSubmit={handleAdd}
-        className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.5rem] p-10 shadow-xl space-y-8"
+        className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.6rem] p-10 shadow-xl space-y-8"
       >
-        <h2 className="text-xl font-semibold text-[var(--text)]">
-          Add New Assignment
-        </h2>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          <Input placeholder="Title" value={title} onChange={setTitle} />
-          <Input placeholder="Subject" value={subject} onChange={setSubject} />
-          <Input type="date" value={dueDate} onChange={setDueDate} />
+        <div className="space-y-1">
+          <h2 className="text-2xl font-semibold text-[var(--text)]">
+            Add New Assignment
+          </h2>
+          <p className="text-sm text-[var(--muted)]">
+            Keep track of deadlines and tasks
+          </p>
         </div>
 
-        <button className="px-7 py-3 rounded-xl bg-[var(--primary)] text-white font-medium shadow-lg hover:opacity-90 active:scale-[0.98] transition">
+        <div className="grid md:grid-cols-3 gap-6">
+          <Input
+            label="Title"
+            placeholder="e.g. OS Lab Report"
+            value={title}
+            onChange={setTitle}
+          />
+          <Input
+            label="Subject"
+            placeholder="e.g. Operating Systems"
+            value={subject}
+            onChange={setSubject}
+          />
+          <Input
+            label="Due date"
+            type="date"
+            value={dueDate}
+            onChange={setDueDate}
+          />
+        </div>
+
+        <button className="px-8 py-3.5 rounded-xl bg-[var(--primary)] text-white font-medium shadow-lg hover:opacity-90 active:scale-[0.97] transition">
           Add Assignment
         </button>
       </form>
@@ -131,7 +156,7 @@ export default function AssignmentsPage() {
       {/* Assignments List */}
       <div className="space-y-6">
         {assignments.length === 0 ? (
-          <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.5rem] p-10 shadow-xl text-center">
+          <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.6rem] p-10 shadow-xl text-center">
             <p className="text-[var(--muted)] italic">
               No assignments added yet
             </p>
@@ -140,16 +165,16 @@ export default function AssignmentsPage() {
           assignments.map((a) => (
             <div
               key={a._id}
-              className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.2rem] p-8 shadow-lg flex justify-between items-center hover:shadow-xl transition-all"
+              className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.4rem] p-8 shadow-lg flex justify-between items-center hover:shadow-xl transition-all"
             >
-              <div>
+              <div className="space-y-1">
                 <h3 className="text-lg font-semibold text-[var(--text)]">
                   {a.title}
                 </h3>
-                <p className="text-sm text-[var(--muted)] mt-1">
-                  {a.subject} • Due: {a.dueDate}
+                <p className="text-sm text-[var(--muted)]">
+                  {a.subject} • Due {a.dueDate}
                 </p>
-                <p className="text-xs mt-1">
+                <p className="text-xs">
                   Status:{" "}
                   <span
                     className={`font-medium ${
@@ -190,14 +215,21 @@ export default function AssignmentsPage() {
 
 /* ---------- Inputs ---------- */
 
-function Input({ value, onChange, type = "text", placeholder }) {
+function Input({ value, onChange, type = "text", placeholder, label }) {
   return (
-    <input
-      type={type}
-      placeholder={placeholder}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className="w-full px-5 py-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition"
-    />
+    <div className="space-y-1.5">
+      {label && (
+        <label className="text-sm font-medium text-[var(--text)]">
+          {label}
+        </label>
+      )}
+      <input
+        type={type}
+        placeholder={placeholder}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full px-5 py-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition"
+      />
+    </div>
   );
 }
