@@ -1,12 +1,15 @@
-"use client";
-
-import { usePathname } from "next/navigation";
-import { useEffect } from "react";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { AuthProvider } from "../context/AuthContext";
-import Navbar from "../components/Navbar";
-import { Toaster } from "react-hot-toast";
+import { Geist, Geist_Mono } from "next/font/google";
+import ClientProviders from "./providers";
+
+export const metadata = {
+  title: "UniPulse",
+  icons: {
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
+  },
+};
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,13 +26,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const pathname = usePathname();
-  const hideNavbar = pathname === "/login";
-
-  useEffect(() => {
-    document.title = "UniPulse";
-  }, []);
-
   return (
     <html lang="en" suppressHydrationWarning>
       <body
@@ -40,12 +36,7 @@ export default function RootLayout({
           text-gray-900 dark:text-gray-100
         `}
       >
-        <AuthProvider>
-          {!hideNavbar && <Navbar />}
-          <Toaster position="top-right" />
-
-          <main className="max-w-7xl mx-auto px-6 pt-28 pb-10">{children}</main>
-        </AuthProvider>
+        <ClientProviders>{children}</ClientProviders>
       </body>
     </html>
   );

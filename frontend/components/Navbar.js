@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import Logo from "./ui/Logo";
 import LogoIcon from "./ui/LogoIcon";
+import Image from "next/image";
 
 const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -92,7 +93,14 @@ export default function Navbar() {
       >
         {/* Logo */}
         <div className="flex items-center gap-3">
-          <LogoIcon size={38} />
+          <Image
+            src="/icon.png"
+            alt="UniPulse"
+            width={40}
+            height={40}
+            className="rounded-xl"
+          />
+
           <span className="hidden sm:block font-bold text-lg bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent">
             UniPulse
           </span>
