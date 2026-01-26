@@ -4,20 +4,15 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
+import Skeleton from "../../components/ui/Skeleton";
 
-const days = [
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-];
+const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 export default function TimetablePage() {
   const { user } = useAuth();
   const [token, setToken] = useState(null);
   const [classes, setClasses] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   const [subject, setSubject] = useState("");
   const [day, setDay] = useState("Monday");
@@ -32,12 +27,20 @@ export default function TimetablePage() {
   const fetchClasses = async () => {
     if (!token) return;
 
-    const res = await fetch("http://localhost:5000/api/timetable", {
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    try {
+      setLoading(true);
 
-    const data = await res.json();
-    setClasses(data);
+      const res = await fetch("http://localhost:5000/api/timetable", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      const data = await res.json();
+      setClasses(data);
+    } catch (err) {
+      toast.error("Failed to load timetable");
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -112,11 +115,7 @@ export default function TimetablePage() {
         </h2>
 
         <div className="grid md:grid-cols-2 gap-6">
-          <Input
-            placeholder="Subject name"
-            value={subject}
-            onChange={setSubject}
-          />
+          <Input placeholder="Subject name" value={subject} onChange={setSubject} />
           <Select value={day} onChange={setDay} />
           <Input type="time" value={startTime} onChange={setStartTime} />
           <Input type="time" value={endTime} onChange={setEndTime} />
@@ -127,59 +126,70 @@ export default function TimetablePage() {
         </button>
       </form>
 
-      {/* Weekly Cards */}
+      {/* Weekly Cards with Skeleton */}
       <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-10">
-        {days.map((d) => {
-          const dayClasses = classes.filter((c) => c.day === d);
+        {loading
+          ? Array.from({ length: 6 }).map((_, i) => (
+              <div
+                key={i}
+                className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.2rem] p-8 space-y-4"
+              >
+                <Skeleton className="h-6 w-1/2" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-5/6" />
+              </div>
+            ))
+          : days.map((d) => {
+              const dayClasses = classes.filter((c) => c.day === d);
 
-          return (
-            <div
-              key={d}
-              className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.2rem] p-8 shadow-lg hover:shadow-xl transition-all"
-            >
-              <h3 className="text-xl font-semibold text-[var(--text)] mb-6">
-                {d}
-              </h3>
+              return (
+                <div
+                  key={d}
+                  className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.2rem] p-8 shadow-lg hover:shadow-xl transition-all"
+                >
+                  <h3 className="text-xl font-semibold text-[var(--text)] mb-6">
+                    {d}
+                  </h3>
 
-              {dayClasses.length === 0 ? (
-                <p className="text-sm text-[var(--muted)] italic">
-                  No classes scheduled
-                </p>
-              ) : (
-                <div className="space-y-4">
-                  {dayClasses.map((c) => (
-                    <div
-                      key={c._id}
-                      className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] flex justify-between items-center hover:shadow-md transition"
-                    >
-                      <div>
-                        <p className="font-medium text-[var(--text)]">
-                          {c.subject}
-                        </p>
-                        <p className="text-sm text-[var(--muted)] mt-1">
-                          {c.startTime} – {c.endTime}
-                        </p>
-                      </div>
+                  {dayClasses.length === 0 ? (
+                    <p className="text-sm text-[var(--muted)] italic">
+                      No classes scheduled
+                    </p>
+                  ) : (
+                    <div className="space-y-4">
+                      {dayClasses.map((c) => (
+                        <div
+                          key={c._id}
+                          className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] flex justify-between items-center hover:shadow-md transition"
+                        >
+                          <div>
+                            <p className="font-medium text-[var(--text)]">
+                              {c.subject}
+                            </p>
+                            <p className="text-sm text-[var(--muted)] mt-1">
+                              {c.startTime} – {c.endTime}
+                            </p>
+                          </div>
 
-                      <button
-                        onClick={() => deleteClass(c._id)}
-                        className="p-2.5 rounded-lg bg-red-500/10 text-red-500 hover:bg-red-500/20 transition"
-                      >
-                        <Trash2 size={16} />
-                      </button>
+                          <button
+                            onClick={() => deleteClass(c._id)}
+                            className="p-2.5 rounded-lg bg-red-500/10 text-red-500 hover:bg-red-500/20 transition"
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  )}
                 </div>
-              )}
-            </div>
-          );
-        })}
+              );
+            })}
       </div>
     </div>
   );
 }
 
-/* ---------- Components ---------- */
+/* ---------- Inputs ---------- */
 
 function Input({ value, onChange, type = "text", placeholder }) {
   return (
