@@ -16,8 +16,6 @@ import {
   ChevronDown,
   User,
 } from "lucide-react";
-import Logo from "./ui/Logo";
-import LogoIcon from "./ui/LogoIcon";
 import Image from "next/image";
 
 const navItems = [
@@ -39,20 +37,26 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const u = localStorage.getItem("user");
-    if (u) setUser(JSON.parse(u));
+    // SAFE USER PARSING
+    try {
+      const u = localStorage.getItem("user");
+      if (u && u !== "undefined") {
+        setUser(JSON.parse(u));
+      }
+    } catch {
+      localStorage.removeItem("user");
+    }
 
+    // Theme
     const theme = localStorage.getItem("theme");
     if (theme === "dark") {
       document.documentElement.classList.add("dark");
       setDark(true);
     }
 
-    const onScroll = () => {
-      setScrolled(window.scrollY > 10);
-    };
-
+    const onScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", onScroll);
+
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -83,7 +87,6 @@ export default function Navbar() {
           px-6
           flex items-center justify-between
           transition-all duration-300
-
           ${
             scrolled
               ? "py-2 bg-white/80 dark:bg-zinc-950/80 shadow-xl border-slate-200/60 dark:border-zinc-800/60"
@@ -100,7 +103,6 @@ export default function Navbar() {
             height={40}
             className="rounded-xl"
           />
-
           <span className="hidden sm:block font-bold text-lg bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent">
             UniPulse
           </span>
@@ -133,7 +135,7 @@ export default function Navbar() {
 
         {/* Right Controls */}
         <div className="flex items-center gap-3 relative">
-          {/* Theme toggle */}
+          {/* Theme */}
           <button
             onClick={toggleTheme}
             className="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-zinc-800 transition"
