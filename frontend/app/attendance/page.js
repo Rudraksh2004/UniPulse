@@ -14,34 +14,27 @@ export default function AttendancePage() {
   const [date, setDate] = useState("");
   const [status, setStatus] = useState("present");
 
-  // Get token
   useEffect(() => {
     const t = localStorage.getItem("token");
     setToken(t);
   }, []);
 
-  // Fetch attendance records
   const fetchRecords = async () => {
     if (!token) return;
 
     const res = await fetch("http://localhost:5000/api/attendance", {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
 
     const data = await res.json();
     setRecords(data);
   };
 
-  // Fetch summary
   const fetchSummary = async () => {
     if (!token) return;
 
     const res = await fetch("http://localhost:5000/api/attendance/summary", {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
     });
 
     const data = await res.json();
@@ -53,10 +46,8 @@ export default function AttendancePage() {
     fetchSummary();
   }, [token]);
 
-  // Add attendance
   const handleAdd = async (e) => {
     e.preventDefault();
-
     if (!subject || !date) return;
 
     await fetch("http://localhost:5000/api/attendance", {
@@ -79,59 +70,65 @@ export default function AttendancePage() {
   if (!user) return null;
 
   return (
-    <div className="space-y-10">
-      <h1 className="text-3xl font-bold">📊 Attendance</h1>
+    <div className="space-y-14">
+      {/* Hero (same style as other pages) */}
+      <div className="relative overflow-hidden bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-10 rounded-[2.5rem] shadow-xl">
+        <div className="absolute inset-0 bg-black/10" />
+        <div className="relative">
+          <h1 className="text-4xl font-bold tracking-tight">📊 Attendance</h1>
+          <p className="text-white/90 mt-2 text-lg">
+            Track and manage your attendance easily
+          </p>
+        </div>
+      </div>
 
       {/* Add Attendance */}
       <form
         onSubmit={handleAdd}
-        className="bg-white p-6 rounded-xl shadow space-y-4"
+        className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.5rem] p-10 shadow-xl space-y-8"
       >
-        <h2 className="font-semibold text-lg">Mark Attendance</h2>
+        <h2 className="text-xl font-semibold text-[var(--text)]">
+          Mark Attendance
+        </h2>
 
-        <input
-          placeholder="Subject"
-          value={subject}
-          onChange={(e) => setSubject(e.target.value)}
-          className="w-full border p-2 rounded"
-        />
+        <div className="grid md:grid-cols-3 gap-6">
+          <Input
+            placeholder="Subject name"
+            value={subject}
+            onChange={setSubject}
+          />
 
-        <input
-          type="date"
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-          className="w-full border p-2 rounded"
-        />
+          <Input type="date" value={date} onChange={setDate} />
 
-        <select
-          value={status}
-          onChange={(e) => setStatus(e.target.value)}
-          className="w-full border p-2 rounded"
-        >
-          <option value="present">Present</option>
-          <option value="absent">Absent</option>
-        </select>
+          <Select value={status} onChange={setStatus} />
+        </div>
 
-        <button className="bg-black text-white px-4 py-2 rounded">
+        <button className="px-7 py-3 rounded-xl bg-[var(--primary)] text-white font-medium shadow-lg hover:opacity-90 active:scale-[0.98] transition">
           Add Record
         </button>
       </form>
 
       {/* Summary */}
-      <div className="bg-white p-6 rounded-xl shadow">
-        <h2 className="font-semibold text-lg mb-4">📈 Attendance Summary</h2>
+      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.5rem] p-10 shadow-xl space-y-6">
+        <h2 className="text-xl font-semibold text-[var(--text)]">
+          📈 Attendance Summary
+        </h2>
 
         {summary.length === 0 ? (
-          <p className="text-gray-500">No data yet</p>
+          <p className="text-[var(--muted)] italic">No data yet</p>
         ) : (
-          <div className="space-y-2">
+          <div className="space-y-4">
             {summary.map((s, i) => (
               <div
                 key={i}
-                className="flex justify-between border-b pb-2 text-sm"
+                className="flex justify-between items-center p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)]"
               >
-                <span>{s.subject}</span>
-                <span>{s.percentage}% ({s.present}/{s.total})</span>
+                <span className="font-medium text-[var(--text)]">
+                  {s.subject}
+                </span>
+                <span className="text-[var(--muted)]">
+                  {s.percentage}% ({s.present}/{s.total})
+                </span>
               </div>
             ))}
           </div>
@@ -139,26 +136,30 @@ export default function AttendancePage() {
       </div>
 
       {/* Records */}
-      <div className="bg-white p-6 rounded-xl shadow">
-        <h2 className="font-semibold text-lg mb-4">📋 All Records</h2>
+      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.5rem] p-10 shadow-xl space-y-6">
+        <h2 className="text-xl font-semibold text-[var(--text)]">
+          📋 All Records
+        </h2>
 
         {records.length === 0 ? (
-          <p className="text-gray-500">No attendance marked yet</p>
+          <p className="text-[var(--muted)] italic">No attendance marked yet</p>
         ) : (
-          <div className="space-y-2">
+          <div className="space-y-4">
             {records.map((r) => (
               <div
                 key={r._id}
-                className="flex justify-between border-b pb-2 text-sm"
+                className="grid grid-cols-3 gap-4 p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)]"
               >
-                <span>{r.subject}</span>
-                <span>{r.date}</span>
+                <span className="text-[var(--text)] font-medium">
+                  {r.subject}
+                </span>
+                <span className="text-[var(--muted)]">{r.date}</span>
                 <span
-                  className={
+                  className={`font-medium ${
                     r.status === "present"
-                      ? "text-green-600"
-                      : "text-red-600"
-                  }
+                      ? "text-green-500"
+                      : "text-red-500"
+                  }`}
                 >
                   {r.status}
                 </span>
@@ -168,5 +169,32 @@ export default function AttendancePage() {
         )}
       </div>
     </div>
+  );
+}
+
+/* ---------- Reusable Inputs ---------- */
+
+function Input({ value, onChange, type = "text", placeholder }) {
+  return (
+    <input
+      type={type}
+      placeholder={placeholder}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="w-full px-5 py-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition"
+    />
+  );
+}
+
+function Select({ value, onChange }) {
+  return (
+    <select
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="w-full px-5 py-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition"
+    >
+      <option value="present">Present</option>
+      <option value="absent">Absent</option>
+    </select>
   );
 }
