@@ -37,17 +37,20 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    // SAFE USER PARSING
     try {
       const u = localStorage.getItem("user");
-      if (u && u !== "undefined") {
-        setUser(JSON.parse(u));
+
+      if (u) {
+        const parsed = JSON.parse(u);
+        if (parsed && typeof parsed === "object") {
+          setUser(parsed);
+        }
       }
     } catch {
       localStorage.removeItem("user");
+      setUser(null);
     }
 
-    // Theme
     const theme = localStorage.getItem("theme");
     if (theme === "dark") {
       document.documentElement.classList.add("dark");
@@ -55,8 +58,8 @@ export default function Navbar() {
     }
 
     const onScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", onScroll);
 
+    window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 

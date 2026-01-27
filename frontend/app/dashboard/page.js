@@ -28,8 +28,18 @@ export default function Dashboard() {
     const storedUser = localStorage.getItem("user");
     const storedToken = localStorage.getItem("token");
 
-    if (storedUser) setUser(JSON.parse(storedUser));
-    if (storedToken) setToken(storedToken);
+    if (storedUser && storedUser !== "undefined") {
+      try {
+        setUser(JSON.parse(storedUser));
+      } catch {
+        localStorage.removeItem("user");
+        setUser(null);
+      }
+    }
+
+    if (storedToken && storedToken !== "undefined") {
+      setToken(storedToken);
+    }
   }, []);
 
   useEffect(() => {

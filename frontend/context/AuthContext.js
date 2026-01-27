@@ -11,11 +11,23 @@ export function AuthProvider({ children }) {
   const router = useRouter();
 
   useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    const token = localStorage.getItem("token");
+    try {
+      const storedUser = localStorage.getItem("user");
+      const token = localStorage.getItem("token");
 
-    if (storedUser && token) {
-      setUser(JSON.parse(storedUser));
+      if (storedUser && token) {
+        const parsed = JSON.parse(storedUser);
+        if (parsed && typeof parsed === "object") {
+          setUser(parsed);
+        } else {
+          localStorage.removeItem("user");
+          localStorage.removeItem("token");
+        }
+      }
+    } catch (err) {
+      console.error("Corrupted localStorage, cleaning...", err);
+      localStorage.removeItem("user");
+      localStorage.removeItem("token");
     }
 
     setLoading(false);
