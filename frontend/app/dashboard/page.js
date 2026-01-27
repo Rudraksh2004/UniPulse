@@ -5,14 +5,16 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
+import { useAuth } from "../../context/AuthContext";
+
 import AttendanceChart from "../../components/AttendanceChart";
 import AttendanceDonutChart from "../../components/AttendanceDonutChart";
 import Skeleton from "../../components/ui/Skeleton";
 import Reveal from "../../components/ui/Reveal";
 
 export default function Dashboard() {
-  const [user, setUser] = useState(null);
-  const [token, setToken] = useState(null);
+  const { user } = useAuth();
+
   const [notice, setNotice] = useState(null);
   const [assignments, setAssignments] = useState([]);
   const [attendanceSummary, setAttendanceSummary] = useState([]);
@@ -24,24 +26,12 @@ export default function Dashboard() {
 
   const pathname = usePathname();
 
-  useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    const storedToken = localStorage.getItem("token");
+  const token =
+    typeof window !== "undefined" ? localStorage.getItem("token") : null;
 
-    if (storedUser && storedUser !== "undefined") {
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch {
-        localStorage.removeItem("user");
-        setUser(null);
-      }
-    }
-
-    if (storedToken && storedToken !== "undefined") {
-      setToken(storedToken);
-    }
-  }, []);
-
+  // ============================
+  // FETCH NOTICE
+  // ============================
   useEffect(() => {
     if (!token) return;
 
@@ -54,6 +44,9 @@ export default function Dashboard() {
       .catch(console.error);
   }, [token, pathname]);
 
+  // ============================
+  // FETCH ASSIGNMENTS
+  // ============================
   useEffect(() => {
     if (!token) return;
 
@@ -66,6 +59,9 @@ export default function Dashboard() {
       .catch(console.error);
   }, [token, pathname]);
 
+  // ============================
+  // FETCH ATTENDANCE
+  // ============================
   useEffect(() => {
     if (!token) return;
 
@@ -78,6 +74,9 @@ export default function Dashboard() {
       .catch(console.error);
   }, [token, pathname]);
 
+  // ============================
+  // FETCH TIMETABLE
+  // ============================
   useEffect(() => {
     if (!token) return;
 
@@ -89,14 +88,15 @@ export default function Dashboard() {
       .catch(console.error);
   }, [token, pathname]);
 
-  if (!user) return <p className="p-6">Loading...</p>;
+  // Important fix: stop infinite loading
+  if (!user) return null;
 
   const today = new Date().toLocaleString("en-US", { weekday: "long" });
   const todaysClasses = timetable.filter((c) => c.day === today);
 
   return (
     <div className="space-y-16">
-      {/* Hero (unchanged) */}
+      {/* Hero */}
       <div className="relative overflow-hidden bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-12 rounded-[2.8rem] shadow-xl">
         <div className="absolute inset-0 bg-black/10" />
         <div className="relative space-y-2">
@@ -168,11 +168,7 @@ export default function Dashboard() {
 
                 <Reveal delay={0.3}>
                   <Link href="/exams">
-                    <Card
-                      title="🧪 Upcoming Exams"
-                      value="2"
-                      subtitle="This week"
-                    />
+                    <Card title="🧪 Upcoming Exams" value="2" subtitle="This week" />
                   </Link>
                 </Reveal>
 
@@ -180,9 +176,7 @@ export default function Dashboard() {
                   <Link href="/assignments">
                     <Card
                       title="📝 Pending Assignments"
-                      value={
-                        assignments.filter((a) => a.status === "pending").length
-                      }
+                      value={assignments.filter((a) => a.status === "pending").length}
                       subtitle="Due soon"
                     />
                   </Link>
