@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -13,7 +13,8 @@ import Skeleton from "../../components/ui/Skeleton";
 import Reveal from "../../components/ui/Reveal";
 
 export default function Dashboard() {
-  const { user } = useAuth();
+  const { user, token } = useAuth();
+  const router = useRouter();
 
   const [notice, setNotice] = useState(null);
   const [assignments, setAssignments] = useState([]);
@@ -26,8 +27,12 @@ export default function Dashboard() {
 
   const pathname = usePathname();
 
-  const token =
-    typeof window !== "undefined" ? localStorage.getItem("token") : null;
+  // ✅ Redirect if not logged in
+  useEffect(() => {
+    if (!user || !token) {
+      router.push("/login");
+    }
+  }, [user, token, router]);
 
   // ============================
   // FETCH NOTICE
@@ -88,7 +93,7 @@ export default function Dashboard() {
       .catch(console.error);
   }, [token, pathname]);
 
-  // Important fix: stop infinite loading
+  // While auth is resolving
   if (!user) return null;
 
   const today = new Date().toLocaleString("en-US", { weekday: "long" });

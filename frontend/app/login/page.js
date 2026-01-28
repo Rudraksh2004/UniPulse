@@ -1,18 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import Link from "next/link";
+import { useAuth } from "../../context/AuthContext";
 
 export default function AuthPage() {
   const router = useRouter();
+  const { user, setUser } = useAuth();
 
-  const [mode, setMode] = useState("login"); // login | signup
+  const [mode, setMode] = useState("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // ✅ AUTO REDIRECT IF ALREADY LOGGED IN
+  useEffect(() => {
+    if (user) {
+      router.replace("/dashboard");
+    }
+  }, [user, router]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -31,7 +39,9 @@ export default function AuthPage() {
           : "http://localhost:5000/api/auth/signup";
 
       const body =
-        mode === "login" ? { email, password } : { name, email, password };
+        mode === "login"
+          ? { email, password }
+          : { name, email, password };
 
       const res = await fetch(endpoint, {
         method: "POST",
@@ -45,15 +55,19 @@ export default function AuthPage() {
         throw new Error(data.message || "Something went wrong");
       }
 
-      // Save token & user
+      if (mode === "signup") {
+        toast.success("Account created! Please login.");
+        setMode("login");
+        return;
+      }
+
+      // ✅ LOGIN SUCCESS
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));
 
-      toast.success(
-        mode === "login" ? "Welcome back!" : "Account created successfully",
-      );
+      setUser(data.user); // triggers redirect via useEffect
 
-      router.push("/dashboard");
+      toast.success("Welcome back!");
     } catch (err) {
       toast.error(err.message);
     } finally {
@@ -64,7 +78,7 @@ export default function AuthPage() {
   return (
     <div className="min-h-screen flex items-center justify-center px-6">
       <div className="w-full max-w-md bg-[var(--surface)] border border-[var(--border)] rounded-[2.5rem] p-10 shadow-xl space-y-8">
-        {/* Header */}
+
         <div className="text-center space-y-2">
           <h1 className="text-3xl font-bold text-[var(--text)]">
             {mode === "login" ? "Welcome back" : "Create your account"}
@@ -76,7 +90,6 @@ export default function AuthPage() {
           </p>
         </div>
 
-        {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-6">
           {mode === "signup" && (
             <Input placeholder="Full name" value={name} onChange={setName} />
@@ -103,12 +116,11 @@ export default function AuthPage() {
             {loading
               ? "Please wait..."
               : mode === "login"
-                ? "Login"
-                : "Create Account"}
+              ? "Login"
+              : "Create Account"}
           </button>
         </form>
 
-        {/* Switch */}
         <div className="text-center text-sm text-[var(--muted)]">
           {mode === "login" ? (
             <>
@@ -133,7 +145,6 @@ export default function AuthPage() {
           )}
         </div>
 
-        {/* Footer */}
         <p className="text-xs text-center text-[var(--muted)]">
           By continuing, you agree to UniPulse Terms & Privacy.
         </p>
@@ -141,8 +152,6 @@ export default function AuthPage() {
     </div>
   );
 }
-
-/* ---------- Input ---------- */
 
 function Input({ value, onChange, placeholder, type = "text" }) {
   return (

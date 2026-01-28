@@ -3,31 +3,27 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
-const AuthContext = createContext();
+const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
+  const [token, setToken] = useState(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
+  // Load auth from localStorage once
   useEffect(() => {
-    try {
-      const storedUser = localStorage.getItem("user");
-      const token = localStorage.getItem("token");
+    const storedUser = localStorage.getItem("user");
+    const storedToken = localStorage.getItem("token");
 
-      if (storedUser && token) {
-        const parsed = JSON.parse(storedUser);
-        if (parsed && typeof parsed === "object") {
-          setUser(parsed);
-        } else {
-          localStorage.removeItem("user");
-          localStorage.removeItem("token");
-        }
+    if (storedUser && storedToken && storedUser !== "undefined") {
+      try {
+        setUser(JSON.parse(storedUser));
+        setToken(storedToken);
+      } catch {
+        localStorage.removeItem("user");
+        localStorage.removeItem("token");
       }
-    } catch (err) {
-      console.error("Corrupted localStorage, cleaning...", err);
-      localStorage.removeItem("user");
-      localStorage.removeItem("token");
     }
 
     setLoading(false);
@@ -37,14 +33,17 @@ export function AuthProvider({ children }) {
     localStorage.removeItem("user");
     localStorage.removeItem("token");
     setUser(null);
+    setToken(null);
     router.push("/login");
   };
 
   return (
-    <AuthContext.Provider value={{ user, setUser, logout }}>
+    <AuthContext.Provider value={{ user, token, setUser, setToken, logout }}>
       {!loading && children}
     </AuthContext.Provider>
   );
 }
 
-export const useAuth = () => useContext(AuthContext);
+export function useAuth() {
+  return useContext(AuthContext);
+}

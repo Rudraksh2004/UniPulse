@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
@@ -17,6 +17,7 @@ import {
   User,
 } from "lucide-react";
 import Image from "next/image";
+import { useAuth } from "../context/AuthContext"; // ✅ ONLY source of user
 
 const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -29,28 +30,13 @@ const navItems = [
 
 export default function Navbar() {
   const pathname = usePathname();
-  const router = useRouter();
+  const { user, logout } = useAuth(); // ✅ context only
 
-  const [user, setUser] = useState(null);
   const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    try {
-      const u = localStorage.getItem("user");
-
-      if (u) {
-        const parsed = JSON.parse(u);
-        if (parsed && typeof parsed === "object") {
-          setUser(parsed);
-        }
-      }
-    } catch {
-      localStorage.removeItem("user");
-      setUser(null);
-    }
-
     const theme = localStorage.getItem("theme");
     if (theme === "dark") {
       document.documentElement.classList.add("dark");
@@ -58,27 +44,25 @@ export default function Navbar() {
     }
 
     const onScroll = () => setScrolled(window.scrollY > 10);
-
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const toggleTheme = () => {
-    if (document.documentElement.classList.contains("dark")) {
-      document.documentElement.classList.remove("dark");
+    const root = document.documentElement;
+
+    if (root.classList.contains("dark")) {
+      root.classList.remove("dark");
       localStorage.setItem("theme", "light");
       setDark(false);
     } else {
-      document.documentElement.classList.add("dark");
+      root.classList.add("dark");
       localStorage.setItem("theme", "dark");
       setDark(true);
     }
   };
 
-  const logout = () => {
-    localStorage.clear();
-    router.push("/login");
-  };
+  if (!user) return null; // 🔒 hide navbar if not logged in
 
   return (
     <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl">
@@ -106,6 +90,7 @@ export default function Navbar() {
             height={40}
             className="rounded-xl"
           />
+
           <span className="hidden sm:block font-bold text-lg bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent">
             UniPulse
           </span>
@@ -138,7 +123,7 @@ export default function Navbar() {
 
         {/* Right Controls */}
         <div className="flex items-center gap-3 relative">
-          {/* Theme */}
+          {/* Theme toggle */}
           <button
             onClick={toggleTheme}
             className="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-zinc-800 transition"

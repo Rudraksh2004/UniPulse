@@ -2,12 +2,12 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
-const authMiddleware = require("../middleware/authMiddleware"); // 👈 ADD THIS
+const authMiddleware = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
 // =====================
-// SIGNUP ROUTE
+// SIGNUP ROUTE ✅ FIXED
 // =====================
 router.post("/signup", async (req, res) => {
   try {
@@ -28,7 +28,27 @@ router.post("/signup", async (req, res) => {
 
     await user.save();
 
-    res.status(201).json({ message: "User created successfully" });
+    // ✅ CREATE TOKEN JUST LIKE LOGIN
+    const token = jwt.sign(
+      { id: user._id },
+      process.env.JWT_SECRET,
+      { expiresIn: "1d" }
+    );
+
+    // ✅ RETURN TOKEN + USER
+    res.status(201).json({
+      message: "User created successfully",
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        college: user.college || "",
+        state: user.state || "",
+        year: user.year || "",
+      },
+    });
+
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Server error" });
@@ -36,7 +56,7 @@ router.post("/signup", async (req, res) => {
 });
 
 // =====================
-// LOGIN ROUTE
+// LOGIN ROUTE (unchanged)
 // =====================
 router.post("/login", async (req, res) => {
   try {
@@ -52,9 +72,11 @@ router.post("/login", async (req, res) => {
       return res.status(400).json({ message: "Invalid credentials" });
     }
 
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
-      expiresIn: "1d",
-    });
+    const token = jwt.sign(
+      { id: user._id },
+      process.env.JWT_SECRET,
+      { expiresIn: "1d" }
+    );
 
     res.json({
       message: "Login successful",
@@ -68,6 +90,7 @@ router.post("/login", async (req, res) => {
         year: user.year || "",
       },
     });
+
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Server error" });
@@ -84,7 +107,7 @@ router.put("/update", authMiddleware, async (req, res) => {
     const updatedUser = await User.findByIdAndUpdate(
       req.user.id,
       { name, college, state, year },
-      { new: true },
+      { new: true }
     ).select("-password");
 
     res.json(updatedUser);
