@@ -13,8 +13,13 @@ import Skeleton from "../../components/ui/Skeleton";
 import Reveal from "../../components/ui/Reveal";
 
 export default function Dashboard() {
-  const { user, token } = useAuth();
+  const { user, token: contextToken } = useAuth();
   const router = useRouter();
+
+  // ✅ SAFE TOKEN FIX (context OR localStorage)
+  const token =
+    contextToken ||
+    (typeof window !== "undefined" ? localStorage.getItem("token") : null);
 
   const [notice, setNotice] = useState(null);
   const [assignments, setAssignments] = useState([]);
@@ -27,12 +32,12 @@ export default function Dashboard() {
 
   const pathname = usePathname();
 
-  // ✅ Redirect if not logged in
+  // Redirect if not logged in
   useEffect(() => {
-    if (user === null && token === null) {
+    if (!user && !token) {
       router.push("/login");
     }
-  }, [user, token]);
+  }, [user, token, router]);
 
   // ============================
   // FETCH NOTICE
@@ -93,7 +98,6 @@ export default function Dashboard() {
       .catch(console.error);
   }, [token, pathname]);
 
-  // While auth is resolving
   if (!user) {
     return <div className="p-10">Loading dashboard...</div>;
   }
@@ -175,11 +179,7 @@ export default function Dashboard() {
 
                 <Reveal delay={0.3}>
                   <Link href="/exams">
-                    <Card
-                      title="🧪 Upcoming Exams"
-                      value="2"
-                      subtitle="This week"
-                    />
+                    <Card title="🧪 Upcoming Exams" value="2" subtitle="This week" />
                   </Link>
                 </Reveal>
 
@@ -187,9 +187,7 @@ export default function Dashboard() {
                   <Link href="/assignments">
                     <Card
                       title="📝 Pending Assignments"
-                      value={
-                        assignments.filter((a) => a.status === "pending").length
-                      }
+                      value={assignments.filter((a) => a.status === "pending").length}
                       subtitle="Due soon"
                     />
                   </Link>

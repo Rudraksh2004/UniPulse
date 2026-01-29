@@ -5,18 +5,23 @@ import { useAuth } from "../../context/AuthContext";
 import toast from "react-hot-toast";
 
 export default function NoticesPage() {
-  const { user } = useAuth();
-  const [token, setToken] = useState(null);
+  const { user, token: contextToken } = useAuth();
+  const [token, setToken] = useState(contextToken);
 
   const [notices, setNotices] = useState([]);
   const [title, setTitle] = useState("");
   const [message, setMessage] = useState("");
   const [date, setDate] = useState("");
 
+  // Sync token properly (fix)
   useEffect(() => {
-    const t = localStorage.getItem("token");
-    setToken(t);
-  }, []);
+    if (contextToken) {
+      setToken(contextToken);
+    } else {
+      const t = localStorage.getItem("token");
+      if (t) setToken(t);
+    }
+  }, [contextToken]);
 
   const fetchNotices = async () => {
     if (!token) return;
@@ -25,6 +30,8 @@ export default function NoticesPage() {
       const res = await fetch("http://localhost:5000/api/notices", {
         headers: { Authorization: `Bearer ${token}` },
       });
+
+      if (!res.ok) throw new Error();
 
       const data = await res.json();
       setNotices(data);
@@ -88,7 +95,7 @@ export default function NoticesPage() {
 
   return (
     <div className="space-y-16">
-      {/* Hero (unchanged) */}
+      {/* Hero */}
       <div className="relative overflow-hidden bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-10 rounded-[2.5rem] shadow-xl">
         <div className="absolute inset-0 bg-black/10" />
         <div className="relative">
