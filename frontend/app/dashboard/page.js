@@ -29,10 +29,10 @@ export default function Dashboard() {
 
   // ✅ Redirect if not logged in
   useEffect(() => {
-    if (!user || !token) {
+    if (user === null && token === null) {
       router.push("/login");
     }
-  }, [user, token, router]);
+  }, [user, token]);
 
   // ============================
   // FETCH NOTICE
@@ -94,7 +94,9 @@ export default function Dashboard() {
   }, [token, pathname]);
 
   // While auth is resolving
-  if (!user) return null;
+  if (!user) {
+    return <div className="p-10">Loading dashboard...</div>;
+  }
 
   const today = new Date().toLocaleString("en-US", { weekday: "long" });
   const todaysClasses = timetable.filter((c) => c.day === today);
@@ -173,7 +175,11 @@ export default function Dashboard() {
 
                 <Reveal delay={0.3}>
                   <Link href="/exams">
-                    <Card title="🧪 Upcoming Exams" value="2" subtitle="This week" />
+                    <Card
+                      title="🧪 Upcoming Exams"
+                      value="2"
+                      subtitle="This week"
+                    />
                   </Link>
                 </Reveal>
 
@@ -181,7 +187,9 @@ export default function Dashboard() {
                   <Link href="/assignments">
                     <Card
                       title="📝 Pending Assignments"
-                      value={assignments.filter((a) => a.status === "pending").length}
+                      value={
+                        assignments.filter((a) => a.status === "pending").length
+                      }
                       subtitle="Due soon"
                     />
                   </Link>
