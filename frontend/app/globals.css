@@ -1,29 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #F0FDFA;
-  --surface: #FFFFFF;
-  --primary: #14B8A6;
-  --secondary: #38BDF8;
-  --accent: #F97316;
-  --text: #042F2E;
-  --muted: #334155;
-  --border: rgba(0, 0, 0, 0.12);
+  --bg: #f8faff;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --text: #0f172a;
+  --muted: #64748b;
+
+  /* Brand */
+  --primary: #6366f1; /* Indigo */
+  --secondary: #8b5cf6; /* Purple */
+  --accent: #ec4899; /* Pink */
+
+  /* Extras */
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
 }
 
 .dark {
-  --bg: #0F172A;
-  --surface: #1E293B;
-  --primary: #6366F1;
-  --secondary: #38BDF8;
-  --accent: #22C55E;
-  --text: #F8FAFC;
-  --muted: #94A3B8;
-  --border: rgba(255, 255, 255, 0.06);
-}
+  --bg: #0f172a;
+  --surface: #111827;
+  --border: #1f2937;
+  --text: #f9fafb;
+  --muted: #94a3b8;
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  transition: background 0.3s ease, color 0.3s ease;
+  --primary: #6366f1;
+  --secondary: #8b5cf6;
+  --accent: #ec4899;
 }
