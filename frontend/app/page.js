@@ -13,10 +13,10 @@ import {
 
 export default function LandingPage() {
   return (
-    <div className="space-y-32">
+    <div className="flex flex-col">
 
-      {/* Hero */}
-      <section className="text-center space-y-8 pt-20">
+      {/* HERO — Proper full section */}
+      <section className="min-h-[85vh] flex flex-col justify-center items-center text-center space-y-8 px-6">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -25,7 +25,7 @@ export default function LandingPage() {
           Your Smart College Companion
         </motion.h1>
 
-        <p className="max-w-2xl mx-auto text-lg text-[var(--muted)]">
+        <p className="max-w-2xl text-lg text-[var(--muted)]">
           UniPulse helps students manage timetable, attendance, exams,
           assignments and notices — all in one clean dashboard.
         </p>
@@ -47,13 +47,13 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Features */}
-      <section id="features" className="space-y-12">
+      {/* FEATURES */}
+      <section id="features" className="space-y-12 px-6 pb-24">
         <h2 className="text-3xl font-bold text-center text-[var(--text)]">
           Everything you need as a student
         </h2>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           <Feature icon={CalendarDays} title="Smart Timetable">
             Organize your weekly schedule beautifully.
           </Feature>
@@ -80,13 +80,13 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="space-y-12">
+      {/* HOW IT WORKS */}
+      <section className="space-y-12 px-6 pb-24">
         <h2 className="text-3xl font-bold text-center text-[var(--text)]">
           How UniPulse works
         </h2>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           <Step number="1" title="Login securely">
             Your data stays private and personalized.
           </Step>
@@ -102,7 +102,7 @@ export default function LandingPage() {
       </section>
 
       {/* CTA */}
-      <section className="text-center space-y-8 pb-20">
+      <section className="text-center space-y-8 px-6 pb-24">
         <h2 className="text-4xl font-bold text-[var(--text)]">
           Built for students, by students
         </h2>
