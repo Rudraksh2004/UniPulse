@@ -7,13 +7,22 @@ import { Toaster } from "react-hot-toast";
 
 export default function ClientProviders({ children }) {
   const pathname = usePathname();
-  const hideNavbar = pathname === "/login";
+
+  const hideNavbar = pathname === "/" || pathname === "/login";
+  const noPadding = pathname === "/" || pathname === "/login";
 
   return (
     <AuthProvider>
       {!hideNavbar && <Navbar />}
       <Toaster position="top-right" />
-      <main className="max-w-7xl mx-auto px-6 pt-28 pb-10">
+
+      <main
+        className={
+          noPadding
+            ? "min-h-screen"
+            : "max-w-7xl mx-auto px-6 pt-28 pb-10"
+        }
+      >
         {children}
       </main>
     </AuthProvider>
