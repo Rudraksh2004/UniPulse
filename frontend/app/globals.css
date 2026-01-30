@@ -1,31 +1,59 @@
 @import "tailwindcss";
 
+/* =========================
+   LIGHT THEME (Fresh & Clean)
+   ========================= */
 :root {
-  --bg: #f8faff;
-  --surface: #ffffff;
-  --border: #e5e7eb;
-  --text: #0f172a;
-  --muted: #64748b;
+  /* Base */
+  --bg: #f5fffd;            /* minty white */
+  --surface: #ffffff;       /* cards */
+  --border: #dbeafe;        /* soft blue border */
 
-  /* Brand */
-  --primary: #6366f1; /* Indigo */
-  --secondary: #8b5cf6; /* Purple */
-  --accent: #ec4899; /* Pink */
+  /* Text */
+  --text: #042f2e;          /* deep teal */
+  --muted: #475569;         /* slate */
 
-  /* Extras */
+  /* Brand (from logo) */
+  --primary: #14b8a6;       /* teal */
+  --secondary: #6366f1;     /* indigo */
+  --accent: #ec4899;        /* pink */
+
+  /* Gradients */
+  --hero-from: #14b8a6;
+  --hero-via: #6366f1;
+  --hero-to: #ec4899;
+
+  /* Status */
   --success: #22c55e;
   --warning: #f59e0b;
   --danger: #ef4444;
 }
 
+/* =========================
+   DARK THEME (Premium & Deep)
+   ========================= */
 .dark {
-  --bg: #0f172a;
-  --surface: #111827;
-  --border: #1f2937;
-  --text: #f9fafb;
-  --muted: #94a3b8;
+  /* Base */
+  --bg: #070b14;            /* almost black */
+  --surface: #0f172a;       /* navy card */
+  --border: #1e293b;       /* muted border */
 
-  --primary: #6366f1;
-  --secondary: #8b5cf6;
-  --accent: #ec4899;
+  /* Text */
+  --text: #f8fafc;          /* white */
+  --muted: #94a3b8;         /* cool gray */
+
+  /* Brand (glowing logo tones) */
+  --primary: #2dd4bf;       /* neon teal */
+  --secondary: #818cf8;     /* soft violet */
+  --accent: #f472b6;        /* pink */
+
+  /* Gradients */
+  --hero-from: #2563eb;
+  --hero-via: #7c3aed;
+  --hero-to: #ec4899;
+
+  /* Status */
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
 }

@@ -28,14 +28,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`
-          ${geistSans.variable} ${geistMono.variable}
-          antialiased transition-colors duration-300
-          bg-gray-50 dark:bg-[#0b0f1a]
-          text-gray-900 dark:text-gray-100
-        `}
-      >
+      <body className="bg-[var(--bg)] text-[var(--text)] min-h-screen">
         <ClientProviders>{children}</ClientProviders>
       </body>
     </html>
