@@ -1,27 +1,28 @@
 @import "tailwindcss";
 
 /* =========================
-   LIGHT THEME (Fresh & Clean)
+   Light Theme (Default)
    ========================= */
 :root {
-  /* Base */
-  --bg: #f5fffd;            /* minty white */
-  --surface: #ffffff;       /* cards */
-  --border: #dbeafe;        /* soft blue border */
+  /* Page background */
+  --bg: #f5f7fb;
+
+  /* Card & surfaces */
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+
+  /* Borders */
+  --border: #e5e7eb;
 
   /* Text */
-  --text: #042f2e;          /* deep teal */
-  --muted: #475569;         /* slate */
+  --text: #0f172a;
+  --muted: #64748b;
 
-  /* Brand (from logo) */
-  --primary: #14b8a6;       /* teal */
-  --secondary: #6366f1;     /* indigo */
-  --accent: #ec4899;        /* pink */
-
-  /* Gradients */
-  --hero-from: #14b8a6;
-  --hero-via: #6366f1;
-  --hero-to: #ec4899;
+  /* Brand (logo-based) */
+  --primary: #6366f1;     /* Indigo */
+  --secondary: #8b5cf6;   /* Violet */
+  --accent: #ec4899;      /* Pink */
+  --teal: #14b8a6;        /* Logo teal */
 
   /* Status */
   --success: #22c55e;
@@ -30,27 +31,28 @@
 }
 
 /* =========================
-   DARK THEME (Premium & Deep)
+   Dark Theme
    ========================= */
 .dark {
-  /* Base */
-  --bg: #070b14;            /* almost black */
-  --surface: #0f172a;       /* navy card */
-  --border: #1e293b;       /* muted border */
+  /* Page background */
+  --bg: #070b14;
+
+  /* Card & surfaces */
+  --surface: #0f172a;
+  --surface-muted: #020617;
+
+  /* Borders */
+  --border: #1e293b;
 
   /* Text */
-  --text: #f8fafc;          /* white */
-  --muted: #94a3b8;         /* cool gray */
+  --text: #e5e7eb;
+  --muted: #94a3b8;
 
-  /* Brand (glowing logo tones) */
-  --primary: #2dd4bf;       /* neon teal */
-  --secondary: #818cf8;     /* soft violet */
-  --accent: #f472b6;        /* pink */
-
-  /* Gradients */
-  --hero-from: #2563eb;
-  --hero-via: #7c3aed;
-  --hero-to: #ec4899;
+  /* Brand (logo-based, brighter) */
+  --primary: #818cf8;
+  --secondary: #a78bfa;
+  --accent: #f472b6;
+  --teal: #2dd4bf;
 
   /* Status */
   --success: #4ade80;

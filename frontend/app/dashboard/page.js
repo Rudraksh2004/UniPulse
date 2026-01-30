@@ -179,7 +179,11 @@ export default function Dashboard() {
 
                 <Reveal delay={0.3}>
                   <Link href="/exams">
-                    <Card title="🧪 Upcoming Exams" value="2" subtitle="This week" />
+                    <Card
+                      title="🧪 Upcoming Exams"
+                      value="2"
+                      subtitle="This week"
+                    />
                   </Link>
                 </Reveal>
 
@@ -187,7 +191,9 @@ export default function Dashboard() {
                   <Link href="/assignments">
                     <Card
                       title="📝 Pending Assignments"
-                      value={assignments.filter((a) => a.status === "pending").length}
+                      value={
+                        assignments.filter((a) => a.status === "pending").length
+                      }
                       subtitle="Due soon"
                     />
                   </Link>
@@ -283,13 +289,14 @@ export default function Dashboard() {
         whileTap={{ scale: 0.98 }}
         transition={{ type: "spring", stiffness: 300, damping: 22 }}
         className="
-          bg-[var(--surface)]
-          border border-[var(--border)]
-          p-8 rounded-3xl
-          shadow-lg hover:shadow-xl
-          transition-all duration-300
-          cursor-pointer group
-        "
+  card-glow
+  bg-[var(--surface)]
+  border border-[var(--border)]
+  p-8 rounded-3xl
+  shadow-lg
+  transition-all duration-300
+  cursor-pointer group
+"
       >
         <p className="text-[var(--muted)] text-sm font-medium group-hover:text-[var(--primary)] transition">
           {title}
