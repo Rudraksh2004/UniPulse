@@ -1,9 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
 export default function ProfilePage() {
+  const router = useRouter();
+
+  const [mounted, setMounted] = useState(false);
   const [editing, setEditing] = useState(false);
   const [token, setToken] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -16,30 +20,41 @@ export default function ProfilePage() {
     year: "",
   });
 
-  // Load user + token from localStorage
+  // ✅ Mark component mounted (IMPORTANT)
   useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // ✅ Load user + token safely
+  useEffect(() => {
+    if (!mounted) return;
+
     const storedUser = localStorage.getItem("user");
     const storedToken = localStorage.getItem("token");
 
-    if (storedUser) {
-      const user = JSON.parse(storedUser);
-      setForm({
-        name: user.name || "",
-        email: user.email || "",
-        college: user.college || "",
-        state: user.state || "",
-        year: user.year || "",
-      });
+    if (!storedUser || !storedToken) {
+      router.push("/login");
+      return;
     }
 
-    if (storedToken) setToken(storedToken);
-  }, []);
+    const user = JSON.parse(storedUser);
+
+    setForm({
+      name: user.name || "",
+      email: user.email || "",
+      college: user.college || "",
+      state: user.state || "",
+      year: user.year || "",
+    });
+
+    setToken(storedToken);
+  }, [mounted, router]);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // Save profile to backend
+  // ✅ Save profile
   const handleSave = async () => {
     if (!form.name || !form.college || !form.state || !form.year) {
       toast.error("Please fill all fields");
@@ -70,8 +85,8 @@ export default function ProfilePage() {
         return;
       }
 
-      // Save updated user everywhere
       localStorage.setItem("user", JSON.stringify(data));
+
       setForm({
         name: data.name || "",
         email: data.email || "",
@@ -82,7 +97,6 @@ export default function ProfilePage() {
 
       setEditing(false);
       toast.success("Profile updated successfully 🎉");
-
     } catch (err) {
       console.error(err);
       toast.error("Something went wrong");
@@ -90,6 +104,11 @@ export default function ProfilePage() {
       setLoading(false);
     }
   };
+
+  // ✅ Prevent blank screen
+  if (!mounted) {
+    return <div className="p-10">Loading profile...</div>;
+  }
 
   return (
     <div className="max-w-4xl mx-auto">
@@ -106,7 +125,7 @@ export default function ProfilePage() {
 
           <div>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-              {form.name}
+              {form.name || "Your Profile"}
             </h2>
             <p className="text-gray-500">{form.email}</p>
           </div>
@@ -115,12 +134,14 @@ export default function ProfilePage() {
         {/* Form */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Input label="Full Name" name="name" value={form.name} onChange={handleChange} disabled={!editing} />
-          <Input label="Email" name="email" value={form.email} onChange={handleChange} disabled />
+          <Input label="Email" name="email" value={form.email} disabled />
           <Input label="College" name="college" value={form.college} onChange={handleChange} disabled={!editing} />
           <Input label="State" name="state" value={form.state} onChange={handleChange} disabled={!editing} />
 
           <div>
-            <label className="text-sm font-medium text-gray-600 dark:text-gray-400">Year of Study</label>
+            <label className="text-sm font-medium text-gray-600 dark:text-gray-400">
+              Year of Study
+            </label>
             <select
               name="year"
               value={form.year}

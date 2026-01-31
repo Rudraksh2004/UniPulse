@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
@@ -17,7 +17,7 @@ import {
   User,
 } from "lucide-react";
 import Image from "next/image";
-import { useAuth } from "../context/AuthContext"; // ✅ ONLY source of user
+import { useAuth } from "../context/AuthContext";
 
 const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -30,7 +30,8 @@ const navItems = [
 
 export default function Navbar() {
   const pathname = usePathname();
-  const { user, logout } = useAuth(); // ✅ context only
+  const router = useRouter();
+  const { user, logout } = useAuth();
 
   const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false);
@@ -62,18 +63,14 @@ export default function Navbar() {
     }
   };
 
-  if (!user) return null; // 🔒 hide navbar if not logged in
+  if (!user) return null;
 
   return (
     <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl">
       <div
         className={`
-          backdrop-blur-xl
-          border
-          rounded-2xl
-          px-6
-          flex items-center justify-between
-          transition-all duration-300
+          backdrop-blur-xl border rounded-2xl px-6
+          flex items-center justify-between transition-all duration-300
           ${
             scrolled
               ? "py-2 bg-white/80 dark:bg-zinc-950/80 shadow-xl border-slate-200/60 dark:border-zinc-800/60"
@@ -90,7 +87,6 @@ export default function Navbar() {
             height={40}
             className="rounded-xl"
           />
-
           <span className="hidden sm:block font-bold text-lg bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent">
             UniPulse
           </span>
@@ -135,19 +131,17 @@ export default function Navbar() {
             )}
           </button>
 
-          {/* Profile */}
+          {/* Profile button */}
           <button
-            onClick={() => setOpen(!open)}
+            onClick={() => setOpen((v) => !v)}
             className="flex items-center gap-2 bg-slate-100/70 dark:bg-zinc-900/70 px-3 py-2 rounded-full hover:bg-slate-200 dark:hover:bg-zinc-800 transition"
           >
             <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center text-white text-sm font-bold">
               {user?.name?.[0] || "U"}
             </div>
-
             <span className="hidden sm:block text-sm font-medium text-slate-800 dark:text-zinc-200">
               {user?.name || "Student"}
             </span>
-
             <ChevronDown size={16} />
           </button>
 
@@ -161,7 +155,14 @@ export default function Navbar() {
 
               <div className="border-t my-2 dark:border-zinc-800" />
 
-              <button className="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm flex items-center gap-2">
+              {/* ✅ FIXED PROFILE NAVIGATION */}
+              <button
+                onClick={() => {
+                  setOpen(false);
+                  router.push("/profile");
+                }}
+                className="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm flex items-center gap-2"
+              >
                 <User size={16} />
                 Profile
               </button>
