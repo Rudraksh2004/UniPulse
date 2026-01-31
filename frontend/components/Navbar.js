@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
@@ -30,7 +30,6 @@ const navItems = [
 
 export default function Navbar() {
   const pathname = usePathname();
-  const router = useRouter();
   const { user, logout } = useAuth();
 
   const [dark, setDark] = useState(false);
@@ -69,12 +68,16 @@ export default function Navbar() {
     <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl">
       <div
         className={`
-          backdrop-blur-xl border rounded-2xl px-6
-          flex items-center justify-between transition-all duration-300
+          backdrop-blur-2xl
+          border
+          rounded-2xl
+          px-6
+          flex items-center justify-between
+          transition-all duration-300
           ${
             scrolled
-              ? "py-2 bg-white/80 dark:bg-zinc-950/80 shadow-xl border-slate-200/60 dark:border-zinc-800/60"
-              : "py-3 bg-white/60 dark:bg-zinc-950/60 shadow-lg border-slate-200/40 dark:border-zinc-800/40"
+              ? "py-2 bg-white/85 dark:bg-zinc-900/80 shadow-2xl border-slate-200 dark:border-zinc-800"
+              : "py-3 bg-white/70 dark:bg-zinc-900/60 shadow-xl border-slate-200/60 dark:border-zinc-800/60"
           }
         `}
       >
@@ -83,17 +86,18 @@ export default function Navbar() {
           <Image
             src="/icon.png"
             alt="UniPulse"
-            width={40}
-            height={40}
-            className="rounded-xl"
+            width={42}
+            height={42}
+            className="rounded-xl shadow-md"
           />
+
           <span className="hidden sm:block font-bold text-lg bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent">
             UniPulse
           </span>
         </div>
 
         {/* Nav */}
-        <nav className="hidden md:flex items-center gap-1 bg-slate-100/70 dark:bg-zinc-900/70 p-1 rounded-xl">
+        <nav className="hidden md:flex items-center gap-1 bg-slate-100/80 dark:bg-zinc-800/80 p-1 rounded-xl">
           {navItems.map((item) => {
             const active = pathname === item.href;
             const Icon = item.icon;
@@ -102,11 +106,12 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl transition
+                className={`
+                  flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl transition-all
                   ${
                     active
-                      ? "bg-white dark:bg-zinc-800 text-indigo-600 shadow"
-                      : "text-slate-600 dark:text-zinc-300 hover:bg-white/60 dark:hover:bg-zinc-800/60"
+                      ? "bg-white dark:bg-zinc-950 text-indigo-600 dark:text-indigo-400 shadow-md"
+                      : "text-slate-600 dark:text-zinc-300 hover:bg-white/70 dark:hover:bg-zinc-900/70"
                   }
                 `}
               >
@@ -117,37 +122,28 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right Controls */}
+        {/* Right controls */}
         <div className="flex items-center gap-3 relative">
-          {/* Theme toggle */}
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-zinc-800 transition"
-          >
-            {dark ? (
-              <Sun className="w-5 h-5 text-yellow-400" />
-            ) : (
-              <Moon className="w-5 h-5 text-slate-700" />
-            )}
-          </button>
 
-          {/* Profile button */}
+          {/* Profile */}
           <button
-            onClick={() => setOpen((v) => !v)}
-            className="flex items-center gap-2 bg-slate-100/70 dark:bg-zinc-900/70 px-3 py-2 rounded-full hover:bg-slate-200 dark:hover:bg-zinc-800 transition"
+            onClick={() => setOpen(!open)}
+            className="flex items-center gap-2 bg-slate-100/80 dark:bg-zinc-800/80 px-3 py-2 rounded-full hover:bg-slate-200 dark:hover:bg-zinc-700 transition"
           >
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center text-white text-sm font-bold">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center text-white text-sm font-bold shadow">
               {user?.name?.[0] || "U"}
             </div>
+
             <span className="hidden sm:block text-sm font-medium text-slate-800 dark:text-zinc-200">
               {user?.name || "Student"}
             </span>
+
             <ChevronDown size={16} />
           </button>
 
           {/* Dropdown */}
           {open && (
-            <div className="absolute right-0 top-14 w-56 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-xl p-2">
+            <div className="absolute right-0 top-14 w-56 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-2">
               <div className="px-3 py-2">
                 <p className="text-sm font-medium">{user?.name}</p>
                 <p className="text-xs text-slate-500">{user?.email}</p>
@@ -155,21 +151,17 @@ export default function Navbar() {
 
               <div className="border-t my-2 dark:border-zinc-800" />
 
-              {/* ✅ FIXED PROFILE NAVIGATION */}
-              <button
-                onClick={() => {
-                  setOpen(false);
-                  router.push("/profile");
-                }}
+              <Link
+                href="/profile"
                 className="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm flex items-center gap-2"
               >
                 <User size={16} />
                 Profile
-              </button>
+              </Link>
 
               <button
                 onClick={logout}
-                className="w-full text-left px-3 py-2 rounded-lg hover:bg-red-50 text-red-600 text-sm flex items-center gap-2"
+                className="w-full text-left px-3 py-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/10 text-red-600 text-sm flex items-center gap-2"
               >
                 <LogOut size={16} />
                 Logout

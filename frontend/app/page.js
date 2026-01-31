@@ -10,6 +10,7 @@ import {
   Bell,
   Sparkles,
 } from "lucide-react";
+import ThemeToggle from "../components/ThemeToggle";
 
 export default function LandingPage() {
   return (
