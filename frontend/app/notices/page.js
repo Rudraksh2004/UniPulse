@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import toast from "react-hot-toast";
 
+// helper
+const safeArray = (data) => (Array.isArray(data) ? data : []);
+
 export default function NoticesPage() {
   const { user, token: contextToken } = useAuth();
   const [token, setToken] = useState(contextToken);
@@ -13,7 +16,7 @@ export default function NoticesPage() {
   const [message, setMessage] = useState("");
   const [date, setDate] = useState("");
 
-  // Sync token properly (fix)
+  // Sync token properly
   useEffect(() => {
     if (contextToken) {
       setToken(contextToken);
@@ -31,11 +34,13 @@ export default function NoticesPage() {
         headers: { Authorization: `Bearer ${token}` },
       });
 
-      if (!res.ok) throw new Error();
+      if (!res.ok) throw new Error("Failed to fetch");
 
       const data = await res.json();
-      setNotices(data);
-    } catch {
+      setNotices(safeArray(data));
+    } catch (err) {
+      console.error("Notices fetch error:", err);
+      setNotices([]);
       toast.error("Failed to load notices");
     }
   };
@@ -53,7 +58,7 @@ export default function NoticesPage() {
     }
 
     try {
-      await fetch("http://localhost:5000/api/notices", {
+      const res = await fetch("http://localhost:5000/api/notices", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -61,6 +66,8 @@ export default function NoticesPage() {
         },
         body: JSON.stringify({ title, message, date }),
       });
+
+      if (!res.ok) throw new Error();
 
       setTitle("");
       setMessage("");
@@ -77,12 +84,12 @@ export default function NoticesPage() {
     if (!confirm("Delete this notice?")) return;
 
     try {
-      await fetch(`http://localhost:5000/api/notices/${id}`, {
+      const res = await fetch(`http://localhost:5000/api/notices/${id}`, {
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { Authorization: `Bearer ${token}` },
       });
+
+      if (!res.ok) throw new Error();
 
       toast.success("Notice deleted");
       fetchNotices();
@@ -111,7 +118,7 @@ export default function NoticesPage() {
         onSubmit={handleAdd}
         className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.6rem] p-10 shadow-xl space-y-8"
       >
-        <div className="space-y-1">
+        <div>
           <h2 className="text-2xl font-semibold text-[var(--text)]">
             Post New Notice
           </h2>
@@ -137,7 +144,7 @@ export default function NoticesPage() {
           onChange={setMessage}
         />
 
-        <button className="px-8 py-3.5 rounded-xl bg-[var(--primary)] text-white font-medium shadow-lg hover:opacity-90 active:scale-[0.97] transition">
+        <button className="px-8 py-3.5 rounded-xl bg-[var(--primary)] text-white font-medium shadow-lg hover:opacity-90 transition">
           Post Notice
         </button>
       </form>
@@ -166,7 +173,7 @@ export default function NoticesPage() {
 
                 <button
                   onClick={() => deleteNotice(n._id)}
-                  className="px-4 py-2 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500/20 active:scale-95 transition font-medium text-sm"
+                  className="px-4 py-2 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500/20 transition text-sm"
                 >
                   Delete
                 </button>
@@ -188,17 +195,15 @@ export default function NoticesPage() {
 function Input({ value, onChange, type = "text", placeholder, label }) {
   return (
     <div className="space-y-1.5">
-      {label && (
-        <label className="text-sm font-medium text-[var(--text)]">
-          {label}
-        </label>
-      )}
+      <label className="text-sm font-medium text-[var(--text)]">
+        {label}
+      </label>
       <input
         type={type}
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-5 py-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition"
+        className="w-full px-5 py-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] focus:ring-2 focus:ring-[var(--primary)] outline-none"
       />
     </div>
   );
@@ -207,17 +212,15 @@ function Input({ value, onChange, type = "text", placeholder, label }) {
 function Textarea({ value, onChange, placeholder, label }) {
   return (
     <div className="space-y-1.5">
-      {label && (
-        <label className="text-sm font-medium text-[var(--text)]">
-          {label}
-        </label>
-      )}
+      <label className="text-sm font-medium text-[var(--text)]">
+        {label}
+      </label>
       <textarea
         rows={5}
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-5 py-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition resize-none"
+        className="w-full px-5 py-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] focus:ring-2 focus:ring-[var(--primary)] outline-none resize-none"
       />
     </div>
   );
