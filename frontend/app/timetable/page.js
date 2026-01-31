@@ -19,24 +19,30 @@ export default function TimetablePage() {
   const [startTime, setStartTime] = useState("");
   const [endTime, setEndTime] = useState("");
 
+  // ---------------- TOKEN ----------------
   useEffect(() => {
     const t = localStorage.getItem("token");
     setToken(t);
   }, []);
 
+  // ---------------- FETCH CLASSES ----------------
   const fetchClasses = async () => {
     if (!token) return;
 
     try {
       setLoading(true);
+
       const res = await fetch("http://localhost:5000/api/timetable", {
         headers: { Authorization: `Bearer ${token}` },
       });
 
       const data = await res.json();
-      setClasses(data);
+
+      // ✅ HARD SAFETY NORMALIZATION
+      setClasses(Array.isArray(data) ? data : []);
     } catch {
       toast.error("Failed to load timetable");
+      setClasses([]);
     } finally {
       setLoading(false);
     }
@@ -46,6 +52,7 @@ export default function TimetablePage() {
     fetchClasses();
   }, [token]);
 
+  // ---------------- ADD CLASS ----------------
   const handleAdd = async (e) => {
     e.preventDefault();
 
@@ -75,6 +82,7 @@ export default function TimetablePage() {
     }
   };
 
+  // ---------------- DELETE CLASS ----------------
   const deleteClass = async (id) => {
     if (!confirm("Delete this class?")) return;
 
@@ -93,9 +101,12 @@ export default function TimetablePage() {
 
   if (!user) return null;
 
+  // ✅ ALWAYS SAFE ARRAY
+  const safeClasses = Array.isArray(classes) ? classes : [];
+
   return (
     <div className="space-y-16">
-      {/* Hero (unchanged) */}
+      {/* Hero */}
       <div className="relative overflow-hidden bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-10 rounded-[2.5rem] shadow-xl">
         <div className="absolute inset-0 bg-black/10" />
         <div className="relative">
@@ -111,7 +122,7 @@ export default function TimetablePage() {
         onSubmit={handleAdd}
         className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.6rem] p-10 shadow-xl space-y-8"
       >
-        <div className="space-y-1">
+        <div>
           <h2 className="text-2xl font-semibold text-[var(--text)]">
             Add New Class
           </h2>
@@ -121,10 +132,25 @@ export default function TimetablePage() {
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
-          <Input label="Subject" placeholder="e.g. Data Structures" value={subject} onChange={setSubject} />
+          <Input
+            label="Subject"
+            placeholder="e.g. Data Structures"
+            value={subject}
+            onChange={setSubject}
+          />
           <Select value={day} onChange={setDay} />
-          <Input label="Start Time" type="time" value={startTime} onChange={setStartTime} />
-          <Input label="End Time" type="time" value={endTime} onChange={setEndTime} />
+          <Input
+            label="Start Time"
+            type="time"
+            value={startTime}
+            onChange={setStartTime}
+          />
+          <Input
+            label="End Time"
+            type="time"
+            value={endTime}
+            onChange={setEndTime}
+          />
         </div>
 
         <button className="px-8 py-3.5 rounded-xl bg-[var(--primary)] text-white font-medium shadow-lg hover:opacity-90 active:scale-[0.97] transition">
@@ -146,7 +172,9 @@ export default function TimetablePage() {
               </div>
             ))
           : days.map((d) => {
-              const dayClasses = classes.filter((c) => c.day === d);
+              const dayClasses = safeClasses.filter(
+                (c) => c?.day === d
+              );
 
               return (
                 <div
@@ -166,7 +194,7 @@ export default function TimetablePage() {
                       {dayClasses.map((c) => (
                         <div
                           key={c._id}
-                          className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] flex justify-between items-center hover:shadow-md transition"
+                          className="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--border)] flex justify-between items-center hover:shadow-md transition"
                         >
                           <div>
                             <p className="font-medium text-[var(--text)]">
