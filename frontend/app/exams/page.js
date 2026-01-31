@@ -20,6 +20,9 @@ export default function ExamsPage() {
     setToken(t);
   }, []);
 
+  // =========================
+  // FETCH EXAMS (SAFE)
+  // =========================
   const fetchExams = async () => {
     if (!token) return;
 
@@ -29,9 +32,12 @@ export default function ExamsPage() {
       });
 
       const data = await res.json();
-      setExams(data);
+
+      // ✅ HARD SAFETY FIX
+      setExams(Array.isArray(data) ? data : []);
     } catch {
       toast.error("Failed to load exams");
+      setExams([]);
     }
   };
 
@@ -39,6 +45,9 @@ export default function ExamsPage() {
     fetchExams();
   }, [token]);
 
+  // =========================
+  // ADD EXAM
+  // =========================
   const handleAdd = async (e) => {
     e.preventDefault();
 
@@ -69,6 +78,9 @@ export default function ExamsPage() {
     }
   };
 
+  // =========================
+  // DELETE EXAM
+  // =========================
   const deleteExam = async (id) => {
     if (!confirm("Delete this exam?")) return;
 
@@ -87,9 +99,12 @@ export default function ExamsPage() {
 
   if (!user) return null;
 
+  // ✅ SAFE RENDER ARRAY
+  const safeExams = Array.isArray(exams) ? exams : [];
+
   return (
     <div className="space-y-16">
-      {/* Hero (unchanged) */}
+      {/* Hero */}
       <div className="relative overflow-hidden bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-10 rounded-[2.5rem] shadow-xl">
         <div className="absolute inset-0 bg-black/10" />
         <div className="relative">
@@ -137,13 +152,13 @@ export default function ExamsPage() {
           📋 Upcoming Exams
         </h2>
 
-        {exams.length === 0 ? (
+        {safeExams.length === 0 ? (
           <p className="text-[var(--muted)] italic">
             No exams added yet — stay chill for now 😌
           </p>
         ) : (
           <div className="space-y-5">
-            {exams.map((e) => (
+            {safeExams.map((e) => (
               <div
                 key={e._id}
                 className="flex justify-between items-center p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:shadow-md transition"
