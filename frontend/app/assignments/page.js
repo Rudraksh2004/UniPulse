@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import toast from "react-hot-toast";
 
+const safeArray = (data) => (Array.isArray(data) ? data : []);
+
 export default function AssignmentsPage() {
   const { user } = useAuth();
   const [token, setToken] = useState(null);
@@ -14,8 +16,7 @@ export default function AssignmentsPage() {
   const [dueDate, setDueDate] = useState("");
 
   useEffect(() => {
-    const t = localStorage.getItem("token");
-    setToken(t);
+    setToken(localStorage.getItem("token"));
   }, []);
 
   const fetchAssignments = async () => {
@@ -27,9 +28,10 @@ export default function AssignmentsPage() {
       });
 
       const data = await res.json();
-      setAssignments(data);
+      setAssignments(safeArray(data));
     } catch {
       toast.error("Failed to load assignments");
+      setAssignments([]);
     }
   };
 
@@ -102,7 +104,7 @@ export default function AssignmentsPage() {
 
   return (
     <div className="space-y-16">
-      {/* Hero (unchanged) */}
+      {/* Hero */}
       <div className="relative overflow-hidden bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-10 rounded-[2.5rem] shadow-xl">
         <div className="absolute inset-0 bg-black/10" />
         <div className="relative">
@@ -118,7 +120,7 @@ export default function AssignmentsPage() {
         onSubmit={handleAdd}
         className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.6rem] p-10 shadow-xl space-y-8"
       >
-        <div className="space-y-1">
+        <div>
           <h2 className="text-2xl font-semibold text-[var(--text)]">
             Add New Assignment
           </h2>
@@ -128,27 +130,12 @@ export default function AssignmentsPage() {
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
-          <Input
-            label="Title"
-            placeholder="e.g. OS Lab Report"
-            value={title}
-            onChange={setTitle}
-          />
-          <Input
-            label="Subject"
-            placeholder="e.g. Operating Systems"
-            value={subject}
-            onChange={setSubject}
-          />
-          <Input
-            label="Due date"
-            type="date"
-            value={dueDate}
-            onChange={setDueDate}
-          />
+          <Input label="Title" value={title} onChange={setTitle} />
+          <Input label="Subject" value={subject} onChange={setSubject} />
+          <Input label="Due date" type="date" value={dueDate} onChange={setDueDate} />
         </div>
 
-        <button className="px-8 py-3.5 rounded-xl bg-[var(--primary)] text-white font-medium shadow-lg hover:opacity-90 active:scale-[0.97] transition">
+        <button className="px-8 py-3.5 rounded-xl bg-[var(--primary)] text-white font-medium shadow-lg hover:opacity-90 transition">
           Add Assignment
         </button>
       </form>
@@ -165,9 +152,9 @@ export default function AssignmentsPage() {
           assignments.map((a) => (
             <div
               key={a._id}
-              className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.4rem] p-8 shadow-lg flex justify-between items-center hover:shadow-xl transition-all"
+              className="bg-[var(--surface)] border border-[var(--border)] rounded-[2.4rem] p-8 shadow-lg flex justify-between items-center hover:shadow-xl transition"
             >
-              <div className="space-y-1">
+              <div>
                 <h3 className="text-lg font-semibold text-[var(--text)]">
                   {a.title}
                 </h3>
@@ -192,7 +179,7 @@ export default function AssignmentsPage() {
                 {a.status === "pending" && (
                   <button
                     onClick={() => markSubmitted(a._id)}
-                    className="px-4 py-2 rounded-xl bg-green-500/10 text-green-500 hover:bg-green-500/20 transition font-medium"
+                    className="px-4 py-2 rounded-xl bg-green-500/10 text-green-500 hover:bg-green-500/20 transition"
                   >
                     Submit
                   </button>
@@ -200,7 +187,7 @@ export default function AssignmentsPage() {
 
                 <button
                   onClick={() => deleteAssignment(a._id)}
-                  className="px-4 py-2 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500/20 transition font-medium"
+                  className="px-4 py-2 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500/20 transition"
                 >
                   Delete
                 </button>
@@ -213,22 +200,17 @@ export default function AssignmentsPage() {
   );
 }
 
-/* ---------- Inputs ---------- */
+/* ---------- Input ---------- */
 
-function Input({ value, onChange, type = "text", placeholder, label }) {
+function Input({ value, onChange, type = "text", label }) {
   return (
     <div className="space-y-1.5">
-      {label && (
-        <label className="text-sm font-medium text-[var(--text)]">
-          {label}
-        </label>
-      )}
+      <label className="text-sm font-medium text-[var(--text)]">{label}</label>
       <input
         type={type}
-        placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-5 py-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition"
+        className="w-full px-5 py-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] focus:ring-2 focus:ring-[var(--primary)] outline-none transition"
       />
     </div>
   );
