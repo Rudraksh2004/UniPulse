@@ -15,12 +15,14 @@ import Reveal from "../../components/ui/Reveal";
 export default function Dashboard() {
   const { user, token: contextToken } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
 
-  // ✅ SAFE TOKEN FIX (context OR localStorage)
+  // ✅ SAFE TOKEN (context OR localStorage)
   const token =
     contextToken ||
     (typeof window !== "undefined" ? localStorage.getItem("token") : null);
 
+  // ---------------- STATE ----------------
   const [notice, setNotice] = useState(null);
   const [assignments, setAssignments] = useState([]);
   const [attendanceSummary, setAttendanceSummary] = useState([]);
@@ -30,18 +32,14 @@ export default function Dashboard() {
   const [loadingCharts, setLoadingCharts] = useState(true);
   const [loadingNotice, setLoadingNotice] = useState(true);
 
-  const pathname = usePathname();
-
-  // Redirect if not logged in
+  // ---------------- AUTH GUARD ----------------
   useEffect(() => {
     if (!user && !token) {
       router.push("/login");
     }
   }, [user, token, router]);
 
-  // ============================
-  // FETCH NOTICE
-  // ============================
+  // ---------------- FETCH NOTICE ----------------
   useEffect(() => {
     if (!token) return;
 
@@ -49,14 +47,14 @@ export default function Dashboard() {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
-      .then((data) => setNotice(data?.[0] || null))
+      .then((data) => {
+        setNotice(Array.isArray(data) ? data[0] : null);
+      })
       .finally(() => setLoadingNotice(false))
       .catch(console.error);
   }, [token, pathname]);
 
-  // ============================
-  // FETCH ASSIGNMENTS
-  // ============================
+  // ---------------- FETCH ASSIGNMENTS ----------------
   useEffect(() => {
     if (!token) return;
 
@@ -64,14 +62,14 @@ export default function Dashboard() {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
-      .then(setAssignments)
+      .then((data) => {
+        setAssignments(Array.isArray(data) ? data : []);
+      })
       .finally(() => setLoadingOverview(false))
       .catch(console.error);
   }, [token, pathname]);
 
-  // ============================
-  // FETCH ATTENDANCE
-  // ============================
+  // ---------------- FETCH ATTENDANCE ----------------
   useEffect(() => {
     if (!token) return;
 
@@ -79,14 +77,14 @@ export default function Dashboard() {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
-      .then(setAttendanceSummary)
+      .then((data) => {
+        setAttendanceSummary(Array.isArray(data) ? data : []);
+      })
       .finally(() => setLoadingCharts(false))
       .catch(console.error);
   }, [token, pathname]);
 
-  // ============================
-  // FETCH TIMETABLE
-  // ============================
+  // ---------------- FETCH TIMETABLE ----------------
   useEffect(() => {
     if (!token) return;
 
@@ -94,17 +92,42 @@ export default function Dashboard() {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
-      .then(setTimetable)
+      .then((data) => {
+        setTimetable(Array.isArray(data) ? data : []);
+      })
       .catch(console.error);
   }, [token, pathname]);
 
+  // ---------------- SAFETY NORMALIZATION ----------------
+  const safeAttendance = Array.isArray(attendanceSummary)
+    ? attendanceSummary
+    : [];
+
+  const safeTimetable = Array.isArray(timetable) ? timetable : [];
+
+  // ---------------- DERIVED DATA ----------------
+  const today = new Date().toLocaleString("en-US", { weekday: "long" });
+
+  const todaysClasses = safeTimetable.filter(
+    (c) => c?.day === today
+  );
+
+  const attendancePercentage =
+    safeAttendance.length === 0
+      ? "0%"
+      : `${Math.round(
+          safeAttendance.reduce(
+            (acc, s) => acc + Number(s?.percentage || 0),
+            0
+          ) / safeAttendance.length
+        )}%`;
+
+  // ---------------- LOADING ----------------
   if (!user) {
     return <div className="p-10">Loading dashboard...</div>;
   }
 
-  const today = new Date().toLocaleString("en-US", { weekday: "long" });
-  const todaysClasses = timetable.filter((c) => c.day === today);
-
+  // ---------------- UI ----------------
   return (
     <div className="space-y-16">
       {/* Hero */}
@@ -141,63 +164,42 @@ export default function Dashboard() {
               ))
             ) : (
               <>
-                <Reveal delay={0.1}>
-                  <Link href="/timetable">
-                    <Card
-                      title="📅 Classes Today"
-                      value={todaysClasses.length}
-                      subtitle={
-                        todaysClasses.length > 0
-                          ? todaysClasses
-                              .map((c) => c.subject)
-                              .slice(0, 3)
-                              .join(", ")
-                          : "No classes"
-                      }
-                    />
-                  </Link>
-                </Reveal>
+                <Link href="/timetable">
+                  <Card
+                    title="📅 Classes Today"
+                    value={todaysClasses.length}
+                    subtitle={
+                      todaysClasses.length > 0
+                        ? todaysClasses
+                            .map((c) => c.subject)
+                            .slice(0, 3)
+                            .join(", ")
+                        : "No classes"
+                    }
+                  />
+                </Link>
 
-                <Reveal delay={0.2}>
-                  <Link href="/attendance">
-                    <Card
-                      title="📊 Attendance"
-                      value={
-                        attendanceSummary.length === 0
-                          ? "0%"
-                          : `${Math.round(
-                              attendanceSummary.reduce(
-                                (acc, s) => acc + Number(s.percentage),
-                                0,
-                              ) / attendanceSummary.length,
-                            )}%`
-                      }
-                      subtitle="Overall"
-                    />
-                  </Link>
-                </Reveal>
+                <Link href="/attendance">
+                  <Card
+                    title="📊 Attendance"
+                    value={attendancePercentage}
+                    subtitle="Overall"
+                  />
+                </Link>
 
-                <Reveal delay={0.3}>
-                  <Link href="/exams">
-                    <Card
-                      title="🧪 Upcoming Exams"
-                      value="2"
-                      subtitle="This week"
-                    />
-                  </Link>
-                </Reveal>
+                <Link href="/exams">
+                  <Card title="🧪 Upcoming Exams" value="2" subtitle="This week" />
+                </Link>
 
-                <Reveal delay={0.4}>
-                  <Link href="/assignments">
-                    <Card
-                      title="📝 Pending Assignments"
-                      value={
-                        assignments.filter((a) => a.status === "pending").length
-                      }
-                      subtitle="Due soon"
-                    />
-                  </Link>
-                </Reveal>
+                <Link href="/assignments">
+                  <Card
+                    title="📝 Pending Assignments"
+                    value={
+                      assignments.filter((a) => a?.status === "pending").length
+                    }
+                    subtitle="Due soon"
+                  />
+                </Link>
               </>
             )}
           </div>
@@ -206,46 +208,20 @@ export default function Dashboard() {
 
       {/* Analytics */}
       <Reveal>
-        <div className="space-y-6">
-          <h2 className="text-2xl font-semibold tracking-tight text-[var(--text)]">
-            Analytics
-          </h2>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <motion.div className="bg-[var(--surface)] border border-[var(--border)] p-8 rounded-3xl shadow-lg">
+            <h2 className="text-lg font-semibold mb-4 text-[var(--text)]">
+              📊 Attendance Overview
+            </h2>
+            <AttendanceChart data={safeAttendance} />
+          </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {loadingCharts ? (
-              Array.from({ length: 2 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="bg-[var(--surface)] border border-[var(--border)] p-8 rounded-3xl space-y-4"
-                >
-                  <Skeleton className="h-6 w-1/2" />
-                  <Skeleton className="h-40 w-full" />
-                </div>
-              ))
-            ) : (
-              <>
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  className="bg-[var(--surface)] border border-[var(--border)] p-8 rounded-3xl shadow-lg"
-                >
-                  <h2 className="text-lg font-semibold mb-4 text-[var(--text)]">
-                    📊 Attendance Overview
-                  </h2>
-                  <AttendanceChart data={attendanceSummary} />
-                </motion.div>
-
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  className="bg-[var(--surface)] border border-[var(--border)] p-8 rounded-3xl shadow-lg"
-                >
-                  <h2 className="text-lg font-semibold mb-4 text-[var(--text)]">
-                    🎯 Subject Distribution
-                  </h2>
-                  <AttendanceDonutChart data={attendanceSummary} />
-                </motion.div>
-              </>
-            )}
-          </div>
+          <motion.div className="bg-[var(--surface)] border border-[var(--border)] p-8 rounded-3xl shadow-lg">
+            <h2 className="text-lg font-semibold mb-4 text-[var(--text)]">
+              🎯 Subject Distribution
+            </h2>
+            <AttendanceDonutChart data={safeAttendance} />
+          </motion.div>
         </div>
       </Reveal>
 
@@ -256,23 +232,15 @@ export default function Dashboard() {
             Latest Notices
           </h2>
 
-          <div className="bg-[var(--surface)] border border-[var(--border)] p-8 rounded-3xl shadow-lg space-y-4">
+          <div className="bg-[var(--surface)] border border-[var(--border)] p-8 rounded-3xl shadow-lg">
             {loadingNotice ? (
-              <>
-                <Skeleton className="h-6 w-2/3" />
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-5/6" />
-              </>
+              <Skeleton className="h-20 w-full" />
             ) : notice ? (
-              <div className="space-y-2">
-                <p className="font-semibold text-xl text-[var(--text)]">
-                  {notice.title}
-                </p>
-                <p className="text-[var(--muted)] leading-relaxed">
-                  {notice.message}
-                </p>
+              <>
+                <p className="font-semibold text-xl">{notice.title}</p>
+                <p className="text-[var(--muted)]">{notice.message}</p>
                 <p className="text-sm text-[var(--muted)]">{notice.date}</p>
-              </div>
+              </>
             ) : (
               <p className="text-[var(--muted)] italic">No notices yet</p>
             )}
@@ -281,33 +249,19 @@ export default function Dashboard() {
       </Reveal>
     </div>
   );
+}
 
-  function Card({ title, value, subtitle }) {
-    return (
-      <motion.div
-        whileHover={{ y: -4 }}
-        whileTap={{ scale: 0.98 }}
-        transition={{ type: "spring", stiffness: 300, damping: 22 }}
-        className="
-  card-glow
-  bg-[var(--surface)]
-  border border-[var(--border)]
-  p-8 rounded-3xl
-  shadow-lg
-  transition-all duration-300
-  cursor-pointer group
-"
-      >
-        <p className="text-[var(--muted)] text-sm font-medium group-hover:text-[var(--primary)] transition">
-          {title}
-        </p>
-
-        <h2 className="text-4xl font-bold mt-3 text-[var(--text)] tracking-tight">
-          {value}
-        </h2>
-
-        <p className="text-[var(--muted)] text-sm mt-2">{subtitle}</p>
-      </motion.div>
-    );
-  }
+// ---------------- CARD ----------------
+function Card({ title, value, subtitle }) {
+  return (
+    <motion.div
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.98 }}
+      className="card-glow bg-[var(--surface)] border border-[var(--border)] p-8 rounded-3xl shadow-lg transition-all cursor-pointer"
+    >
+      <p className="text-[var(--muted)] text-sm">{title}</p>
+      <h2 className="text-4xl font-bold mt-3 text-[var(--text)]">{value}</h2>
+      <p className="text-[var(--muted)] text-sm mt-2">{subtitle}</p>
+    </motion.div>
+  );
 }
