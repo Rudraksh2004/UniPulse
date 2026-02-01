@@ -124,7 +124,6 @@ export default function Navbar() {
 
         {/* Right controls */}
         <div className="flex items-center gap-3 relative">
-
           {/* Profile */}
           <button
             onClick={() => setOpen(!open)}
@@ -143,25 +142,47 @@ export default function Navbar() {
 
           {/* Dropdown */}
           {open && (
-            <div className="absolute right-0 top-14 w-56 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-2">
+            <div
+              className="absolute right-0 top-14 w-56
+    bg-white dark:bg-zinc-950
+    border border-slate-200 dark:border-zinc-800
+    rounded-2xl shadow-xl p-2"
+            >
+              {/* User info */}
               <div className="px-3 py-2">
-                <p className="text-sm font-medium">{user?.name}</p>
-                <p className="text-xs text-slate-500">{user?.email}</p>
+                <p className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
+                  {user?.name}
+                </p>
+                <p className="text-xs text-slate-500 dark:text-zinc-400">
+                  {user?.email}
+                </p>
               </div>
 
-              <div className="border-t my-2 dark:border-zinc-800" />
+              <div className="border-t my-2 border-slate-200 dark:border-zinc-800" />
 
+              {/* Profile */}
               <Link
                 href="/profile"
-                className="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm flex items-center gap-2"
+                onClick={() => setOpen(false)}
+                className="w-full px-3 py-2 rounded-lg
+        text-sm flex items-center gap-2
+        text-slate-700 dark:text-zinc-200
+        hover:bg-slate-100 dark:hover:bg-zinc-800 transition"
               >
                 <User size={16} />
                 Profile
               </Link>
 
+              {/* Logout */}
               <button
-                onClick={logout}
-                className="w-full text-left px-3 py-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/10 text-red-600 text-sm flex items-center gap-2"
+                onClick={() => {
+                  setOpen(false);
+                  logout();
+                }}
+                className="w-full px-3 py-2 rounded-lg
+        text-sm flex items-center gap-2
+        text-red-600 hover:bg-red-50
+        dark:hover:bg-red-500/10 transition"
               >
                 <LogOut size={16} />
                 Logout
