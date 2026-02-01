@@ -13,13 +13,20 @@ require("dotenv").config();
 const authRoutes = require("./routes/auth");
 
 const app = express();
-app.use(cors());
+app.use(
+  cors({
+    origin: ["http://localhost:3000", "https://your-vercel-app.vercel.app"],
+    credentials: true,
+  }),
+);
+
 app.use(express.json());
 
 // MongoDB
-mongoose.connect(process.env.MONGO_URI)
+mongoose
+  .connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB connected"))
-  .catch(err => console.error("DB error:", err));
+  .catch((err) => console.error("DB error:", err));
 
 // Routes
 app.use("/api/auth", authRoutes);
