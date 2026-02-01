@@ -27,7 +27,7 @@ export default function AttendancePage() {
     if (!token) return;
 
     try {
-      const res = await fetch("http://localhost:5000/api/attendance", {
+      const res = await fetch("process.env.NEXT_PUBLIC_API_URL/api/attendance", {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -46,7 +46,7 @@ export default function AttendancePage() {
     if (!token) return;
 
     try {
-      const res = await fetch("http://localhost:5000/api/attendance/summary", {
+      const res = await fetch("process.env.NEXT_PUBLIC_API_URL/api/attendance/summary", {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -75,7 +75,7 @@ export default function AttendancePage() {
     }
 
     try {
-      await fetch("http://localhost:5000/api/attendance", {
+      await fetch("process.env.NEXT_PUBLIC_API_URL/api/attendance", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

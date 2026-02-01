@@ -32,7 +32,7 @@ export default function TimetablePage() {
     try {
       setLoading(true);
 
-      const res = await fetch("http://localhost:5000/api/timetable", {
+      const res = await fetch("process.env.NEXT_PUBLIC_API_URL/api/timetable", {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -62,7 +62,7 @@ export default function TimetablePage() {
     }
 
     try {
-      await fetch("http://localhost:5000/api/timetable", {
+      await fetch("process.env.NEXT_PUBLIC_API_URL/api/timetable", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -87,7 +87,7 @@ export default function TimetablePage() {
     if (!confirm("Delete this class?")) return;
 
     try {
-      await fetch(`http://localhost:5000/api/timetable/${id}`, {
+      await fetch(`process.env.NEXT_PUBLIC_API_URL/api/timetable/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });

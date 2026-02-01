@@ -27,7 +27,7 @@ export default function ExamsPage() {
     if (!token) return;
 
     try {
-      const res = await fetch("http://localhost:5000/api/exams", {
+      const res = await fetch("process.env.NEXT_PUBLIC_API_URL/api/exams", {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -57,7 +57,7 @@ export default function ExamsPage() {
     }
 
     try {
-      await fetch("http://localhost:5000/api/exams", {
+      await fetch("process.env.NEXT_PUBLIC_API_URL/api/exams", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -85,7 +85,7 @@ export default function ExamsPage() {
     if (!confirm("Delete this exam?")) return;
 
     try {
-      await fetch(`http://localhost:5000/api/exams/${id}`, {
+      await fetch(`process.env.NEXT_PUBLIC_API_URL/api/exams/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });

@@ -23,7 +23,7 @@ export default function AssignmentsPage() {
     if (!token) return;
 
     try {
-      const res = await fetch("http://localhost:5000/api/assignments", {
+      const res = await fetch("process.env.NEXT_PUBLIC_API_URL/api/assignments", {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -48,7 +48,7 @@ export default function AssignmentsPage() {
     }
 
     try {
-      await fetch("http://localhost:5000/api/assignments", {
+      await fetch("process.env.NEXT_PUBLIC_API_URL/api/assignments", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -70,7 +70,7 @@ export default function AssignmentsPage() {
 
   const markSubmitted = async (id) => {
     try {
-      await fetch(`http://localhost:5000/api/assignments/${id}`, {
+      await fetch(`process.env.NEXT_PUBLIC_API_URL/api/assignments/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -88,7 +88,7 @@ export default function AssignmentsPage() {
 
   const deleteAssignment = async (id) => {
     try {
-      await fetch(`http://localhost:5000/api/assignments/${id}`, {
+      await fetch(`process.env.NEXT_PUBLIC_API_URL/api/assignments/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });

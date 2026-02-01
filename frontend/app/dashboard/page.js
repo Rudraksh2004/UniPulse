@@ -43,7 +43,7 @@ export default function Dashboard() {
   useEffect(() => {
     if (!token) return;
 
-    fetch("http://localhost:5000/api/notices", {
+    fetch("process.env.NEXT_PUBLIC_API_URL/api/notices", {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
@@ -58,7 +58,7 @@ export default function Dashboard() {
   useEffect(() => {
     if (!token) return;
 
-    fetch("http://localhost:5000/api/assignments", {
+    fetch("process.env.NEXT_PUBLIC_API_URL/api/assignments", {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
@@ -73,7 +73,7 @@ export default function Dashboard() {
   useEffect(() => {
     if (!token) return;
 
-    fetch("http://localhost:5000/api/attendance/summary", {
+    fetch("process.env.NEXT_PUBLIC_API_URL/api/attendance/summary", {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
@@ -88,7 +88,7 @@ export default function Dashboard() {
   useEffect(() => {
     if (!token) return;
 
-    fetch("http://localhost:5000/api/timetable", {
+    fetch("process.env.NEXT_PUBLIC_API_URL/api/timetable", {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())

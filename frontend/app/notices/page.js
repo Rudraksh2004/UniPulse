@@ -30,7 +30,7 @@ export default function NoticesPage() {
     if (!token) return;
 
     try {
-      const res = await fetch("http://localhost:5000/api/notices", {
+      const res = await fetch("process.env.NEXT_PUBLIC_API_URL/api/notices", {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -58,7 +58,7 @@ export default function NoticesPage() {
     }
 
     try {
-      const res = await fetch("http://localhost:5000/api/notices", {
+      const res = await fetch("process.env.NEXT_PUBLIC_API_URL/api/notices", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -84,7 +84,7 @@ export default function NoticesPage() {
     if (!confirm("Delete this notice?")) return;
 
     try {
-      const res = await fetch(`http://localhost:5000/api/notices/${id}`, {
+      const res = await fetch(`process.env.NEXT_PUBLIC_API_URL/api/notices/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
