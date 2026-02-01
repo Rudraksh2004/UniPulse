@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -13,10 +14,33 @@ import {
 import ThemeToggle from "../components/ThemeToggle";
 
 export default function LandingPage() {
+  const router = useRouter();
+
+  const handleGetStarted = () => {
+    try {
+      const token = localStorage.getItem("token");
+      const userRaw = localStorage.getItem("user");
+
+      if (!token || !userRaw) {
+        router.push("/login");
+        return;
+      }
+
+      const user = JSON.parse(userRaw);
+
+      if (user && user.email) {
+        router.push("/dashboard");
+      } else {
+        router.push("/login");
+      }
+    } catch {
+      router.push("/login");
+    }
+  };
+
   return (
     <div className="flex flex-col">
-
-      {/* HERO — Proper full section */}
+      {/* HERO */}
       <section className="min-h-[85vh] flex flex-col justify-center items-center text-center space-y-8 px-6">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
@@ -32,12 +56,12 @@ export default function LandingPage() {
         </p>
 
         <div className="flex justify-center gap-4">
-          <Link
-            href="/login"
+          <button
+            onClick={handleGetStarted}
             className="px-7 py-3 rounded-xl bg-[var(--primary)] text-white font-medium shadow-lg hover:opacity-90 transition"
           >
             Get Started
-          </Link>
+          </button>
 
           <Link
             href="#features"
@@ -112,12 +136,12 @@ export default function LandingPage() {
           Start managing your academic life smarter with UniPulse.
         </p>
 
-        <Link
-          href="/login"
+        <button
+          onClick={handleGetStarted}
           className="inline-block px-8 py-4 rounded-xl bg-[var(--primary)] text-white font-medium shadow-xl hover:opacity-90 transition"
         >
           Try UniPulse Now
-        </Link>
+        </button>
       </section>
     </div>
   );
