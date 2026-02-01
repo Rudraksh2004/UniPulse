@@ -33,10 +33,11 @@ export default function AuthPage() {
     try {
       setLoading(true);
 
+      // ✅ FIXED: correct env variable usage
       const endpoint =
         mode === "login"
-          ? "process.env.NEXT_PUBLIC_API_URL/api/auth/login"
-          : "process.env.NEXT_PUBLIC_API_URL/api/auth/signup";
+          ? `${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`
+          : `${process.env.NEXT_PUBLIC_API_URL}/api/auth/signup`;
 
       const body =
         mode === "login"
@@ -49,7 +50,14 @@ export default function AuthPage() {
         body: JSON.stringify(body),
       });
 
-      const data = await res.json();
+      // ✅ SAFE JSON PARSING (kept as-is)
+      let data = {};
+      const text = await res.text();
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch {
+        data = {};
+      }
 
       if (!res.ok) {
         throw new Error(data.message || "Something went wrong");
@@ -66,8 +74,8 @@ export default function AuthPage() {
       localStorage.setItem("user", JSON.stringify(data.user));
 
       setUser(data.user); // triggers redirect via useEffect
-
       toast.success("Welcome back!");
+
     } catch (err) {
       toast.error(err.message);
     } finally {
