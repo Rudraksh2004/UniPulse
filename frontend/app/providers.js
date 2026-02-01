@@ -10,7 +10,7 @@ export default function ClientProviders({ children }) {
   const pathname = usePathname();
 
   const hideNavbar = pathname === "/" || pathname === "/login";
-  const noPadding = hideNavbar;
+  const noPadding = pathname === "/" || pathname === "/login";
 
   return (
     <AuthProvider>

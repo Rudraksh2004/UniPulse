@@ -13,6 +13,8 @@ import {
   LogOut,
   ChevronDown,
   User,
+  Menu,
+  X,
 } from "lucide-react";
 import Image from "next/image";
 import { useAuth } from "../context/AuthContext";
@@ -30,7 +32,8 @@ export default function Navbar() {
   const pathname = usePathname();
   const { user, logout } = useAuth();
 
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false);        // profile dropdown
+  const [mobileOpen, setMobileOpen] = useState(false); // mobile menu
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -45,10 +48,7 @@ export default function Navbar() {
     <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl">
       <div
         className={`
-          backdrop-blur-2xl
-          border
-          rounded-2xl
-          px-6
+          backdrop-blur-2xl border rounded-2xl px-6
           flex items-center justify-between
           transition-all duration-300
           ${
@@ -72,11 +72,11 @@ export default function Navbar() {
           </span>
         </div>
 
-        {/* Nav */}
+        {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-1 bg-slate-100/80 dark:bg-zinc-800/80 p-1 rounded-xl">
           {navItems.map((item) => {
-            const active = pathname === item.href;
             const Icon = item.icon;
+            const active = pathname === item.href;
 
             return (
               <Link
@@ -86,17 +86,8 @@ export default function Navbar() {
                   flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl transition-all
                   ${
                     active
-                      ? `
-                        bg-white dark:bg-zinc-950
-                        text-indigo-600 dark:text-indigo-400
-                        shadow-md
-                        ring-1 ring-indigo-500/30
-                        dark:shadow-[0_0_18px_-6px_rgba(99,102,241,0.8)]
-                      `
-                      : `
-                        text-slate-600 dark:text-zinc-300
-                        hover:bg-white/70 dark:hover:bg-zinc-900/70
-                      `
+                      ? "bg-white dark:bg-zinc-950 text-indigo-600 dark:text-indigo-400 shadow-md"
+                      : "text-slate-600 dark:text-zinc-300 hover:bg-white/70 dark:hover:bg-zinc-900/70"
                   }
                 `}
               >
@@ -107,8 +98,17 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Profile */}
+        {/* Right Controls */}
         <div className="flex items-center gap-3 relative">
+          {/* Mobile Hamburger */}
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="md:hidden p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-zinc-800 transition"
+          >
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+
+          {/* Profile Button */}
           <button
             onClick={() => setOpen(!open)}
             className="flex items-center gap-2 bg-slate-100/80 dark:bg-zinc-800/80 px-3 py-2 rounded-full hover:bg-slate-200 dark:hover:bg-zinc-700 transition"
@@ -122,6 +122,7 @@ export default function Navbar() {
             <ChevronDown size={16} />
           </button>
 
+          {/* Profile Dropdown */}
           {open && (
             <div className="absolute right-0 top-14 w-56 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-xl p-2">
               <div className="px-3 py-2">
@@ -158,6 +159,73 @@ export default function Navbar() {
           )}
         </div>
       </div>
+
+      {/* Mobile Menu */}
+      {mobileOpen && (
+  <div
+    className="
+      md:hidden mt-3 rounded-2xl
+      bg-zinc-900 text-zinc-100
+      border border-zinc-800
+      shadow-2xl p-3 space-y-1
+    "
+  >
+    {navItems.map((item) => {
+      const Icon = item.icon;
+      const active = pathname === item.href;
+
+      return (
+        <Link
+          key={item.href}
+          href={item.href}
+          onClick={() => setMobileOpen(false)}
+          className={`
+            flex items-center gap-3 px-4 py-3 rounded-xl
+            transition-all duration-200
+            ${
+              active
+                ? "bg-indigo-500/15 text-indigo-400 shadow-[0_0_0_1px_rgba(99,102,241,0.4)]"
+                : "text-zinc-300 hover:bg-zinc-800 hover:text-white"
+            }
+          `}
+        >
+          <Icon size={18} className="opacity-90" />
+          <span className="font-medium">{item.name}</span>
+        </Link>
+      );
+    })}
+
+    <div className="border-t border-zinc-800 my-2" />
+
+    {/* Profile */}
+    <Link
+      href="/profile"
+      onClick={() => setMobileOpen(false)}
+      className="
+        flex items-center gap-3 px-4 py-3 rounded-xl
+        text-zinc-300 hover:bg-zinc-800 hover:text-white
+        transition
+      "
+    >
+      <User size={18} />
+      <span className="font-medium">Profile</span>
+    </Link>
+
+    {/* Logout */}
+    <button
+      onClick={logout}
+      className="
+        flex items-center gap-3 px-4 py-3 rounded-xl w-full
+        text-red-400 hover:text-red-300
+        hover:bg-red-500/10 transition
+      "
+    >
+      <LogOut size={18} />
+      <span className="font-medium">Logout</span>
+    </button>
+  </div>
+)}
+
     </header>
   );
 }
