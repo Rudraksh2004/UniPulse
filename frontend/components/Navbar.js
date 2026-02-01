@@ -10,8 +10,6 @@ import {
   GraduationCap,
   ClipboardList,
   Bell,
-  Moon,
-  Sun,
   LogOut,
   ChevronDown,
   User,
@@ -32,35 +30,14 @@ export default function Navbar() {
   const pathname = usePathname();
   const { user, logout } = useAuth();
 
-  const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const theme = localStorage.getItem("theme");
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-      setDark(true);
-    }
-
     const onScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const toggleTheme = () => {
-    const root = document.documentElement;
-
-    if (root.classList.contains("dark")) {
-      root.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-      setDark(false);
-    } else {
-      root.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-      setDark(true);
-    }
-  };
 
   if (!user) return null;
 
@@ -90,7 +67,6 @@ export default function Navbar() {
             height={42}
             className="rounded-xl shadow-md"
           />
-
           <span className="hidden sm:block font-bold text-lg bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent">
             UniPulse
           </span>
@@ -110,8 +86,17 @@ export default function Navbar() {
                   flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl transition-all
                   ${
                     active
-                      ? "bg-white dark:bg-zinc-950 text-indigo-600 dark:text-indigo-400 shadow-md"
-                      : "text-slate-600 dark:text-zinc-300 hover:bg-white/70 dark:hover:bg-zinc-900/70"
+                      ? `
+                        bg-white dark:bg-zinc-950
+                        text-indigo-600 dark:text-indigo-400
+                        shadow-md
+                        ring-1 ring-indigo-500/30
+                        dark:shadow-[0_0_18px_-6px_rgba(99,102,241,0.8)]
+                      `
+                      : `
+                        text-slate-600 dark:text-zinc-300
+                        hover:bg-white/70 dark:hover:bg-zinc-900/70
+                      `
                   }
                 `}
               >
@@ -122,9 +107,8 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right controls */}
+        {/* Profile */}
         <div className="flex items-center gap-3 relative">
-          {/* Profile */}
           <button
             onClick={() => setOpen(!open)}
             className="flex items-center gap-2 bg-slate-100/80 dark:bg-zinc-800/80 px-3 py-2 rounded-full hover:bg-slate-200 dark:hover:bg-zinc-700 transition"
@@ -132,23 +116,14 @@ export default function Navbar() {
             <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center text-white text-sm font-bold shadow">
               {user?.name?.[0] || "U"}
             </div>
-
             <span className="hidden sm:block text-sm font-medium text-slate-800 dark:text-zinc-200">
               {user?.name || "Student"}
             </span>
-
             <ChevronDown size={16} />
           </button>
 
-          {/* Dropdown */}
           {open && (
-            <div
-              className="absolute right-0 top-14 w-56
-    bg-white dark:bg-zinc-950
-    border border-slate-200 dark:border-zinc-800
-    rounded-2xl shadow-xl p-2"
-            >
-              {/* User info */}
+            <div className="absolute right-0 top-14 w-56 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-xl p-2">
               <div className="px-3 py-2">
                 <p className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
                   {user?.name}
@@ -160,29 +135,21 @@ export default function Navbar() {
 
               <div className="border-t my-2 border-slate-200 dark:border-zinc-800" />
 
-              {/* Profile */}
               <Link
                 href="/profile"
                 onClick={() => setOpen(false)}
-                className="w-full px-3 py-2 rounded-lg
-        text-sm flex items-center gap-2
-        text-slate-700 dark:text-zinc-200
-        hover:bg-slate-100 dark:hover:bg-zinc-800 transition"
+                className="w-full px-3 py-2 rounded-lg text-sm flex items-center gap-2 text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition"
               >
                 <User size={16} />
                 Profile
               </Link>
 
-              {/* Logout */}
               <button
                 onClick={() => {
                   setOpen(false);
                   logout();
                 }}
-                className="w-full px-3 py-2 rounded-lg
-        text-sm flex items-center gap-2
-        text-red-600 hover:bg-red-50
-        dark:hover:bg-red-500/10 transition"
+                className="w-full px-3 py-2 rounded-lg text-sm flex items-center gap-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition"
               >
                 <LogOut size={16} />
                 Logout
