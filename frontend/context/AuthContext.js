@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 
 const AuthContext = createContext(null);
 
@@ -9,7 +8,6 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
   const [loading, setLoading] = useState(true);
-  const router = useRouter();
 
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
@@ -29,15 +27,20 @@ export function AuthProvider({ children }) {
   }, []);
 
   const logout = () => {
-    localStorage.removeItem("user");
-    localStorage.removeItem("token");
+    // 🔥 CLEAR EVERYTHING FIRST
+    localStorage.clear();
+
     setUser(null);
     setToken(null);
-    router.push("/login");
+
+    // 🔥 HARD REDIRECT (NO REACT, NO NEXT, NO RACE CONDITIONS)
+    window.location.replace("/");
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, loading, setUser, setToken, logout }}>
+    <AuthContext.Provider
+      value={{ user, token, loading, setUser, setToken, logout }}
+    >
       {!loading && children}
     </AuthContext.Provider>
   );
