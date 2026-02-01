@@ -9,13 +9,12 @@ import { Toaster } from "react-hot-toast";
 export default function ClientProviders({ children }) {
   const pathname = usePathname();
 
-  // Pages where navbar & padding are hidden
   const hideNavbar = pathname === "/" || pathname === "/login";
-  const noPadding = pathname === "/" || pathname === "/login";
+  const noPadding = hideNavbar;
 
   return (
     <AuthProvider>
-      {/* 🌗 GLOBAL THEME TOGGLE (ALL PAGES) */}
+      {/* 🌗 Global Theme Toggle */}
       <div className="fixed top-6 right-6 z-[60]">
         <ThemeToggle />
       </div>
