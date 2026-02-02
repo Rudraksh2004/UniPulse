@@ -33,6 +33,7 @@ export default function Dashboard() {
   const [loadingOverview, setLoadingOverview] = useState(true);
   const [loadingCharts, setLoadingCharts] = useState(true);
   const [loadingNotice, setLoadingNotice] = useState(true);
+  const [exams, setExams] = useState([]);
 
   // ---------------- AUTH GUARD ----------------
   useEffect(() => {
@@ -54,6 +55,20 @@ export default function Dashboard() {
       })
       .catch(console.error)
       .finally(() => setLoadingNotice(false));
+  }, [token, pathname]);
+
+  // ---------------- FETCH EXAMS ----------------
+  useEffect(() => {
+    if (!token) return;
+
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/exams`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        setExams(Array.isArray(data) ? data : []);
+      })
+      .catch(() => setExams([]));
   }, [token, pathname]);
 
   // ---------------- FETCH ASSIGNMENTS ----------------
@@ -110,9 +125,7 @@ export default function Dashboard() {
   // ---------------- DERIVED DATA ----------------
   const today = new Date().toLocaleString("en-US", { weekday: "long" });
 
-  const todaysClasses = safeTimetable.filter(
-    (c) => c?.day === today
-  );
+  const todaysClasses = safeTimetable.filter((c) => c?.day === today);
 
   const attendancePercentage =
     safeAttendance.length === 0
@@ -120,8 +133,8 @@ export default function Dashboard() {
       : `${Math.round(
           safeAttendance.reduce(
             (acc, s) => acc + Number(s?.percentage || 0),
-            0
-          ) / safeAttendance.length
+            0,
+          ) / safeAttendance.length,
         )}%`;
 
   // ---------------- LOADING ----------------
@@ -190,7 +203,11 @@ export default function Dashboard() {
                 </Link>
 
                 <Link href="/exams">
-                  <Card title="🧪 Upcoming Exams" value="2" subtitle="This week" />
+                  <Card
+                    title="🧪 Upcoming Exams"
+                    value={exams.length}
+                    subtitle={exams.length === 0 ? "No exams" : "Scheduled"}
+                  />
                 </Link>
 
                 <Link href="/assignments">
