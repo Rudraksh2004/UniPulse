@@ -5,6 +5,7 @@ import { AuthProvider } from "../context/AuthContext";
 import Navbar from "../components/Navbar";
 import ThemeToggle from "../components/ThemeToggle";
 import { Toaster } from "react-hot-toast";
+import Footer from "../components/Footer";
 
 export default function ClientProviders({ children }) {
   const pathname = usePathname();
@@ -28,13 +29,14 @@ export default function ClientProviders({ children }) {
       {/* Page Content */}
       <main
         className={
-          noPadding
-            ? "min-h-screen"
-            : "max-w-7xl mx-auto px-6 pt-28 pb-10"
+          noPadding ? "min-h-screen" : "max-w-7xl mx-auto px-6 pt-28 pb-10"
         }
       >
         {children}
       </main>
+
+      {/* Footer */}
+      <Footer />
     </AuthProvider>
   );
 }
