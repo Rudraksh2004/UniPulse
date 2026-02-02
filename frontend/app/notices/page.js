@@ -7,6 +7,8 @@ import toast from "react-hot-toast";
 // helper
 const safeArray = (data) => (Array.isArray(data) ? data : []);
 
+const API = process.env.NEXT_PUBLIC_API_URL;
+
 export default function NoticesPage() {
   const { user, token: contextToken } = useAuth();
   const [token, setToken] = useState(contextToken);
@@ -26,11 +28,14 @@ export default function NoticesPage() {
     }
   }, [contextToken]);
 
+  // =========================
+  // FETCH NOTICES
+  // =========================
   const fetchNotices = async () => {
     if (!token) return;
 
     try {
-      const res = await fetch("process.env.NEXT_PUBLIC_API_URL/api/notices", {
+      const res = await fetch(`${API}/api/notices`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -49,6 +54,9 @@ export default function NoticesPage() {
     fetchNotices();
   }, [token]);
 
+  // =========================
+  // ADD NOTICE
+  // =========================
   const handleAdd = async (e) => {
     e.preventDefault();
 
@@ -58,7 +66,7 @@ export default function NoticesPage() {
     }
 
     try {
-      const res = await fetch("process.env.NEXT_PUBLIC_API_URL/api/notices", {
+      const res = await fetch(`${API}/api/notices`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -80,11 +88,14 @@ export default function NoticesPage() {
     }
   };
 
+  // =========================
+  // DELETE NOTICE
+  // =========================
   const deleteNotice = async (id) => {
     if (!confirm("Delete this notice?")) return;
 
     try {
-      const res = await fetch(`process.env.NEXT_PUBLIC_API_URL/api/notices/${id}`, {
+      const res = await fetch(`${API}/api/notices/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });

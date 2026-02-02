@@ -6,7 +6,16 @@ import { Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
 import Skeleton from "../../components/ui/Skeleton";
 
-const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const API = process.env.NEXT_PUBLIC_API_URL;
+
+const days = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
 
 export default function TimetablePage() {
   const { user } = useAuth();
@@ -32,13 +41,11 @@ export default function TimetablePage() {
     try {
       setLoading(true);
 
-      const res = await fetch("process.env.NEXT_PUBLIC_API_URL/api/timetable", {
+      const res = await fetch(`${API}/api/timetable`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
       const data = await res.json();
-
-      // ✅ HARD SAFETY NORMALIZATION
       setClasses(Array.isArray(data) ? data : []);
     } catch {
       toast.error("Failed to load timetable");
@@ -62,7 +69,7 @@ export default function TimetablePage() {
     }
 
     try {
-      await fetch("process.env.NEXT_PUBLIC_API_URL/api/timetable", {
+      await fetch(`${API}/api/timetable`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -87,7 +94,7 @@ export default function TimetablePage() {
     if (!confirm("Delete this class?")) return;
 
     try {
-      await fetch(`process.env.NEXT_PUBLIC_API_URL/api/timetable/${id}`, {
+      await fetch(`${API}/api/timetable/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -101,7 +108,6 @@ export default function TimetablePage() {
 
   if (!user) return null;
 
-  // ✅ ALWAYS SAFE ARRAY
   const safeClasses = Array.isArray(classes) ? classes : [];
 
   return (
@@ -172,9 +178,7 @@ export default function TimetablePage() {
               </div>
             ))
           : days.map((d) => {
-              const dayClasses = safeClasses.filter(
-                (c) => c?.day === d
-              );
+              const dayClasses = safeClasses.filter((c) => c?.day === d);
 
               return (
                 <div
@@ -247,7 +251,9 @@ function Input({ value, onChange, type = "text", placeholder, label }) {
 function Select({ value, onChange }) {
   return (
     <div className="space-y-1.5">
-      <label className="text-sm font-medium text-[var(--text)]">Day</label>
+      <label className="text-sm font-medium text-[var(--text)]">
+        Day
+      </label>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}

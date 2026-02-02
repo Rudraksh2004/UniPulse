@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import toast from "react-hot-toast";
 
+const API = process.env.NEXT_PUBLIC_API_URL;
+
 export default function AttendancePage() {
   const { user } = useAuth();
   const [token, setToken] = useState(null);
@@ -21,13 +23,13 @@ export default function AttendancePage() {
   }, []);
 
   // =========================
-  // FETCH RECORDS (SAFE)
+  // FETCH RECORDS
   // =========================
   const fetchRecords = async () => {
     if (!token) return;
 
     try {
-      const res = await fetch("process.env.NEXT_PUBLIC_API_URL/api/attendance", {
+      const res = await fetch(`${API}/api/attendance`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -40,13 +42,13 @@ export default function AttendancePage() {
   };
 
   // =========================
-  // FETCH SUMMARY (SAFE)
+  // FETCH SUMMARY
   // =========================
   const fetchSummary = async () => {
     if (!token) return;
 
     try {
-      const res = await fetch("process.env.NEXT_PUBLIC_API_URL/api/attendance/summary", {
+      const res = await fetch(`${API}/api/attendance/summary`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -75,7 +77,7 @@ export default function AttendancePage() {
     }
 
     try {
-      await fetch("process.env.NEXT_PUBLIC_API_URL/api/attendance", {
+      await fetch(`${API}/api/attendance`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -98,7 +100,6 @@ export default function AttendancePage() {
 
   if (!user) return null;
 
-  // ✅ FINAL SAFETY (extra guard)
   const safeSummary = Array.isArray(summary) ? summary : [];
   const safeRecords = Array.isArray(records) ? records : [];
 
@@ -213,7 +214,9 @@ export default function AttendancePage() {
 function Input({ value, onChange, type = "text", label }) {
   return (
     <div className="space-y-1.5">
-      <label className="text-sm font-medium text-[var(--text)]">{label}</label>
+      <label className="text-sm font-medium text-[var(--text)]">
+        {label}
+      </label>
       <input
         type={type}
         value={value}
@@ -227,7 +230,9 @@ function Input({ value, onChange, type = "text", label }) {
 function Select({ value, onChange }) {
   return (
     <div className="space-y-1.5">
-      <label className="text-sm font-medium text-[var(--text)]">Status</label>
+      <label className="text-sm font-medium text-[var(--text)]">
+        Status
+      </label>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}

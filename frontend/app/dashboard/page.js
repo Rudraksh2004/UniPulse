@@ -12,6 +12,8 @@ import AttendanceDonutChart from "../../components/AttendanceDonutChart";
 import Skeleton from "../../components/ui/Skeleton";
 import Reveal from "../../components/ui/Reveal";
 
+const API = process.env.NEXT_PUBLIC_API_URL;
+
 export default function Dashboard() {
   const { user, token: contextToken } = useAuth();
   const router = useRouter();
@@ -43,52 +45,52 @@ export default function Dashboard() {
   useEffect(() => {
     if (!token) return;
 
-    fetch("process.env.NEXT_PUBLIC_API_URL/api/notices", {
+    fetch(`${API}/api/notices`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
       .then((data) => {
         setNotice(Array.isArray(data) ? data[0] : null);
       })
-      .finally(() => setLoadingNotice(false))
-      .catch(console.error);
+      .catch(console.error)
+      .finally(() => setLoadingNotice(false));
   }, [token, pathname]);
 
   // ---------------- FETCH ASSIGNMENTS ----------------
   useEffect(() => {
     if (!token) return;
 
-    fetch("process.env.NEXT_PUBLIC_API_URL/api/assignments", {
+    fetch(`${API}/api/assignments`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
       .then((data) => {
         setAssignments(Array.isArray(data) ? data : []);
       })
-      .finally(() => setLoadingOverview(false))
-      .catch(console.error);
+      .catch(console.error)
+      .finally(() => setLoadingOverview(false));
   }, [token, pathname]);
 
   // ---------------- FETCH ATTENDANCE ----------------
   useEffect(() => {
     if (!token) return;
 
-    fetch("process.env.NEXT_PUBLIC_API_URL/api/attendance/summary", {
+    fetch(`${API}/api/attendance/summary`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
       .then((data) => {
         setAttendanceSummary(Array.isArray(data) ? data : []);
       })
-      .finally(() => setLoadingCharts(false))
-      .catch(console.error);
+      .catch(console.error)
+      .finally(() => setLoadingCharts(false));
   }, [token, pathname]);
 
   // ---------------- FETCH TIMETABLE ----------------
   useEffect(() => {
     if (!token) return;
 
-    fetch("process.env.NEXT_PUBLIC_API_URL/api/timetable", {
+    fetch(`${API}/api/timetable`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())

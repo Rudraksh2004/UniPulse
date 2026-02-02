@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import toast from "react-hot-toast";
 
+const API = process.env.NEXT_PUBLIC_API_URL;
+
 export default function ExamsPage() {
   const { user } = useAuth();
   const [token, setToken] = useState(null);
@@ -16,24 +18,21 @@ export default function ExamsPage() {
   const [type, setType] = useState("Exam");
 
   useEffect(() => {
-    const t = localStorage.getItem("token");
-    setToken(t);
+    setToken(localStorage.getItem("token"));
   }, []);
 
   // =========================
-  // FETCH EXAMS (SAFE)
+  // FETCH EXAMS
   // =========================
   const fetchExams = async () => {
     if (!token) return;
 
     try {
-      const res = await fetch("process.env.NEXT_PUBLIC_API_URL/api/exams", {
+      const res = await fetch(`${API}/api/exams`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
       const data = await res.json();
-
-      // ✅ HARD SAFETY FIX
       setExams(Array.isArray(data) ? data : []);
     } catch {
       toast.error("Failed to load exams");
@@ -57,7 +56,7 @@ export default function ExamsPage() {
     }
 
     try {
-      await fetch("process.env.NEXT_PUBLIC_API_URL/api/exams", {
+      await fetch(`${API}/api/exams`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -85,7 +84,7 @@ export default function ExamsPage() {
     if (!confirm("Delete this exam?")) return;
 
     try {
-      await fetch(`process.env.NEXT_PUBLIC_API_URL/api/exams/${id}`, {
+      await fetch(`${API}/api/exams/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -99,7 +98,6 @@ export default function ExamsPage() {
 
   if (!user) return null;
 
-  // ✅ SAFE RENDER ARRAY
   const safeExams = Array.isArray(exams) ? exams : [];
 
   return (

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import toast from "react-hot-toast";
 
+const API = process.env.NEXT_PUBLIC_API_URL;
 const safeArray = (data) => (Array.isArray(data) ? data : []);
 
 export default function AssignmentsPage() {
@@ -23,7 +24,7 @@ export default function AssignmentsPage() {
     if (!token) return;
 
     try {
-      const res = await fetch("process.env.NEXT_PUBLIC_API_URL/api/assignments", {
+      const res = await fetch(`${API}/api/assignments`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -48,7 +49,7 @@ export default function AssignmentsPage() {
     }
 
     try {
-      await fetch("process.env.NEXT_PUBLIC_API_URL/api/assignments", {
+      await fetch(`${API}/api/assignments`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -70,7 +71,7 @@ export default function AssignmentsPage() {
 
   const markSubmitted = async (id) => {
     try {
-      await fetch(`process.env.NEXT_PUBLIC_API_URL/api/assignments/${id}`, {
+      await fetch(`${API}/api/assignments/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -88,7 +89,7 @@ export default function AssignmentsPage() {
 
   const deleteAssignment = async (id) => {
     try {
-      await fetch(`process.env.NEXT_PUBLIC_API_URL/api/assignments/${id}`, {
+      await fetch(`${API}/api/assignments/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -132,7 +133,12 @@ export default function AssignmentsPage() {
         <div className="grid md:grid-cols-3 gap-6">
           <Input label="Title" value={title} onChange={setTitle} />
           <Input label="Subject" value={subject} onChange={setSubject} />
-          <Input label="Due date" type="date" value={dueDate} onChange={setDueDate} />
+          <Input
+            label="Due date"
+            type="date"
+            value={dueDate}
+            onChange={setDueDate}
+          />
         </div>
 
         <button className="px-8 py-3.5 rounded-xl bg-[var(--primary)] text-white font-medium shadow-lg hover:opacity-90 transition">
@@ -205,7 +211,9 @@ export default function AssignmentsPage() {
 function Input({ value, onChange, type = "text", label }) {
   return (
     <div className="space-y-1.5">
-      <label className="text-sm font-medium text-[var(--text)]">{label}</label>
+      <label className="text-sm font-medium text-[var(--text)]">
+        {label}
+      </label>
       <input
         type={type}
         value={value}
