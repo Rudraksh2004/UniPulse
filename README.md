@@ -17,7 +17,6 @@ No more juggling multiple apps, WhatsApp groups, or messy notebooks — UniPulse
 - 🚀 Deployment
 - 🔒 Authentication & Security
 - 🌱 Future Enhancements
-- 👤 Author
 - 📄 License
 
 ---
