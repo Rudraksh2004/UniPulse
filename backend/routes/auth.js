@@ -7,11 +7,15 @@ const authMiddleware = require("../middleware/authMiddleware");
 const router = express.Router();
 
 // =====================
-// SIGNUP ROUTE ✅ FIXED
+// SIGNUP ROUTE
 // =====================
 router.post("/signup", async (req, res) => {
   try {
     const { name, email, password } = req.body;
+
+    if (!name || !email || !password) {
+      return res.status(400).json({ message: "All fields are required" });
+    }
 
     const existingUser = await User.findOne({ email });
     if (existingUser) {
@@ -28,19 +32,17 @@ router.post("/signup", async (req, res) => {
 
     await user.save();
 
-    // ✅ CREATE TOKEN JUST LIKE LOGIN
     const token = jwt.sign(
       { id: user._id },
       process.env.JWT_SECRET,
       { expiresIn: "1d" }
     );
 
-    // ✅ RETURN TOKEN + USER
-    res.status(201).json({
+    return res.status(201).json({
       message: "User created successfully",
       token,
       user: {
-        id: user._id,
+        _id: user._id,
         name: user.name,
         email: user.email,
         college: user.college || "",
@@ -48,19 +50,22 @@ router.post("/signup", async (req, res) => {
         year: user.year || "",
       },
     });
-
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Server error" });
+    console.error("Signup error:", error);
+    return res.status(500).json({ message: "Server error" });
   }
 });
 
 // =====================
-// LOGIN ROUTE (unchanged)
+// LOGIN ROUTE
 // =====================
 router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({ message: "Missing credentials" });
+    }
 
     const user = await User.findOne({ email });
     if (!user) {
@@ -78,11 +83,10 @@ router.post("/login", async (req, res) => {
       { expiresIn: "1d" }
     );
 
-    res.json({
-      message: "Login successful",
+    return res.json({
       token,
       user: {
-        id: user._id,
+        _id: user._id,
         name: user.name,
         email: user.email,
         college: user.college || "",
@@ -90,10 +94,9 @@ router.post("/login", async (req, res) => {
         year: user.year || "",
       },
     });
-
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Server error" });
+  } catch (err) {
+    console.error("Login error:", err);
+    return res.status(500).json({ message: "Login failed" });
   }
 });
 
@@ -110,10 +113,14 @@ router.put("/update", authMiddleware, async (req, res) => {
       { new: true }
     ).select("-password");
 
-    res.json(updatedUser);
+    if (!updatedUser) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    return res.json(updatedUser);
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Profile update failed" });
+    console.error("Profile update error:", error);
+    return res.status(500).json({ message: "Profile update failed" });
   }
 });
 
