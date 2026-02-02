@@ -121,75 +121,75 @@ UniPulse/
 
 ### 📥 Clone the Repository
 
-git clone https://github.com/your-username/UniPulse.git
-cd UniPulse
+- git clone https://github.com/your-username/UniPulse.git
+- cd UniPulse
 
 📦 Backend Setup
-cd backend
-npm install
-npm start
+- cd backend
+- npm install
+- npm start
 
 💻 Frontend Setup
-cd frontend
-npm install
-npm run dev
+- cd frontend
+- npm install
+- npm run dev
 
 🌐 App runs on:
 
-Frontend → http://localhost:3000
+- Frontend → http://localhost:3000
 
-Backend → http://localhost:5000
+- Backend → http://localhost:5000
 
 🔑 Environment Variables
 
 Backend (.env)
 
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
+- PORT=5000
+- MONGO_URI=your_mongodb_connection_string
+- JWT_SECRET=your_jwt_secret
 
 Frontend (.env.local)
 
-NEXT_PUBLIC_API_URL=https://your-backend-url.onrender.com
+- NEXT_PUBLIC_API_URL=https://your-backend-url.onrender.com
 
 🚀 Deployment
 
-Frontend deployed on Vercel
+- Frontend deployed on Vercel
 
-Backend deployed on Render
+- Backend deployed on Render
 
-Database hosted on MongoDB Atlas
+- Database hosted on MongoDB Atlas
 
-Ensure environment variables are added correctly on both platforms.
+- Ensure environment variables are added correctly on both platforms.
 
 🔒 Authentication & Security
 
-JWT-based authentication
+- JWT-based authentication
 
-Protected API routes using middleware
+- Protected API routes using middleware
 
-Token stored securely in localStorage
+- Token stored securely in localStorage
 
-Automatic session restoration
+- Automatic session restoration
 
-Safe redirects for protected pages
+- Safe redirects for protected pages
 
 🌱 Future Enhancements
 
-🔔 Notifications & reminders
+- 🔔 Notifications & reminders
 
-📈 Advanced analytics dashboard
+- 📈 Advanced analytics dashboard
 
-📎 File uploads for assignments
+- 📎 File uploads for assignments
 
-👨‍🏫 Faculty / Admin panel
+- 👨‍🏫 Faculty / Admin panel
 
-📱 PWA support for mobile users
+- 📱 PWA support for mobile users
 
 📄 License
 
 This project is licensed under the MIT License.
 
 🚀 UniPulse — Built with ❤️ to help students stay organized, focused, and ahead in college life.
-## 📁 Project Structure
+
 
