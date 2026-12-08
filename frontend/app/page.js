@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   CalendarDays,
@@ -10,8 +11,22 @@ import {
   ClipboardList,
   Bell,
   Sparkles,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  ShieldCheck,
+  Zap,
+  LayoutDashboard,
 } from "lucide-react";
-import ThemeToggle from "../components/ThemeToggle";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 22 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] },
+  }),
+};
 
 export default function LandingPage() {
   const router = useRouter();
@@ -39,109 +54,498 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="flex flex-col">
-      {/* HERO */}
-      <section className="min-h-[85vh] flex flex-col justify-center items-center text-center space-y-8 px-6">
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-5xl md:text-6xl font-bold tracking-tight text-[var(--text)]"
-        >
-          Your Smart College Companion
-        </motion.h1>
+    <div className="relative overflow-hidden">
+      {/* Ambient Aurora & Grid Background */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="bg-grid-pattern absolute inset-0 [mask-image:radial-gradient(ellipse_75%_60%_at_50%_15%,#000_55%,transparent_100%)]" />
+        <div
+          className="absolute -top-40 left-1/2 -translate-x-1/2 h-[520px] w-[820px] rounded-full opacity-25 dark:opacity-30 blur-[130px]"
+          style={{
+            background:
+              "radial-gradient(circle, var(--primary) 0%, var(--secondary) 45%, transparent 75%)",
+          }}
+        />
+        <div
+          className="absolute top-[38%] -right-32 h-[420px] w-[420px] rounded-full opacity-15 dark:opacity-20 blur-[120px]"
+          style={{
+            background:
+              "radial-gradient(circle, var(--accent) 0%, transparent 70%)",
+          }}
+        />
+        <div
+          className="absolute bottom-0 -left-32 h-[380px] w-[380px] rounded-full opacity-15 dark:opacity-20 blur-[120px]"
+          style={{
+            background:
+              "radial-gradient(circle, var(--secondary) 0%, transparent 70%)",
+          }}
+        />
+      </div>
 
-        <p className="max-w-2xl text-lg text-[var(--muted)]">
-          UniPulse helps students manage timetable, attendance, exams,
-          assignments and notices — all in one clean dashboard.
-        </p>
+      {/* Top Landing Header */}
+      <header className="sticky top-0 z-40 pt-4 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto pr-14 sm:pr-16">
+          <div className="flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-xl px-4 sm:px-6 py-3 shadow-sm">
+            <Link href="/" className="flex items-center gap-2.5 group">
+              <Image
+                src="/icon.png"
+                alt="UniPulse"
+                width={34}
+                height={34}
+                className="rounded-xl shadow-sm group-hover:scale-105 transition-transform"
+              />
+              <span className="font-bold text-lg tracking-tight bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] bg-clip-text text-transparent">
+                UniPulse
+              </span>
+            </Link>
 
-        <div className="flex justify-center gap-4">
-          <button
-            onClick={handleGetStarted}
-            className="px-7 py-3 rounded-xl bg-[var(--primary)] text-white font-medium shadow-lg hover:opacity-90 transition"
-          >
-            Get Started
-          </button>
+            <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[var(--muted)]">
+              <Link
+                href="#preview"
+                className="hover:text-[var(--text)] transition-colors"
+              >
+                Preview
+              </Link>
+              <Link
+                href="#features"
+                className="hover:text-[var(--text)] transition-colors"
+              >
+                Features
+              </Link>
+              <Link
+                href="#how-it-works"
+                className="hover:text-[var(--text)] transition-colors"
+              >
+                How it works
+              </Link>
+            </nav>
 
-          <Link
-            href="#features"
-            className="px-7 py-3 rounded-xl border border-[var(--border)] text-[var(--text)] hover:bg-[var(--surface)] transition"
-          >
-            Explore Features
-          </Link>
+            <div className="flex items-center gap-2.5">
+              <Link
+                href="/login"
+                className="hidden sm:inline-flex px-4 py-2 text-sm font-medium text-[var(--muted)] hover:text-[var(--text)] rounded-xl transition-colors"
+              >
+                Log in
+              </Link>
+              <button
+                onClick={handleGetStarted}
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white rounded-xl gradient-brand shadow-md shadow-[var(--primary)]/20 hover:opacity-95 active:scale-[0.98] transition"
+              >
+                Get Started
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
         </div>
+      </header>
+
+      {/* HERO SECTION */}
+      <section className="relative pt-16 pb-16 sm:pt-24 sm:pb-24 px-6">
+        <div className="max-w-5xl mx-auto text-center space-y-8">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={0}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur-md text-xs sm:text-sm font-medium text-[var(--muted)] shadow-sm"
+          >
+            <span className="flex h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse" />
+            <span>Your all-in-one academic command center</span>
+          </motion.div>
+
+          <motion.h1
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={1}
+            className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] text-[var(--text)]"
+          >
+            Master your semester,{" "}
+            <span className="block bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] bg-clip-text text-transparent">
+              without the chaos.
+            </span>
+          </motion.h1>
+
+          <motion.p
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={2}
+            className="max-w-2xl mx-auto text-base sm:text-lg text-[var(--muted)] leading-relaxed"
+          >
+            UniPulse brings your weekly timetable, real-time attendance
+            analytics, exam countdowns, assignments, and campus notices into one
+            effortlessly fast workspace.
+          </motion.p>
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={3}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2"
+          >
+            <button
+              onClick={handleGetStarted}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl gradient-brand text-white font-semibold shadow-xl shadow-[var(--primary)]/25 hover:opacity-95 hover:-translate-y-0.5 active:scale-[0.98] transition-all"
+            >
+              Get Started Free
+              <ArrowRight className="w-4 h-4" />
+            </button>
+
+            <Link
+              href="#features"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-md text-[var(--text)] font-medium hover:bg-[var(--surface-muted)] hover:-translate-y-0.5 transition-all"
+            >
+              Explore Features
+            </Link>
+          </motion.div>
+
+          {/* Trust / Quick Highlights */}
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={4}
+            className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 pt-4 text-xs sm:text-sm text-[var(--muted)]"
+          >
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-[var(--teal)]" />
+              Instant Attendance Insights
+            </span>
+            <span className="flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-[var(--primary)]" />
+              Private & Secure
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Zap className="w-4 h-4 text-[var(--accent)]" />
+              Adaptive Light & Dark Mode
+            </span>
+          </motion.div>
+        </div>
+
+        {/* DASHBOARD PREVIEW MOCKUP */}
+        <motion.div
+          id="preview"
+          initial={{ opacity: 0, y: 36 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-5xl mx-auto mt-14 sm:mt-20"
+        >
+          <div className="relative rounded-3xl p-[1px] bg-gradient-to-b from-[var(--primary)]/40 via-[var(--border)] to-transparent shadow-2xl shadow-[var(--primary)]/10">
+            <div className="rounded-[calc(1.5rem-1px)] bg-[var(--surface)]/95 backdrop-blur-2xl overflow-hidden border border-[var(--border)]">
+              {/* Mockup Window Top Bar */}
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--border)] bg-[var(--surface-muted)]/60">
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-rose-400/80" />
+                  <span className="w-3 h-3 rounded-full bg-amber-400/80" />
+                  <span className="w-3 h-3 rounded-full bg-emerald-400/80" />
+                </div>
+                <div className="px-4 py-1 rounded-lg bg-[var(--bg)] border border-[var(--border)] text-[11px] font-mono text-[var(--muted)]">
+                  unipulse.app/dashboard
+                </div>
+                <div className="w-12" />
+              </div>
+
+              {/* Mockup Interior */}
+              <div className="grid md:grid-cols-12 gap-6 p-6 sm:p-8 text-left">
+                {/* Left Mini Nav */}
+                <div className="hidden md:flex md:col-span-3 flex-col gap-1.5 border-r border-[var(--border)] pr-5">
+                  {[
+                    { label: "Dashboard", icon: LayoutDashboard, active: true },
+                    { label: "Timetable", icon: CalendarDays },
+                    { label: "Attendance", icon: BarChart3 },
+                    { label: "Exams", icon: GraduationCap },
+                    { label: "Assignments", icon: ClipboardList },
+                    { label: "Notices", icon: Bell },
+                  ].map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div
+                        key={item.label}
+                        className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium ${
+                          item.active
+                            ? "bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20"
+                            : "text-[var(--muted)]"
+                        }`}
+                      >
+                        <Icon className="w-3.5 h-3.5" />
+                        {item.label}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Right Main Content */}
+                <div className="md:col-span-9 space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="text-xs font-medium text-[var(--muted)]">
+                        Tuesday • Week 8
+                      </p>
+                      <h3 className="text-lg font-bold text-[var(--text)]">
+                        Good morning, Student
+                      </h3>
+                    </div>
+                    <span className="px-3 py-1 rounded-full text-xs font-medium bg-[var(--teal)]/15 text-[var(--teal)] border border-[var(--teal)]/25">
+                      88.4% Overall Attendance
+                    </span>
+                  </div>
+
+                  {/* Mini Stat Row */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div className="p-4 rounded-2xl bg-[var(--surface-muted)] border border-[var(--border)]">
+                      <p className="text-[11px] text-[var(--muted)] font-medium">
+                        Attendance Status
+                      </p>
+                      <p className="text-xl font-bold text-[var(--text)] mt-1">
+                        Safe Zone
+                      </p>
+                      <div className="mt-2.5 h-1.5 w-full rounded-full bg-[var(--border)] overflow-hidden">
+                        <div className="h-full w-[88%] rounded-full bg-gradient-to-r from-[var(--primary)] to-[var(--teal)]" />
+                      </div>
+                    </div>
+
+                    <div className="p-4 rounded-2xl bg-[var(--surface-muted)] border border-[var(--border)]">
+                      <p className="text-[11px] text-[var(--muted)] font-medium">
+                        Pending Assignments
+                      </p>
+                      <p className="text-xl font-bold text-[var(--text)] mt-1">
+                        2 Due Soon
+                      </p>
+                      <p className="text-[11px] text-[var(--secondary)] mt-2 font-medium">
+                        OS Lab • Tomorrow 11:59 PM
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-2xl bg-[var(--surface-muted)] border border-[var(--border)]">
+                      <p className="text-[11px] text-[var(--muted)] font-medium">
+                        Next Exam
+                      </p>
+                      <p className="text-xl font-bold text-[var(--text)] mt-1">
+                        In 4 Days
+                      </p>
+                      <p className="text-[11px] text-[var(--accent)] mt-2 font-medium">
+                        Algorithms Mid-Sem
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Mini Schedule Strip */}
+                  <div className="p-4 rounded-2xl bg-[var(--surface-muted)] border border-[var(--border)] space-y-2.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-[var(--text)] flex items-center gap-1.5">
+                        <Clock className="w-3.5 h-3.5 text-[var(--primary)]" />
+                        Today&apos;s Classes
+                      </span>
+                      <span className="text-[var(--muted)]">3 Lectures</span>
+                    </div>
+                    <div className="grid sm:grid-cols-3 gap-2.5">
+                      {[
+                        {
+                          time: "09:00 AM",
+                          subject: "Data Structures",
+                          room: "LH-204",
+                        },
+                        {
+                          time: "11:00 AM",
+                          subject: "Operating Systems",
+                          room: "CS-102",
+                        },
+                        {
+                          time: "02:00 PM",
+                          subject: "DBMS Lab",
+                          room: "Lab 3",
+                        },
+                      ].map((cls) => (
+                        <div
+                          key={cls.subject}
+                          className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]"
+                        >
+                          <p className="text-[10px] font-mono text-[var(--primary)] font-semibold">
+                            {cls.time}
+                          </p>
+                          <p className="text-xs font-semibold text-[var(--text)] mt-0.5 truncate">
+                            {cls.subject}
+                          </p>
+                          <p className="text-[10px] text-[var(--muted)]">
+                            {cls.room}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </section>
 
-      {/* FEATURES */}
-      <section id="features" className="space-y-12 px-6 pb-24">
-        <h2 className="text-3xl font-bold text-center text-[var(--text)]">
-          Everything you need as a student
-        </h2>
+      {/* FEATURES BENTO GRID */}
+      <section id="features" className="py-20 px-6">
+        <div className="max-w-6xl mx-auto space-y-12">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[var(--primary)]">
+              Everything in one place
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">
+              Designed for how students actually work
+            </h2>
+            <p className="text-[var(--muted)] text-sm sm:text-base">
+              No bloated spreadsheets or scattered sticky notes. Every module
+              works together to keep you ahead.
+            </p>
+          </div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          <Feature icon={CalendarDays} title="Smart Timetable">
-            Organize your weekly schedule beautifully.
-          </Feature>
+          <div className="grid md:grid-cols-6 gap-5">
+            <FeatureCard
+              className="md:col-span-3"
+              icon={CalendarDays}
+              accent="var(--primary)"
+              title="Smart Timetable"
+              description="Organize your weekly lectures, labs, and room numbers in a clean day-by-day view."
+            >
+              <div className="mt-4 flex flex-wrap gap-2">
+                {["Mon • 4 Classes", "Tue • 3 Classes", "Wed • Lab Day"].map(
+                  (tag) => (
+                    <span
+                      key={tag}
+                      className="px-3 py-1 rounded-lg text-xs font-medium bg-[var(--surface-muted)] border border-[var(--border)] text-[var(--muted)]"
+                    >
+                      {tag}
+                    </span>
+                  )
+                )}
+              </div>
+            </FeatureCard>
 
-          <Feature icon={BarChart3} title="Attendance Tracker">
-            Know exactly where you stand.
-          </Feature>
+            <FeatureCard
+              className="md:col-span-3"
+              icon={BarChart3}
+              accent="var(--teal)"
+              title="Attendance Tracker"
+              description="Visual subject-wise percentages and safe-zone indicators so you always know where you stand."
+            >
+              <div className="mt-4 space-y-2">
+                <div className="flex justify-between text-xs">
+                  <span className="text-[var(--muted)]">Target Threshold</span>
+                  <span className="font-semibold text-[var(--teal)]">
+                    88% / 75% min
+                  </span>
+                </div>
+                <div className="h-2 rounded-full bg-[var(--surface-muted)] border border-[var(--border)] overflow-hidden">
+                  <div className="h-full w-[88%] rounded-full bg-gradient-to-r from-[var(--primary)] to-[var(--teal)]" />
+                </div>
+              </div>
+            </FeatureCard>
 
-          <Feature icon={GraduationCap} title="Exam Planner">
-            Never miss an important exam.
-          </Feature>
+            <FeatureCard
+              className="md:col-span-2"
+              icon={GraduationCap}
+              accent="var(--secondary)"
+              title="Exam Planner"
+              description="Keep mid-sems, finals, and prep timelines crystal clear with automatic countdowns."
+            />
 
-          <Feature icon={ClipboardList} title="Assignments">
-            Track pending and submitted work.
-          </Feature>
+            <FeatureCard
+              className="md:col-span-2"
+              icon={ClipboardList}
+              accent="var(--accent)"
+              title="Assignments"
+              description="Track pending submissions, due dates, and completed coursework without stress."
+            />
 
-          <Feature icon={Bell} title="Notices">
-            Stay updated with important info.
-          </Feature>
-
-          <Feature icon={Sparkles} title="Clean Experience">
-            Smooth UI with light/dark mode.
-          </Feature>
+            <FeatureCard
+              className="md:col-span-2"
+              icon={Bell}
+              accent="var(--warning)"
+              title="Campus Notices"
+              description="Pin important department announcements, holiday updates, and reminders."
+            />
+          </div>
         </div>
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="space-y-12 px-6 pb-24">
-        <h2 className="text-3xl font-bold text-center text-[var(--text)]">
-          How UniPulse works
-        </h2>
+      <section id="how-it-works" className="py-20 px-6">
+        <div className="max-w-6xl mx-auto space-y-12">
+          <div className="text-center max-w-xl mx-auto space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[var(--secondary)]">
+              Simple workflow
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">
+              Up and running in 60 seconds
+            </h2>
+          </div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          <Step number="1" title="Login securely">
-            Your data stays private and personalized.
-          </Step>
+          <div className="relative grid md:grid-cols-3 gap-6">
+            {/* Connecting line on desktop */}
+            <div className="hidden md:block absolute top-12 left-[18%] right-[18%] h-[1px] bg-gradient-to-r from-[var(--primary)]/40 via-[var(--secondary)]/40 to-[var(--accent)]/40" />
 
-          <Step number="2" title="Add your academic data">
-            Timetable, exams, assignments, attendance.
-          </Step>
-
-          <Step number="3" title="Stay organized daily">
-            See everything clearly from one dashboard.
-          </Step>
+            <StepCard
+              number="01"
+              title="Create your account"
+              description="Sign up in seconds. Your academic schedule and stats stay private and synced."
+            />
+            <StepCard
+              number="02"
+              title="Add your semester"
+              description="Input your timetable, subjects, upcoming exams, and assignments once."
+            />
+            <StepCard
+              number="03"
+              title="Stay ahead daily"
+              description="Open UniPulse each morning for an instant snapshot of classes and deadlines."
+            />
+          </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="text-center space-y-8 px-6 pb-24">
-        <h2 className="text-4xl font-bold text-[var(--text)]">
-          Built for students, by students
-        </h2>
+      {/* FINAL CTA */}
+      <section className="py-16 px-6 pb-24">
+        <div className="max-w-4xl mx-auto">
+          <div className="relative rounded-[2rem] p-[1px] bg-gradient-to-r from-[var(--primary)]/50 via-[var(--secondary)]/50 to-[var(--accent)]/50 shadow-2xl shadow-[var(--primary)]/10">
+            <div className="relative overflow-hidden rounded-[calc(2rem-1px)] bg-[var(--surface)] px-8 py-14 sm:px-14 text-center space-y-6">
+              <div
+                className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-56 w-[420px] rounded-full opacity-20 blur-[90px]"
+                style={{
+                  background:
+                    "linear-gradient(90deg, var(--primary), var(--accent))",
+                }}
+              />
 
-        <p className="text-[var(--muted)] max-w-xl mx-auto">
-          Start managing your academic life smarter with UniPulse.
-        </p>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] text-xs font-semibold">
+                <Sparkles className="w-3.5 h-3.5" />
+                Built for students, by students
+              </div>
 
-        <button
-          onClick={handleGetStarted}
-          className="inline-block px-8 py-4 rounded-xl bg-[var(--primary)] text-white font-medium shadow-xl hover:opacity-90 transition"
-        >
-          Try UniPulse Now
-        </button>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">
+                Ready to upgrade your college workflow?
+              </h2>
+
+              <p className="text-[var(--muted)] max-w-lg mx-auto text-sm sm:text-base">
+                Join UniPulse today and turn messy semesters into a calm,
+                structured daily routine.
+              </p>
+
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button
+                  onClick={handleGetStarted}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl gradient-brand text-white font-semibold shadow-xl shadow-[var(--primary)]/25 hover:opacity-95 hover:-translate-y-0.5 active:scale-[0.98] transition-all"
+                >
+                  Try UniPulse Now
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <Link
+                  href="/login?mode=signup"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-2xl border border-[var(--border)] text-[var(--text)] font-medium hover:bg-[var(--surface-muted)] transition"
+                >
+                  Create Free Account
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   );
@@ -149,26 +553,49 @@ export default function LandingPage() {
 
 /* ---------- Components ---------- */
 
-function Feature({ icon: Icon, title, children }) {
+function FeatureCard({
+  icon: Icon,
+  title,
+  description,
+  accent,
+  className = "",
+  children,
+}) {
   return (
-    <div className="bg-[var(--surface)] border border-[var(--border)] rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all">
-      <Icon className="w-8 h-8 text-[var(--primary)] mb-4" />
+    <div
+      className={`group relative rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-7 shadow-sm hover:shadow-xl hover:border-[var(--primary)]/35 hover:-translate-y-1 transition-all duration-300 ${className}`}
+    >
+      <div
+        className="w-11 h-11 rounded-2xl flex items-center justify-center mb-5 border border-[var(--border)]"
+        style={{
+          backgroundColor: `color-mix(in srgb, ${accent} 12%, transparent)`,
+        }}
+      >
+        <Icon className="w-5 h-5" style={{ color: accent }} />
+      </div>
+
       <h3 className="text-lg font-semibold text-[var(--text)] mb-2">
         {title}
       </h3>
-      <p className="text-sm text-[var(--muted)]">{children}</p>
+      <p className="text-sm text-[var(--muted)] leading-relaxed">
+        {description}
+      </p>
+
+      {children}
     </div>
   );
 }
 
-function Step({ number, title, children }) {
+function StepCard({ number, title, description }) {
   return (
-    <div className="bg-[var(--surface)] border border-[var(--border)] rounded-3xl p-8 shadow-lg text-center space-y-4">
-      <div className="w-12 h-12 mx-auto rounded-full bg-[var(--primary)] text-white flex items-center justify-center font-bold">
+    <div className="relative rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-8 text-center space-y-4 shadow-sm hover:shadow-lg transition-all">
+      <div className="relative z-10 w-12 h-12 mx-auto rounded-2xl gradient-brand text-white flex items-center justify-center font-bold text-sm shadow-lg shadow-[var(--primary)]/25">
         {number}
       </div>
-      <h3 className="font-semibold text-[var(--text)]">{title}</h3>
-      <p className="text-sm text-[var(--muted)]">{children}</p>
+      <h3 className="text-lg font-semibold text-[var(--text)]">{title}</h3>
+      <p className="text-sm text-[var(--muted)] leading-relaxed">
+        {description}
+      </p>
     </div>
   );
 }
