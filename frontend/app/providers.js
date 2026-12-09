@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { AuthProvider } from "../context/AuthContext";
 import Navbar from "../components/Navbar";
 import ThemeToggle from "../components/ThemeToggle";
+import AmbientBackground from "../components/AmbientBackground";
 import { Toaster } from "react-hot-toast";
 import Footer from "../components/Footer";
 
@@ -15,6 +16,9 @@ export default function ClientProviders({ children }) {
 
   return (
     <AuthProvider>
+      {/* Global Animated Mesh & Grid Background */}
+      <AmbientBackground />
+
       {/* 🌗 Global Theme Toggle */}
       <div className="fixed top-6 right-6 z-[60]">
         <ThemeToggle />
