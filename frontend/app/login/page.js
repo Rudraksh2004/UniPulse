@@ -107,23 +107,6 @@ export default function AuthPage() {
 
   return (
     <div className="relative min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-10 overflow-hidden">
-      {/* Ambient Background */}
-      <div className="pointer-events-none fixed inset-0 -z-10">
-        <div className="bg-grid-pattern absolute inset-0 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_45%,transparent_100%)]" />
-        <div
-          className="absolute -top-32 -left-32 h-[420px] w-[420px] rounded-full opacity-20 dark:opacity-25 blur-[120px]"
-          style={{
-            background: "radial-gradient(circle, var(--primary), transparent 70%)",
-          }}
-        />
-        <div
-          className="absolute -bottom-32 -right-32 h-[420px] w-[420px] rounded-full opacity-20 dark:opacity-25 blur-[120px]"
-          style={{
-            background: "radial-gradient(circle, var(--accent), transparent 70%)",
-          }}
-        />
-      </div>
-
       {/* Main Split Container */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
