@@ -55,35 +55,9 @@ export default function LandingPage() {
 
   return (
     <div className="relative overflow-hidden">
-      {/* Ambient Aurora & Grid Background */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="bg-grid-pattern absolute inset-0 [mask-image:radial-gradient(ellipse_75%_60%_at_50%_15%,#000_55%,transparent_100%)]" />
-        <div
-          className="absolute -top-40 left-1/2 -translate-x-1/2 h-[520px] w-[820px] rounded-full opacity-25 dark:opacity-30 blur-[130px]"
-          style={{
-            background:
-              "radial-gradient(circle, var(--primary) 0%, var(--secondary) 45%, transparent 75%)",
-          }}
-        />
-        <div
-          className="absolute top-[38%] -right-32 h-[420px] w-[420px] rounded-full opacity-15 dark:opacity-20 blur-[120px]"
-          style={{
-            background:
-              "radial-gradient(circle, var(--accent) 0%, transparent 70%)",
-          }}
-        />
-        <div
-          className="absolute bottom-0 -left-32 h-[380px] w-[380px] rounded-full opacity-15 dark:opacity-20 blur-[120px]"
-          style={{
-            background:
-              "radial-gradient(circle, var(--secondary) 0%, transparent 70%)",
-          }}
-        />
-      </div>
-
       {/* Top Landing Header */}
       <header className="sticky top-0 z-40 pt-4 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto pr-14 sm:pr-16">
+        <div className="max-w-6xl mx-auto pr-20 sm:pr-24">
           <div className="flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-xl px-4 sm:px-6 py-3 shadow-sm">
             <Link href="/" className="flex items-center gap-2.5 group">
               <Image
