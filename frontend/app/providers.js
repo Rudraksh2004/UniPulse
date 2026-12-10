@@ -33,14 +33,18 @@ export default function ClientProviders({ children }) {
       {/* Page Content */}
       <main
         className={
-          noPadding ? "min-h-screen" : "max-w-7xl mx-auto px-6 pt-28 pb-10"
+          noPadding
+            ? "relative z-10 min-h-screen"
+            : "relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-10"
         }
       >
         {children}
       </main>
 
       {/* Footer */}
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </AuthProvider>
   );
 }
