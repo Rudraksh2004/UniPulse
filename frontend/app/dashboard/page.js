@@ -1,9 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import {
+  CalendarDays,
+  BarChart3,
+  GraduationCap,
+  ClipboardList,
+  Bell,
+  ArrowUpRight,
+  Clock,
+  MapPin,
+  Sparkles,
+  CheckCircle2,
+  AlertTriangle,
+  BookOpen,
+} from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
 
@@ -14,12 +28,28 @@ import Reveal from "../../components/ui/Reveal";
 
 const API = process.env.NEXT_PUBLIC_API_URL;
 
+function getGreeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+  return "Good evening";
+}
+
+function formatDateLabel(dateStr) {
+  if (!dateStr) return "";
+  const parsed = new Date(dateStr);
+  if (Number.isNaN(parsed.getTime())) return dateStr;
+  return parsed.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });
+}
+
 export default function Dashboard() {
   const { user, token: contextToken } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
 
-  // ✅ SAFE TOKEN (context OR localStorage)
   const token =
     contextToken ||
     (typeof window !== "undefined" ? localStorage.getItem("token") : null);
@@ -29,11 +59,13 @@ export default function Dashboard() {
   const [assignments, setAssignments] = useState([]);
   const [attendanceSummary, setAttendanceSummary] = useState([]);
   const [timetable, setTimetable] = useState([]);
+  const [exams, setExams] = useState([]);
 
   const [loadingOverview, setLoadingOverview] = useState(true);
   const [loadingCharts, setLoadingCharts] = useState(true);
   const [loadingNotice, setLoadingNotice] = useState(true);
-  const [exams, setExams] = useState([]);
+  const [loadingTimetable, setLoadingTimetable] = useState(true);
+  const [loadingExams, setLoadingExams] = useState(true);
 
   // ---------------- AUTH GUARD ----------------
   useEffect(() => {
@@ -61,14 +93,15 @@ export default function Dashboard() {
   useEffect(() => {
     if (!token) return;
 
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/exams`, {
+    fetch(`${API}/api/exams`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
       .then((data) => {
         setExams(Array.isArray(data) ? data : []);
       })
-      .catch(() => setExams([]));
+      .catch(() => setExams([]))
+      .finally(() => setLoadingExams(false));
   }, [token, pathname]);
 
   // ---------------- FETCH ASSIGNMENTS ----------------
@@ -112,175 +145,597 @@ export default function Dashboard() {
       .then((data) => {
         setTimetable(Array.isArray(data) ? data : []);
       })
-      .catch(console.error);
+      .catch(console.error)
+      .finally(() => setLoadingTimetable(false));
   }, [token, pathname]);
 
-  // ---------------- SAFETY NORMALIZATION ----------------
-  const safeAttendance = Array.isArray(attendanceSummary)
-    ? attendanceSummary
-    : [];
-
-  const safeTimetable = Array.isArray(timetable) ? timetable : [];
-
   // ---------------- DERIVED DATA ----------------
-  const today = new Date().toLocaleString("en-US", { weekday: "long" });
+  const safeAttendance = useMemo(
+    () => (Array.isArray(attendanceSummary) ? attendanceSummary : []),
+    [attendanceSummary]
+  );
 
-  const todaysClasses = safeTimetable.filter((c) => c?.day === today);
+  const safeTimetable = useMemo(
+    () => (Array.isArray(timetable) ? timetable : []),
+    [timetable]
+  );
 
-  const attendancePercentage =
-    safeAttendance.length === 0
-      ? "0%"
-      : `${Math.round(
-          safeAttendance.reduce(
-            (acc, s) => acc + Number(s?.percentage || 0),
-            0,
-          ) / safeAttendance.length,
-        )}%`;
+  const todayName = new Date().toLocaleString("en-US", { weekday: "long" });
+  const todayFormatted = new Date().toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "short",
+    day: "numeric",
+  });
+
+  const todaysClasses = useMemo(
+    () =>
+      safeTimetable
+        .filter((c) => c?.day === todayName)
+        .sort((a, b) => (a.startTime || "").localeCompare(b.startTime || "")),
+    [safeTimetable, todayName]
+  );
+
+  const attendanceAvg = useMemo(() => {
+    if (safeAttendance.length === 0) return 0;
+    return Math.round(
+      safeAttendance.reduce((acc, s) => acc + Number(s?.percentage || 0), 0) /
+        safeAttendance.length
+    );
+  }, [safeAttendance]);
+
+  const pendingAssignments = useMemo(
+    () =>
+      assignments
+        .filter((a) => a?.status === "pending")
+        .sort((a, b) => (a.dueDate || "").localeCompare(b.dueDate || "")),
+    [assignments]
+  );
+
+  const upcomingItems = useMemo(() => {
+    const taskItems = pendingAssignments.slice(0, 3).map((a) => ({
+      id: a._id || `a-${a.title}`,
+      type: "Assignment",
+      title: a.title,
+      subject: a.subject,
+      date: a.dueDate,
+      href: "/assignments",
+    }));
+    const examItems = exams.slice(0, 3).map((e) => ({
+      id: e._id || `e-${e.subject}`,
+      type: "Exam",
+      title: `${e.subject} Exam`,
+      subject: e.time ? `${e.time}` : "Scheduled",
+      date: e.date,
+      href: "/exams",
+    }));
+    return [...taskItems, ...examItems]
+      .sort((a, b) => (a.date || "").localeCompare(b.date || ""))
+      .slice(0, 4);
+  }, [pendingAssignments, exams]);
 
   // ---------------- LOADING ----------------
   if (!user) {
-    return <div className="p-10">Loading dashboard...</div>;
-  }
-
-  // ---------------- UI ----------------
-  return (
-    <div className="space-y-16">
-      {/* Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-12 rounded-[2.8rem] shadow-xl">
-        <div className="absolute inset-0 bg-black/10" />
-        <div className="relative space-y-2">
-          <h1 className="text-4xl font-bold tracking-tight">
-            Welcome back, {user.name} 👋
-          </h1>
-          <p className="text-white/90 text-lg">
-            Here’s your productivity snapshot for today
-          </p>
+    return (
+      <div className="space-y-8 py-4">
+        <Skeleton className="h-48 w-full rounded-[2rem]" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-36 w-full rounded-3xl" />
+          ))}
         </div>
       </div>
+    );
+  }
 
-      {/* Overview */}
+  const attendanceHealthy = attendanceAvg >= 75 || safeAttendance.length === 0;
+
+  return (
+    <div className="space-y-10 pb-6">
+      {/* Hero Banner */}
       <Reveal>
-        <div className="space-y-6">
-          <h2 className="text-2xl font-semibold tracking-tight text-[var(--text)]">
-            Overview
-          </h2>
+        <section className="relative overflow-hidden rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-8 sm:p-10 shadow-2xl shadow-indigo-500/15">
+          {/* Decorative Ambient Shapes */}
+          <div className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-cyan-300/20 blur-3xl" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:20px_20px] opacity-35" />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {loadingOverview ? (
+          <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+            <div className="space-y-4 max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1 text-xs font-medium tracking-wide">
+                <Sparkles size={13} />
+                <span>{todayFormatted}</span>
+              </div>
+
+              <div className="space-y-1.5">
+                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
+                  {getGreeting()}, {user.name?.split(" ")[0] || user.name}
+                </h1>
+                <p className="text-white/85 text-sm sm:text-base max-w-xl">
+                  You have{" "}
+                  <span className="font-semibold text-white">
+                    {todaysClasses.length}{" "}
+                    {todaysClasses.length === 1 ? "class" : "classes"}
+                  </span>{" "}
+                  scheduled today and{" "}
+                  <span className="font-semibold text-white">
+                    {pendingAssignments.length} pending{" "}
+                    {pendingAssignments.length === 1
+                      ? "assignment"
+                      : "assignments"}
+                  </span>
+                  .
+                </p>
+              </div>
+            </div>
+
+            {/* Quick Action Pills */}
+            <div className="flex flex-wrap gap-2.5">
+              <Link
+                href="/timetable"
+                className="inline-flex items-center gap-2 rounded-xl bg-white text-slate-900 px-4 py-2.5 text-sm font-semibold shadow-lg shadow-black/10 hover:bg-white/90 transition"
+              >
+                <CalendarDays size={16} className="text-indigo-600" />
+                View Timetable
+              </Link>
+              <Link
+                href="/attendance"
+                className="inline-flex items-center gap-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 px-4 py-2.5 text-sm font-medium text-white transition"
+              >
+                <BarChart3 size={16} />
+                Log Attendance
+              </Link>
+              <Link
+                href="/assignments"
+                className="inline-flex items-center gap-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 px-4 py-2.5 text-sm font-medium text-white transition"
+              >
+                <ClipboardList size={16} />
+                Assignments
+              </Link>
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      {/* KPI Overview */}
+      <Reveal delay={0.05}>
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-semibold tracking-tight text-[var(--text)]">
+              Academic Snapshot
+            </h2>
+            <span className="text-xs font-medium text-[var(--muted)]">
+              Live overview
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {loadingOverview || loadingTimetable || loadingExams ? (
               Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={i}
-                  className="bg-[var(--surface)] border border-[var(--border)] p-8 rounded-3xl space-y-4"
+                  className="card p-6 space-y-4"
                 >
-                  <Skeleton className="h-4 w-1/2" />
-                  <Skeleton className="h-10 w-2/3" />
-                  <Skeleton className="h-4 w-1/3" />
+                  <div className="flex items-center justify-between">
+                    <Skeleton className="h-10 w-10 rounded-2xl" />
+                    <Skeleton className="h-5 w-16 rounded-full" />
+                  </div>
+                  <Skeleton className="h-9 w-20" />
+                  <Skeleton className="h-4 w-2/3" />
                 </div>
               ))
             ) : (
               <>
-                <Link href="/timetable">
-                  <Card
-                    title="📅 Classes Today"
-                    value={todaysClasses.length}
-                    subtitle={
-                      todaysClasses.length > 0
-                        ? todaysClasses
-                            .map((c) => c.subject)
-                            .slice(0, 3)
-                            .join(", ")
-                        : "No classes"
-                    }
-                  />
-                </Link>
+                <StatCard
+                  href="/timetable"
+                  title="Classes Today"
+                  value={todaysClasses.length}
+                  subtitle={
+                    todaysClasses.length > 0
+                      ? todaysClasses
+                          .map((c) => c.subject)
+                          .slice(0, 2)
+                          .join(" • ") +
+                        (todaysClasses.length > 2
+                          ? ` +${todaysClasses.length - 2}`
+                          : "")
+                      : "Free day — no classes"
+                  }
+                  icon={CalendarDays}
+                  accentClass="bg-indigo-500/12 text-indigo-600 dark:text-indigo-400"
+                  badge={todayName.slice(0, 3)}
+                />
 
-                <Link href="/attendance">
-                  <Card
-                    title="📊 Attendance"
-                    value={attendancePercentage}
-                    subtitle="Overall"
-                  />
-                </Link>
+                <StatCard
+                  href="/attendance"
+                  title="Overall Attendance"
+                  value={`${attendanceAvg}%`}
+                  subtitle={
+                    safeAttendance.length === 0
+                      ? "No records yet"
+                      : `${safeAttendance.length} subjects tracked`
+                  }
+                  icon={BarChart3}
+                  accentClass={
+                    attendanceHealthy
+                      ? "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400"
+                      : "bg-amber-500/12 text-amber-600 dark:text-amber-400"
+                  }
+                  badge={
+                    safeAttendance.length === 0
+                      ? undefined
+                      : attendanceHealthy
+                        ? "On track"
+                        : "Below 75%"
+                  }
+                  badgeTone={attendanceHealthy ? "success" : "warning"}
+                />
 
-                <Link href="/exams">
-                  <Card
-                    title="🧪 Upcoming Exams"
-                    value={exams.length}
-                    subtitle={exams.length === 0 ? "No exams" : "Scheduled"}
-                  />
-                </Link>
+                <StatCard
+                  href="/exams"
+                  title="Upcoming Exams"
+                  value={exams.length}
+                  subtitle={
+                    exams.length === 0
+                      ? "No exams scheduled"
+                      : `Next: ${exams[0]?.subject || "Scheduled"}`
+                  }
+                  icon={GraduationCap}
+                  accentClass="bg-violet-500/12 text-violet-600 dark:text-violet-400"
+                  badge={exams.length > 0 ? "Scheduled" : undefined}
+                />
 
-                <Link href="/assignments">
-                  <Card
-                    title="📝 Pending Assignments"
-                    value={
-                      assignments.filter((a) => a?.status === "pending").length
-                    }
-                    subtitle="Due soon"
-                  />
-                </Link>
+                <StatCard
+                  href="/assignments"
+                  title="Pending Tasks"
+                  value={pendingAssignments.length}
+                  subtitle={
+                    pendingAssignments.length === 0
+                      ? "All caught up!"
+                      : `Next due ${formatDateLabel(pendingAssignments[0]?.dueDate)}`
+                  }
+                  icon={ClipboardList}
+                  accentClass="bg-cyan-500/12 text-cyan-600 dark:text-cyan-400"
+                  badge={pendingAssignments.length > 0 ? "Action needed" : "Clear"}
+                  badgeTone={pendingAssignments.length > 0 ? "warning" : "success"}
+                />
               </>
             )}
           </div>
-        </div>
+        </section>
       </Reveal>
 
-      {/* Analytics */}
-      <Reveal>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <motion.div className="bg-[var(--surface)] border border-[var(--border)] p-8 rounded-3xl shadow-lg">
-            <h2 className="text-lg font-semibold mb-4 text-[var(--text)]">
-              📊 Attendance Overview
-            </h2>
-            <AttendanceChart data={safeAttendance} />
-          </motion.div>
+      {/* Today's Schedule & Upcoming Deadlines */}
+      <Reveal delay={0.1}>
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Today's Schedule */}
+          <div className="card p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-5">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-2xl bg-indigo-500/12 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                    <Clock size={18} />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-semibold text-[var(--text)]">
+                      Today&apos;s Schedule
+                    </h3>
+                    <p className="text-xs text-[var(--muted)]">{todayName}</p>
+                  </div>
+                </div>
+                <Link
+                  href="/timetable"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)] hover:underline"
+                >
+                  Full week <ArrowUpRight size={14} />
+                </Link>
+              </div>
 
-          <motion.div className="bg-[var(--surface)] border border-[var(--border)] p-8 rounded-3xl shadow-lg">
-            <h2 className="text-lg font-semibold mb-4 text-[var(--text)]">
-              🎯 Subject Distribution
-            </h2>
-            <AttendanceDonutChart data={safeAttendance} />
-          </motion.div>
-        </div>
+              {loadingTimetable ? (
+                <div className="space-y-3">
+                  <Skeleton className="h-16 w-full rounded-2xl" />
+                  <Skeleton className="h-16 w-full rounded-2xl" />
+                </div>
+              ) : todaysClasses.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface-muted)]/50 p-8 text-center">
+                  <BookOpen
+                    size={22}
+                    className="mx-auto text-[var(--muted)] mb-2"
+                  />
+                  <p className="text-sm font-medium text-[var(--text)]">
+                    No classes scheduled for {todayName}
+                  </p>
+                  <p className="text-xs text-[var(--muted)] mt-1">
+                    Enjoy your free time or catch up on pending tasks.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {todaysClasses.slice(0, 4).map((cls, idx) => (
+                    <div
+                      key={cls._id || idx}
+                      className="flex items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)]/55 px-4 py-3.5 hover:border-[var(--primary)]/40 transition"
+                    >
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <div className="h-10 w-1 rounded-full bg-gradient-to-b from-[var(--primary)] to-[var(--accent)] shrink-0" />
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-[var(--text)] truncate">
+                            {cls.subject}
+                          </p>
+                          <div className="flex items-center gap-3 text-xs text-[var(--muted)] mt-0.5">
+                            <span className="inline-flex items-center gap-1">
+                              <Clock size={12} />
+                              {cls.startTime} – {cls.endTime}
+                            </span>
+                            {cls.room && (
+                              <span className="inline-flex items-center gap-1">
+                                <MapPin size={12} />
+                                {cls.room}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                      <span className="shrink-0 rounded-lg bg-[var(--surface)] border border-[var(--border)] px-2.5 py-1 text-[11px] font-medium text-[var(--muted)]">
+                        Class
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Upcoming Deadlines & Exams */}
+          <div className="card p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-5">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-2xl bg-violet-500/12 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+                    <ClipboardList size={18} />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-semibold text-[var(--text)]">
+                      Upcoming Deadlines & Exams
+                    </h3>
+                    <p className="text-xs text-[var(--muted)]">
+                      Priority items on your radar
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href="/assignments"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)] hover:underline"
+                >
+                  View all <ArrowUpRight size={14} />
+                </Link>
+              </div>
+
+              {loadingOverview || loadingExams ? (
+                <div className="space-y-3">
+                  <Skeleton className="h-16 w-full rounded-2xl" />
+                  <Skeleton className="h-16 w-full rounded-2xl" />
+                </div>
+              ) : upcomingItems.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface-muted)]/50 p-8 text-center">
+                  <CheckCircle2
+                    size={22}
+                    className="mx-auto text-emerald-500 mb-2"
+                  />
+                  <p className="text-sm font-medium text-[var(--text)]">
+                    You&apos;re all caught up!
+                  </p>
+                  <p className="text-xs text-[var(--muted)] mt-1">
+                    No pending assignments or upcoming exams right now.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {upcomingItems.map((item) => (
+                    <Link
+                      key={item.id}
+                      href={item.href}
+                      className="flex items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)]/55 px-4 py-3.5 hover:border-[var(--primary)]/40 transition group"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold ${
+                              item.type === "Exam"
+                                ? "bg-violet-500/15 text-violet-600 dark:text-violet-400"
+                                : "bg-cyan-500/15 text-cyan-700 dark:text-cyan-400"
+                            }`}
+                          >
+                            {item.type}
+                          </span>
+                          <p className="text-sm font-semibold text-[var(--text)] truncate group-hover:text-[var(--primary)] transition">
+                            {item.title}
+                          </p>
+                        </div>
+                        <p className="text-xs text-[var(--muted)] mt-1 truncate">
+                          {item.subject}
+                        </p>
+                      </div>
+
+                      <div className="shrink-0 text-right">
+                        <span className="inline-block rounded-lg bg-[var(--surface)] border border-[var(--border)] px-2.5 py-1 text-xs font-medium text-[var(--text)]">
+                          {formatDateLabel(item.date)}
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
       </Reveal>
 
-      {/* Notices */}
-      <Reveal>
-        <div className="space-y-6">
-          <h2 className="text-2xl font-semibold tracking-tight text-[var(--text)]">
-            Latest Notices
-          </h2>
+      {/* Analytics Row */}
+      <Reveal delay={0.15}>
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="card p-6 sm:p-7">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-base font-semibold text-[var(--text)]">
+                  Attendance Overview
+                </h2>
+                <p className="text-xs text-[var(--muted)] mt-0.5">
+                  Subject-wise percentage with 75% target line
+                </p>
+              </div>
+              <span className="rounded-full bg-[var(--surface-muted)] border border-[var(--border)] px-3 py-1 text-xs font-medium text-[var(--muted)]">
+                Target: 75%
+              </span>
+            </div>
 
-          <div className="bg-[var(--surface)] border border-[var(--border)] p-8 rounded-3xl shadow-lg">
-            {loadingNotice ? (
-              <Skeleton className="h-20 w-full" />
-            ) : notice ? (
-              <>
-                <p className="font-semibold text-xl">{notice.title}</p>
-                <p className="text-[var(--muted)]">{notice.message}</p>
-                <p className="text-sm text-[var(--muted)]">{notice.date}</p>
-              </>
+            {loadingCharts ? (
+              <Skeleton className="h-64 w-full rounded-2xl" />
             ) : (
-              <p className="text-[var(--muted)] italic">No notices yet</p>
+              <AttendanceChart data={safeAttendance} />
             )}
           </div>
-        </div>
+
+          <div className="card p-6 sm:p-7">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-base font-semibold text-[var(--text)]">
+                  Subject Distribution
+                </h2>
+                <p className="text-xs text-[var(--muted)] mt-0.5">
+                  Attendance balance across enrolled courses
+                </p>
+              </div>
+              <Link
+                href="/attendance"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)] hover:underline"
+              >
+                Details <ArrowUpRight size={14} />
+              </Link>
+            </div>
+
+            {loadingCharts ? (
+              <Skeleton className="h-64 w-full rounded-2xl" />
+            ) : (
+              <AttendanceDonutChart data={safeAttendance} />
+            )}
+          </div>
+        </section>
+      </Reveal>
+
+      {/* Latest Notice */}
+      <Reveal delay={0.2}>
+        <section className="card p-6 sm:p-7">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-amber-500/12 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <Bell size={18} />
+              </div>
+              <div>
+                <h2 className="text-base font-semibold text-[var(--text)]">
+                  Latest Notice
+                </h2>
+                <p className="text-xs text-[var(--muted)]">
+                  Campus & department announcements
+                </p>
+              </div>
+            </div>
+
+            <Link
+              href="/notices"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)] hover:underline"
+            >
+              All notices <ArrowUpRight size={14} />
+            </Link>
+          </div>
+
+          {loadingNotice ? (
+            <Skeleton className="h-20 w-full rounded-2xl" />
+          ) : notice ? (
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)]/60 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1.5">
+                <p className="font-semibold text-base text-[var(--text)]">
+                  {notice.title}
+                </p>
+                <p className="text-sm text-[var(--muted)] leading-relaxed">
+                  {notice.message}
+                </p>
+              </div>
+              {notice.date && (
+                <span className="shrink-0 self-start sm:self-center rounded-xl bg-[var(--surface)] border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--muted)]">
+                  {formatDateLabel(notice.date)}
+                </span>
+              )}
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface-muted)]/40 p-6 text-center">
+              <p className="text-sm text-[var(--muted)]">
+                No notices posted yet.
+              </p>
+            </div>
+          )}
+        </section>
       </Reveal>
     </div>
   );
 }
 
-// ---------------- CARD ----------------
-function Card({ title, value, subtitle }) {
+// ---------------- STAT CARD ----------------
+function StatCard({
+  href,
+  title,
+  value,
+  subtitle,
+  icon: Icon,
+  accentClass,
+  badge,
+  badgeTone = "neutral",
+}) {
+  const badgeColors = {
+    success: "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400",
+    warning: "bg-amber-500/12 text-amber-600 dark:text-amber-400",
+    neutral: "bg-[var(--surface-muted)] text-[var(--muted)]",
+  };
+
   return (
-    <motion.div
-      whileHover={{ y: -4 }}
-      whileTap={{ scale: 0.98 }}
-      className="card-glow bg-[var(--surface)] border border-[var(--border)] p-8 rounded-3xl shadow-lg transition-all cursor-pointer"
-    >
-      <p className="text-[var(--muted)] text-sm">{title}</p>
-      <h2 className="text-4xl font-bold mt-3 text-[var(--text)]">{value}</h2>
-      <p className="text-[var(--muted)] text-sm mt-2">{subtitle}</p>
-    </motion.div>
+    <Link href={href} className="block group">
+      <motion.div
+        whileHover={{ y: -4 }}
+        whileTap={{ scale: 0.985 }}
+        className="card card-glow h-full p-6 flex flex-col justify-between transition-all cursor-pointer"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <div
+            className={`w-10 h-10 rounded-2xl flex items-center justify-center ${accentClass}`}
+          >
+            <Icon size={19} />
+          </div>
+
+          {badge ? (
+            <span
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${badgeColors[badgeTone]}`}
+            >
+              {badgeTone === "warning" && <AlertTriangle size={11} />}
+              {badge}
+            </span>
+          ) : (
+            <ArrowUpRight
+              size={16}
+              className="text-[var(--muted)] opacity-0 group-hover:opacity-100 transition"
+            />
+          )}
+        </div>
+
+        <div className="mt-5">
+          <p className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
+            {title}
+          </p>
+          <p className="text-3xl font-bold tracking-tight text-[var(--text)] mt-1 tabular-nums">
+            {value}
+          </p>
+        </div>
+
+        <p className="text-xs text-[var(--muted)] mt-3 truncate">{subtitle}</p>
+      </motion.div>
+    </Link>
   );
 }
