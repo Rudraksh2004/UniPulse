@@ -20,11 +20,11 @@ export default function NoticesPage() {
 
   // Sync token properly
   useEffect(() => {
-    if (contextToken) {
-      setToken(contextToken);
+    const raw = contextToken || localStorage.getItem("token");
+    if (raw && raw !== "null" && raw !== "undefined") {
+      setToken(raw);
     } else {
-      const t = localStorage.getItem("token");
-      if (t) setToken(t);
+      setToken(null);
     }
   }, [contextToken]);
 
@@ -32,21 +32,30 @@ export default function NoticesPage() {
   // FETCH NOTICES
   // =========================
   const fetchNotices = async () => {
-    if (!token) return;
+    if (!token || !API) return;
 
     try {
       const res = await fetch(`${API}/api/notices`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
-      if (!res.ok) throw new Error("Failed to fetch");
+      const data = await res.json().catch(() => null);
 
-      const data = await res.json();
+      if (!res.ok) {
+        setNotices([]);
+        toast.error(
+          data?.message ||
+            (res.status === 401
+              ? "Session expired. Please log in again."
+              : "Failed to load notices")
+        );
+        return;
+      }
+
       setNotices(safeArray(data));
-    } catch (err) {
-      console.error("Notices fetch error:", err);
+    } catch {
       setNotices([]);
-      toast.error("Failed to load notices");
+      toast.error("Unable to reach server. Please check your connection.");
     }
   };
 
