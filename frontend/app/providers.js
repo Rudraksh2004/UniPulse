@@ -19,10 +19,12 @@ export default function ClientProviders({ children }) {
       {/* Global Animated Mesh & Grid Background */}
       <AmbientBackground />
 
-      {/* 🌗 Global Theme Toggle */}
-      <div className="fixed top-6 right-6 z-[60]">
-        <ThemeToggle />
-      </div>
+      {/* 🌗 Floating Theme Toggle (only on pages without Navbar/Landing header) */}
+      {pathname === "/login" && (
+        <div className="fixed top-4 right-4 sm:top-6 sm:right-6 z-[60]">
+          <ThemeToggle />
+        </div>
+      )}
 
       {/* Navbar */}
       {!hideNavbar && <Navbar />}
@@ -35,7 +37,7 @@ export default function ClientProviders({ children }) {
         className={
           noPadding
             ? "relative z-10 min-h-screen"
-            : "relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-10"
+            : "relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-10"
         }
       >
         {children}
