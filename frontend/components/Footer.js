@@ -27,7 +27,7 @@ const campusLinks = [
   { name: "Notices", href: "/notices", icon: Bell },
   { name: "Profile", href: "/profile", icon: User },
   { name: "Home", href: "/", icon: Sparkles },
-  { name: "About Us", href: "/#about", icon: Compass },
+  { name: "About Us", href: "/about", icon: Compass },
 ];
 
 export default function Footer() {
