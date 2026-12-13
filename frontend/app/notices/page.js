@@ -274,7 +274,7 @@ export default function NoticesPage() {
     <div className="space-y-10 pb-10">
       {/* ================= HERO BANNER ================= */}
       <Reveal>
-        <section className="relative overflow-hidden rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-8 sm:p-10 shadow-2xl shadow-indigo-500/15">
+        <section className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-5 sm:p-8 lg:p-10 shadow-2xl shadow-indigo-500/15">
           <div className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-cyan-300/20 blur-3xl" />
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:20px_20px] opacity-35" />
@@ -298,7 +298,7 @@ export default function NoticesPage() {
             </div>
 
             {/* Latest Notice Spotlight Card */}
-            <div className="shrink-0 rounded-2xl bg-white/15 backdrop-blur-xl border border-white/25 p-5 sm:p-6 min-w-[260px] max-w-sm shadow-xl">
+            <div className="shrink-0 rounded-2xl bg-white/15 backdrop-blur-xl border border-white/25 p-5 sm:p-6 w-full lg:w-auto lg:min-w-[260px] lg:max-w-sm shadow-xl">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-xs font-medium uppercase tracking-wider text-white/75">
                   Latest Notice
@@ -386,7 +386,7 @@ export default function NoticesPage() {
 
       {/* ================= POST NOTICE FORM ================= */}
       <Reveal delay={0.1}>
-        <form onSubmit={handleAdd} className="card p-7 sm:p-9 space-y-6">
+        <form onSubmit={handleAdd} className="card p-5 sm:p-9 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center gap-3.5">
               <div className="h-11 w-11 rounded-2xl bg-[var(--primary)]/10 text-[var(--primary)] flex items-center justify-center">
@@ -480,7 +480,7 @@ export default function NoticesPage() {
               whileTap={{ scale: 0.98 }}
               disabled={submitting}
               type="submit"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] text-white font-semibold shadow-lg shadow-indigo-500/25 hover:opacity-95 disabled:opacity-60 transition cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] text-white font-semibold shadow-lg shadow-indigo-500/25 hover:opacity-95 disabled:opacity-60 transition cursor-pointer"
             >
               {submitting ? (
                 <>
@@ -517,9 +517,9 @@ export default function NoticesPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 w-full lg:w-auto">
               {/* Search */}
-              <div className="relative flex-1 sm:flex-initial min-w-[210px]">
+              <div className="relative w-full sm:w-auto sm:flex-initial sm:min-w-[210px]">
                 <Search
                   size={15}
                   className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)]"
@@ -534,7 +534,7 @@ export default function NoticesPage() {
               </div>
 
               {/* Filter Tabs */}
-              <div className="inline-flex rounded-xl p-1 bg-[var(--surface-muted)] border border-[var(--border)]">
+              <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto rounded-xl p-1 bg-[var(--surface-muted)] border border-[var(--border)]">
                 {[
                   { id: "all", label: "All" },
                   { id: "upcoming", label: "Upcoming" },
