@@ -232,7 +232,7 @@ export default function TimetablePage() {
     <div className="space-y-8 pb-6">
       {/* Hero Banner */}
       <Reveal>
-        <section className="relative overflow-hidden rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-8 sm:p-10 shadow-2xl shadow-indigo-500/15">
+        <section className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-5 sm:p-8 lg:p-10 shadow-2xl shadow-indigo-500/15">
           <div className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-cyan-300/20 blur-3xl" />
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:20px_20px] opacity-35" />
@@ -288,7 +288,7 @@ export default function TimetablePage() {
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
             onSubmit={handleAdd}
-            className="card p-6 sm:p-8 space-y-6"
+            className="card p-5 sm:p-8 space-y-6"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -336,18 +336,18 @@ export default function TimetablePage() {
                 />
               </div>
 
-              <div className="sm:col-span-2 lg:col-span-3 flex items-end justify-end gap-3">
+              <div className="sm:col-span-2 lg:col-span-3 flex flex-col-reverse sm:flex-row sm:items-end sm:justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setShowForm(false)}
-                  className="px-5 py-3 rounded-xl border border-[var(--border)] text-sm font-medium text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-muted)] transition cursor-pointer"
+                  className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[var(--border)] text-sm font-medium text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-muted)] transition cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--primary)] text-white text-sm font-semibold shadow-lg shadow-indigo-500/20 hover:opacity-90 active:scale-[0.98] disabled:opacity-60 transition cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--primary)] text-white text-sm font-semibold shadow-lg shadow-indigo-500/20 hover:opacity-90 active:scale-[0.98] disabled:opacity-60 transition cursor-pointer"
                 >
                   <Plus size={16} />
                   {submitting ? "Adding..." : "Save Class"}
@@ -437,7 +437,7 @@ export default function TimetablePage() {
                 return (
                   <div
                     key={d}
-                    className={`card p-6 flex flex-col transition-all ${
+                    className={`card p-5 sm:p-6 flex flex-col transition-all ${
                       isToday
                         ? "ring-2 ring-[var(--primary)]/40 border-[var(--primary)]/50"
                         : ""
