@@ -96,7 +96,7 @@ export default function LandingPage() {
                 How it works
               </Link>
               <Link
-                href="#about"
+                href="/about"
                 className="hover:text-[var(--text)] transition-colors"
               >
                 About
