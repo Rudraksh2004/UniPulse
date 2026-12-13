@@ -17,6 +17,10 @@ import {
   ShieldCheck,
   Zap,
   LayoutDashboard,
+  Compass,
+  Users,
+  Lock,
+  HeartHandshake,
 } from "lucide-react";
 
 const fadeUp = {
@@ -90,6 +94,12 @@ export default function LandingPage() {
                 className="hover:text-[var(--text)] transition-colors"
               >
                 How it works
+              </Link>
+              <Link
+                href="#about"
+                className="hover:text-[var(--text)] transition-colors"
+              >
+                About
               </Link>
             </nav>
 
@@ -475,6 +485,111 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* ABOUT US */}
+      <section id="about" className="py-20 px-6">
+        <div className="max-w-6xl mx-auto space-y-12">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+              About Us
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">
+              Built by students, for calmer semesters
+            </h2>
+            <p className="text-[var(--muted)] text-base leading-relaxed">
+              We started UniPulse because college life shouldn&apos;t mean
+              juggling five different apps, messy spreadsheets, and last-minute
+              attendance math.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Mission Card */}
+            <div className="lg:col-span-7 card p-8 sm:p-10 flex flex-col justify-between space-y-8 relative overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full opacity-15 blur-3xl"
+                style={{
+                  background:
+                    "radial-gradient(circle, var(--primary), var(--accent))",
+                }}
+              />
+
+              <div className="relative space-y-4">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] text-xs font-semibold">
+                  <Compass className="w-3.5 h-3.5" />
+                  Our Mission
+                </div>
+
+                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)]">
+                  One unified command center for your entire degree.
+                </h3>
+
+                <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+                  University portals are often slow, fragmented, and cluttered.
+                  UniPulse replaces the noise with a fast, focused workspace
+                  where your timetable, attendance thresholds, exam countdowns,
+                  assignments, and campus notices live together seamlessly.
+                </p>
+              </div>
+
+              <div className="relative grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[var(--border)]">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text)]">
+                    <Users className="w-4 h-4 text-[var(--primary)]" />
+                    Student-First
+                  </div>
+                  <p className="text-xs text-[var(--muted)] leading-relaxed">
+                    Designed around real daily campus routines.
+                  </p>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text)]">
+                    <Lock className="w-4 h-4 text-[var(--secondary)]" />
+                    Private by Default
+                  </div>
+                  <p className="text-xs text-[var(--muted)] leading-relaxed">
+                    Your academic records stay yours and secured.
+                  </p>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text)]">
+                    <HeartHandshake className="w-4 h-4 text-[var(--accent)]" />
+                    Zero Clutter
+                  </div>
+                  <p className="text-xs text-[var(--muted)] leading-relaxed">
+                    No ads, no distractions — just pure clarity.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Pillars / Highlights */}
+            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+              <AboutHighlightCard
+                icon={Zap}
+                accent="var(--primary)"
+                title="Built for Speed"
+                description="Check today's classes, log attendance, or review deadlines in seconds between lectures."
+              />
+              <AboutHighlightCard
+                icon={ShieldCheck}
+                accent="var(--secondary)"
+                title="Smart Attendance Guard"
+                description="Stay comfortably above your 75% target with live per-subject percentage insights."
+              />
+              <AboutHighlightCard
+                icon={Sparkles}
+                accent="var(--accent)"
+                title="Crafted with Care"
+                description="Thoughtful light & dark themes, clean typography, and smooth interactions across devices."
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* FINAL CTA */}
       <section className="py-16 px-6 pb-24">
         <div className="max-w-4xl mx-auto">
@@ -570,6 +685,27 @@ function StepCard({ number, title, description }) {
       <p className="text-sm text-[var(--muted)] leading-relaxed">
         {description}
       </p>
+    </div>
+  );
+}
+
+function AboutHighlightCard({ icon: Icon, title, description, accent }) {
+  return (
+    <div className="card card-glow p-6 flex items-start gap-4">
+      <div
+        className="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center border border-[var(--border)]"
+        style={{
+          backgroundColor: `color-mix(in srgb, ${accent} 12%, transparent)`,
+        }}
+      >
+        <Icon className="w-5 h-5" style={{ color: accent }} />
+      </div>
+      <div className="space-y-1">
+        <h3 className="text-base font-semibold text-[var(--text)]">{title}</h3>
+        <p className="text-sm text-[var(--muted)] leading-relaxed">
+          {description}
+        </p>
+      </div>
     </div>
   );
 }
