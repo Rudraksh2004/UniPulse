@@ -276,7 +276,7 @@ export default function AttendancePage() {
     <div className="space-y-10 pb-10">
       {/* ================= HERO BANNER ================= */}
       <Reveal>
-        <section className="relative overflow-hidden rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-8 sm:p-10 shadow-2xl shadow-indigo-500/15">
+        <section className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-5 sm:p-8 lg:p-10 shadow-2xl shadow-indigo-500/15">
           {/* Decorative Ambient Orbs & Dot Grid */}
           <div className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-cyan-300/20 blur-3xl" />
@@ -302,7 +302,7 @@ export default function AttendancePage() {
             </div>
 
             {/* Glassmorphic Overall Standing Card */}
-            <div className="shrink-0 rounded-2xl bg-white/15 backdrop-blur-xl border border-white/25 p-5 sm:p-6 min-w-[240px] shadow-xl">
+            <div className="shrink-0 rounded-2xl bg-white/15 backdrop-blur-xl border border-white/25 p-5 sm:p-6 w-full lg:w-auto lg:min-w-[240px] shadow-xl">
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <p className="text-xs font-medium uppercase tracking-wider text-white/75">
@@ -406,7 +406,7 @@ export default function AttendancePage() {
         <form
           ref={formRef}
           onSubmit={handleAdd}
-          className="card p-7 sm:p-9 space-y-6"
+          className="card p-5 sm:p-9 space-y-6"
         >
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center gap-3.5">
@@ -540,7 +540,7 @@ export default function AttendancePage() {
               whileTap={{ scale: 0.98 }}
               disabled={submitting}
               type="submit"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] text-white font-semibold shadow-lg shadow-indigo-500/25 hover:opacity-95 disabled:opacity-60 transition cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] text-white font-semibold shadow-lg shadow-indigo-500/25 hover:opacity-95 disabled:opacity-60 transition cursor-pointer"
             >
               {submitting ? (
                 <>
@@ -754,8 +754,8 @@ export default function AttendancePage() {
             </div>
 
             {/* Search & Filters */}
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="relative flex-1 sm:flex-initial min-w-[200px]">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 w-full lg:w-auto">
+              <div className="relative w-full sm:w-auto sm:flex-initial sm:min-w-[200px]">
                 <Search
                   size={15}
                   className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)]"
@@ -770,7 +770,7 @@ export default function AttendancePage() {
               </div>
 
               {subjectNames.length > 0 && (
-                <div className="relative">
+                <div className="relative w-full sm:w-auto">
                   <Filter
                     size={14}
                     className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)]"
@@ -778,7 +778,7 @@ export default function AttendancePage() {
                   <select
                     value={subjectFilter}
                     onChange={(e) => setSubjectFilter(e.target.value)}
-                    className="pl-8 pr-7 py-2 rounded-xl text-sm bg-[var(--surface-muted)]/70 border border-[var(--border)] text-[var(--text)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40 transition"
+                    className="w-full sm:w-auto pl-8 pr-7 py-2 rounded-xl text-sm bg-[var(--surface-muted)]/70 border border-[var(--border)] text-[var(--text)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40 transition"
                   >
                     <option value="all">All Subjects</option>
                     {subjectNames.map((name) => (
@@ -790,7 +790,7 @@ export default function AttendancePage() {
                 </div>
               )}
 
-              <div className="inline-flex rounded-xl p-1 bg-[var(--surface-muted)] border border-[var(--border)]">
+              <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto rounded-xl p-1 bg-[var(--surface-muted)] border border-[var(--border)]">
                 {["all", "present", "absent"].map((val) => (
                   <button
                     key={val}
