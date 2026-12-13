@@ -233,7 +233,7 @@ export default function Dashboard() {
     <div className="space-y-10 pb-6">
       {/* Hero Banner */}
       <Reveal>
-        <section className="relative overflow-hidden rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-8 sm:p-10 shadow-2xl shadow-indigo-500/15">
+        <section className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-5 sm:p-8 lg:p-10 shadow-2xl shadow-indigo-500/15">
           {/* Decorative Ambient Shapes */}
           <div className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-cyan-300/20 blur-3xl" />
@@ -408,9 +408,9 @@ export default function Dashboard() {
       <Reveal delay={0.1}>
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Today's Schedule */}
-          <div className="card p-6 sm:p-7 flex flex-col justify-between">
+          <div className="card p-5 sm:p-7 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between mb-5">
+              <div className="flex items-center justify-between gap-2 mb-5">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-indigo-500/12 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
                     <Clock size={18} />
@@ -486,9 +486,9 @@ export default function Dashboard() {
           </div>
 
           {/* Upcoming Deadlines & Exams */}
-          <div className="card p-6 sm:p-7 flex flex-col justify-between">
+          <div className="card p-5 sm:p-7 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between mb-5">
+              <div className="flex items-center justify-between gap-2 mb-5">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-violet-500/12 text-violet-600 dark:text-violet-400 flex items-center justify-center">
                     <ClipboardList size={18} />
@@ -573,8 +573,8 @@ export default function Dashboard() {
       {/* Analytics Row */}
       <Reveal delay={0.15}>
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="card p-6 sm:p-7">
-            <div className="flex items-center justify-between mb-6">
+          <div className="card p-5 sm:p-7">
+            <div className="flex items-center justify-between gap-2 mb-6">
               <div>
                 <h2 className="text-base font-semibold text-[var(--text)]">
                   Attendance Overview
@@ -595,8 +595,8 @@ export default function Dashboard() {
             )}
           </div>
 
-          <div className="card p-6 sm:p-7">
-            <div className="flex items-center justify-between mb-6">
+          <div className="card p-5 sm:p-7">
+            <div className="flex items-center justify-between gap-2 mb-6">
               <div>
                 <h2 className="text-base font-semibold text-[var(--text)]">
                   Subject Distribution
@@ -624,8 +624,8 @@ export default function Dashboard() {
 
       {/* Latest Notice */}
       <Reveal delay={0.2}>
-        <section className="card p-6 sm:p-7">
-          <div className="flex items-center justify-between mb-4">
+        <section className="card p-5 sm:p-7">
+          <div className="flex items-center justify-between gap-2 mb-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-amber-500/12 text-amber-600 dark:text-amber-400 flex items-center justify-center">
                 <Bell size={18} />
