@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import ThemeToggle from "../components/ThemeToggle";
 import {
   CalendarDays,
   BarChart3,
@@ -21,6 +23,8 @@ import {
   Users,
   Lock,
   HeartHandshake,
+  Menu,
+  X,
 } from "lucide-react";
 
 const fadeUp = {
@@ -34,6 +38,7 @@ const fadeUp = {
 
 export default function LandingPage() {
   const router = useRouter();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleGetStarted = () => {
     try {
@@ -60,10 +65,10 @@ export default function LandingPage() {
   return (
     <div className="relative overflow-hidden">
       {/* Top Landing Header */}
-      <header className="sticky top-0 z-40 pt-4 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto pr-20 sm:pr-24">
-          <div className="flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-xl px-4 sm:px-6 py-3 shadow-sm">
-            <Link href="/" className="flex items-center gap-2.5 group">
+      <header className="sticky top-0 z-40 pt-3 sm:pt-4 px-3 sm:px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-xl px-3.5 sm:px-6 py-2.5 sm:py-3 shadow-sm">
+            <Link href="/" className="flex items-center gap-2.5 group shrink-0">
               <Image
                 src="/icon.png"
                 alt="UniPulse"
@@ -71,7 +76,7 @@ export default function LandingPage() {
                 height={34}
                 className="rounded-xl shadow-sm group-hover:scale-105 transition-transform"
               />
-              <span className="font-bold text-lg tracking-tight bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] bg-clip-text text-transparent">
+              <span className="font-bold text-base sm:text-lg tracking-tight bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] bg-clip-text text-transparent">
                 UniPulse
               </span>
             </Link>
@@ -103,27 +108,66 @@ export default function LandingPage() {
               </Link>
             </nav>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+              <div className="hidden sm:flex items-center">
+                <ThemeToggle />
+              </div>
               <Link
                 href="/login"
-                className="hidden sm:inline-flex px-4 py-2 text-sm font-medium text-[var(--muted)] hover:text-[var(--text)] rounded-xl transition-colors"
+                className="hidden sm:inline-flex px-3.5 py-2 text-sm font-medium text-[var(--muted)] hover:text-[var(--text)] rounded-xl transition-colors"
               >
                 Log in
               </Link>
               <button
                 onClick={handleGetStarted}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white rounded-xl gradient-brand shadow-md shadow-[var(--primary)]/20 hover:opacity-95 active:scale-[0.98] transition"
+                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white rounded-xl gradient-brand shadow-md shadow-[var(--primary)]/20 hover:opacity-95 active:scale-[0.98] transition"
               >
                 Get Started
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
+              <button
+                type="button"
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileMenuOpen}
+                onClick={() => setMobileMenuOpen((v) => !v)}
+                className="md:hidden p-2 rounded-xl text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-muted)] transition"
+              >
+                {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
             </div>
           </div>
+
+          {mobileMenuOpen && (
+            <div className="md:hidden mt-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-2xl shadow-xl p-3 space-y-1">
+              {[
+                { label: "Preview", href: "#preview" },
+                { label: "Features", href: "#features" },
+                { label: "How it works", href: "#how-it-works" },
+                { label: "About", href: "/about" },
+                { label: "Log in", href: "/login" },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-4 py-2.5 rounded-xl text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-muted)] transition"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <div className="sm:hidden flex items-center justify-between px-4 pt-2 mt-1 border-t border-[var(--border)]">
+                <span className="text-sm font-medium text-[var(--muted)]">
+                  Appearance
+                </span>
+                <ThemeToggle />
+              </div>
+            </div>
+          )}
         </div>
       </header>
 
       {/* HERO SECTION */}
-      <section className="relative pt-16 pb-16 sm:pt-24 sm:pb-24 px-6">
+      <section className="relative pt-12 pb-14 sm:pt-24 sm:pb-24 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto text-center space-y-8">
           <motion.div
             variants={fadeUp}
@@ -218,20 +262,20 @@ export default function LandingPage() {
           <div className="relative rounded-3xl p-[1px] bg-gradient-to-b from-[var(--primary)]/40 via-[var(--border)] to-transparent shadow-2xl shadow-[var(--primary)]/10">
             <div className="rounded-[calc(1.5rem-1px)] bg-[var(--surface)]/95 backdrop-blur-2xl overflow-hidden border border-[var(--border)]">
               {/* Mockup Window Top Bar */}
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--border)] bg-[var(--surface-muted)]/60">
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-rose-400/80" />
-                  <span className="w-3 h-3 rounded-full bg-amber-400/80" />
-                  <span className="w-3 h-3 rounded-full bg-emerald-400/80" />
+              <div className="flex items-center justify-between px-3.5 sm:px-5 py-3 border-b border-[var(--border)] bg-[var(--surface-muted)]/60 gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-rose-400/80" />
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-400/80" />
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-emerald-400/80" />
                 </div>
-                <div className="px-4 py-1 rounded-lg bg-[var(--bg)] border border-[var(--border)] text-[11px] font-mono text-[var(--muted)]">
+                <div className="px-3 sm:px-4 py-1 rounded-lg bg-[var(--bg)] border border-[var(--border)] text-[11px] font-mono text-[var(--muted)] truncate">
                   unipulse.app/dashboard
                 </div>
-                <div className="w-12" />
+                <div className="hidden sm:block w-12" />
               </div>
 
               {/* Mockup Interior */}
-              <div className="grid md:grid-cols-12 gap-6 p-6 sm:p-8 text-left">
+              <div className="grid md:grid-cols-12 gap-6 p-4 sm:p-8 text-left">
                 {/* Left Mini Nav */}
                 <div className="hidden md:flex md:col-span-3 flex-col gap-1.5 border-r border-[var(--border)] pr-5">
                   {[
@@ -366,7 +410,7 @@ export default function LandingPage() {
       </section>
 
       {/* FEATURES BENTO GRID */}
-      <section id="features" className="py-20 px-6">
+      <section id="features" className="py-14 sm:py-20 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <span className="text-xs font-semibold uppercase tracking-widest text-[var(--primary)]">
@@ -451,7 +495,7 @@ export default function LandingPage() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section id="how-it-works" className="py-20 px-6">
+      <section id="how-it-works" className="py-14 sm:py-20 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center max-w-xl mx-auto space-y-3">
             <span className="text-xs font-semibold uppercase tracking-widest text-[var(--secondary)]">
@@ -486,7 +530,7 @@ export default function LandingPage() {
       </section>
 
       {/* ABOUT US */}
-      <section id="about" className="py-20 px-6">
+      <section id="about" className="py-14 sm:py-20 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <span className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
@@ -504,7 +548,7 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Mission Card */}
-            <div className="lg:col-span-7 card p-8 sm:p-10 flex flex-col justify-between space-y-8 relative overflow-hidden">
+            <div className="lg:col-span-7 card p-6 sm:p-10 flex flex-col justify-between space-y-8 relative overflow-hidden">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full opacity-15 blur-3xl"
@@ -591,10 +635,10 @@ export default function LandingPage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="py-16 px-6 pb-24">
+      <section className="py-12 sm:py-16 px-4 sm:px-6 pb-16 sm:pb-24">
         <div className="max-w-4xl mx-auto">
           <div className="relative rounded-[2rem] p-[1px] bg-gradient-to-r from-[var(--primary)]/50 via-[var(--secondary)]/50 to-[var(--accent)]/50 shadow-2xl shadow-[var(--primary)]/10">
-            <div className="relative overflow-hidden rounded-[calc(2rem-1px)] bg-[var(--surface)] px-8 py-14 sm:px-14 text-center space-y-6">
+            <div className="relative overflow-hidden rounded-[calc(2rem-1px)] bg-[var(--surface)] px-5 py-10 sm:px-14 sm:py-14 text-center space-y-6">
               <div
                 className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-56 w-[420px] rounded-full opacity-20 blur-[90px]"
                 style={{
