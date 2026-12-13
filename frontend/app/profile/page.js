@@ -263,11 +263,11 @@ export default function ProfilePage() {
           </div>
 
           {/* Identity Content */}
-          <div className="px-6 sm:px-8 pb-8">
-            <div className="relative flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 -mt-14 sm:-mt-16">
+          <div className="px-5 sm:px-8 pb-7 sm:pb-8">
+            <div className="relative flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 -mt-12 sm:-mt-16">
               {/* Avatar + Name */}
-              <div className="flex flex-col sm:flex-row sm:items-end gap-5">
-                <div className="relative w-28 h-28 sm:w-32 sm:h-32 shrink-0">
+              <div className="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-5">
+                <div className="relative w-24 h-24 sm:w-32 sm:h-32 shrink-0">
                   <div className="w-full h-full rounded-3xl bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] p-1 shadow-2xl shadow-indigo-500/25 ring-4 ring-[var(--surface)]">
                     <div className="w-full h-full rounded-[1.25rem] bg-slate-950/20 backdrop-blur-sm flex items-center justify-center text-white text-3xl sm:text-4xl font-bold tracking-tight">
                       {initials}
@@ -291,8 +291,8 @@ export default function ProfilePage() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-[var(--muted)]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Mail size={14} className="text-[var(--primary)]" />
+                    <span className="inline-flex items-center gap-1.5 break-all">
+                      <Mail size={14} className="text-[var(--primary)] shrink-0" />
                       {form.email}
                     </span>
                     {savedSnapshot.college && (
@@ -510,7 +510,7 @@ export default function ProfilePage() {
         <div className="lg:col-span-2 space-y-6">
           {/* Personal & Academic Info Form */}
           <Reveal delay={0.08}>
-            <form onSubmit={handleSave} className="card p-6 sm:p-8 space-y-6">
+            <form onSubmit={handleSave} className="card p-5 sm:p-8 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
                 <div>
                   <h2 className="text-lg font-semibold text-[var(--text)]">
@@ -619,19 +619,19 @@ export default function ProfilePage() {
               </div>
 
               {editing && (
-                <div className="flex items-center justify-end gap-3 pt-4 border-t border-[var(--border)]">
+                <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 pt-4 border-t border-[var(--border)]">
                   <button
                     type="button"
                     onClick={handleCancel}
                     disabled={loading}
-                    className="px-5 py-2.5 rounded-xl panel-muted text-sm font-medium text-[var(--text)] hover:bg-slate-200/70 dark:hover:bg-white/10 transition cursor-pointer"
+                    className="w-full sm:w-auto px-5 py-2.5 rounded-xl panel-muted text-sm font-medium text-[var(--text)] hover:bg-slate-200/70 dark:hover:bg-white/10 transition cursor-pointer"
                   >
                     Discard
                   </button>
                   <button
                     type="submit"
                     disabled={loading}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] text-white text-sm font-semibold shadow-lg shadow-indigo-500/25 hover:opacity-95 transition cursor-pointer disabled:opacity-60"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] text-white text-sm font-semibold shadow-lg shadow-indigo-500/25 hover:opacity-95 transition cursor-pointer disabled:opacity-60"
                   >
                     {loading && <Loader2 size={15} className="animate-spin" />}
                     {loading ? "Saving Changes..." : "Save Changes"}
