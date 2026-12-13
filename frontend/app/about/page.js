@@ -134,7 +134,7 @@ export default function AboutPage() {
 
       {/* Hero Banner */}
       <Reveal>
-        <section className="relative overflow-hidden rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-8 sm:p-12 shadow-2xl shadow-indigo-500/15">
+        <section className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-6 sm:p-12 shadow-2xl shadow-indigo-500/15">
           <div className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-cyan-300/20 blur-3xl" />
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.15)_1px,transparent_1px)] [background-size:20px_20px] opacity-35" />
@@ -200,36 +200,36 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-4">
-            <div className="card card-glow p-6 flex flex-col justify-between">
+          <div className="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4">
+            <div className="card card-glow p-4 sm:p-6 flex flex-col justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
                 Unified Modules
               </span>
               <div className="mt-2 flex items-baseline gap-2">
-                <span className="text-4xl font-extrabold bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] bg-clip-text text-transparent">
+                <span className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] bg-clip-text text-transparent">
                   6
                 </span>
-                <span className="text-sm text-[var(--muted)]">
+                <span className="text-xs sm:text-sm text-[var(--muted)]">
                   core academic tools
                 </span>
               </div>
             </div>
 
-            <div className="card card-glow p-6 flex flex-col justify-between">
+            <div className="card card-glow p-4 sm:p-6 flex flex-col justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
                 Attendance Guard
               </span>
               <div className="mt-2 flex items-baseline gap-2">
-                <span className="text-4xl font-extrabold bg-gradient-to-r from-[var(--secondary)] to-[var(--accent)] bg-clip-text text-transparent">
+                <span className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-[var(--secondary)] to-[var(--accent)] bg-clip-text text-transparent">
                   75%
                 </span>
-                <span className="text-sm text-[var(--muted)]">
+                <span className="text-xs sm:text-sm text-[var(--muted)]">
                   live safety threshold
                 </span>
               </div>
             </div>
 
-            <div className="col-span-2 lg:col-span-1 card card-glow p-6 flex items-center justify-between">
+            <div className="col-span-2 lg:col-span-1 card card-glow p-4 sm:p-6 flex items-center justify-between">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
                   Experience
@@ -337,7 +337,7 @@ export default function AboutPage() {
 
       {/* Bottom CTA */}
       <Reveal delay={0.2}>
-        <section className="card p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <section className="card p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
               <CheckCircle2 size={14} />
