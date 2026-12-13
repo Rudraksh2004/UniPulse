@@ -106,7 +106,7 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-10 overflow-hidden">
+    <div className="relative min-h-screen flex items-center justify-center px-4 pt-16 pb-6 sm:p-6 lg:p-10 overflow-hidden">
       {/* Main Split Container */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -216,7 +216,7 @@ export default function AuthPage() {
         </div>
 
         {/* RIGHT FORM PANEL */}
-        <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
+        <div className="lg:col-span-6 p-5 sm:p-10 lg:p-12 flex flex-col justify-center">
           {/* Top Back Link & Mobile Brand */}
           <div className="flex items-center justify-between mb-8">
             <Link
