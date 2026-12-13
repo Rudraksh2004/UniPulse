@@ -36,7 +36,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative mt-24 border-t border-[var(--border)] bg-[var(--surface)]/75 backdrop-blur-2xl overflow-hidden">
+    <footer className="relative mt-16 sm:mt-24 border-t border-[var(--border)] bg-[var(--surface)]/75 backdrop-blur-2xl overflow-hidden">
       {/* Glowing top accent hairline */}
       <div
         aria-hidden="true"
@@ -57,7 +57,7 @@ export default function Footer() {
         }}
       />
 
-      <div className="relative max-w-7xl mx-auto px-6 py-12">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand & Mission */}
           <div className="md:col-span-5 space-y-4">
@@ -160,7 +160,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Legal & Craft Bar */}
-        <div className="mt-10 pt-6 border-t border-[var(--border)]/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--muted)]">
+        <div className="mt-10 pt-6 border-t border-[var(--border)]/80 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-[var(--muted)] text-center sm:text-left">
           <p>
             © {new Date().getFullYear()}{" "}
             <span className="font-semibold text-[var(--text)]">
