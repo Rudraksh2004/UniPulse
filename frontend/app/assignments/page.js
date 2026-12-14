@@ -308,26 +308,26 @@ export default function AssignmentsPage() {
   if (!user) return null;
 
   return (
-    <div className="space-y-10 pb-10">
+    <div className="space-y-5 sm:space-y-10 pb-6 sm:pb-10">
       {/* ================= HERO BANNER ================= */}
       <Reveal>
-        <section className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-5 sm:p-8 lg:p-10 shadow-2xl shadow-indigo-500/15">
+        <section className="relative overflow-hidden rounded-2xl sm:rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-4 sm:p-8 lg:p-10 shadow-2xl shadow-indigo-500/15">
           <div className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-cyan-300/20 blur-3xl" />
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:20px_20px] opacity-35" />
 
-          <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-            <div className="space-y-4 max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1 text-xs font-medium tracking-wide">
-                <Sparkles size={13} />
+          <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-8">
+            <div className="space-y-2.5 sm:space-y-4 max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-3 py-1 text-[11px] sm:text-xs font-medium tracking-wide">
+                <Sparkles size={12} />
                 <span>Deadlines &amp; Submissions</span>
               </div>
 
-              <div className="space-y-2">
-                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
+              <div className="space-y-1 sm:space-y-2">
+                <h1 className="text-2xl sm:text-4xl font-bold tracking-tight">
                   Assignments &amp; Tasks
                 </h1>
-                <p className="text-white/85 text-sm sm:text-base max-w-xl leading-relaxed">
+                <p className="text-white/85 text-xs sm:text-base max-w-xl leading-relaxed">
                   Organize coursework by subject, catch upcoming deadlines early,
                   and check off submissions as you finish.
                 </p>
@@ -335,9 +335,9 @@ export default function AssignmentsPage() {
             </div>
 
             {/* Glassmorphic Completion Progress Card */}
-            <div className="shrink-0 rounded-2xl bg-white/15 backdrop-blur-xl border border-white/25 p-5 sm:p-6 w-full lg:w-auto lg:min-w-[250px] shadow-xl space-y-3">
+            <div className="shrink-0 rounded-xl sm:rounded-2xl bg-white/15 backdrop-blur-xl border border-white/25 p-3.5 sm:p-6 w-full lg:w-auto lg:min-w-[250px] shadow-xl space-y-2 sm:space-y-3">
               <div className="flex items-center justify-between gap-3">
-                <span className="text-xs font-medium uppercase tracking-wider text-white/75">
+                <span className="text-[11px] sm:text-xs font-medium uppercase tracking-wider text-white/75">
                   Completion Rate
                 </span>
                 <span className="text-xs font-semibold text-white/90 tabular-nums">
@@ -346,7 +346,7 @@ export default function AssignmentsPage() {
               </div>
 
               <div className="flex items-baseline gap-2">
-                <span className="text-4xl font-bold tabular-nums">
+                <span className="text-3xl sm:text-4xl font-bold tabular-nums">
                   {loading ? "—" : `${stats.completionPct}%`}
                 </span>
                 {stats.overdueCount > 0 && (
@@ -371,16 +371,16 @@ export default function AssignmentsPage() {
 
       {/* ================= KPI STRIP ================= */}
       <Reveal delay={0.05}>
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {loading ? (
             Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="card p-6 space-y-4">
+              <div key={i} className="card p-3.5 sm:p-6 space-y-3 sm:space-y-4">
                 <div className="flex items-center justify-between">
-                  <Skeleton className="h-10 w-10 rounded-2xl" />
-                  <Skeleton className="h-5 w-16 rounded-full" />
+                  <Skeleton className="h-8 w-8 sm:h-10 sm:w-10 rounded-xl sm:rounded-2xl" />
+                  <Skeleton className="h-4 w-12 sm:h-5 sm:w-16 rounded-full" />
                 </div>
-                <Skeleton className="h-8 w-16" />
-                <Skeleton className="h-4 w-2/3" />
+                <Skeleton className="h-7 w-14 sm:h-8 sm:w-16" />
+                <Skeleton className="h-3.5 w-2/3 sm:h-4" />
               </div>
             ))
           ) : (
@@ -432,16 +432,16 @@ export default function AssignmentsPage() {
 
       {/* ================= ADD ASSIGNMENT FORM ================= */}
       <Reveal delay={0.1}>
-        <form onSubmit={handleAdd} className="card p-5 sm:p-9 space-y-6">
-          <div className="flex items-center gap-3.5">
-            <div className="h-11 w-11 rounded-2xl bg-[var(--primary)]/10 text-[var(--primary)] flex items-center justify-center">
-              <Plus size={22} />
+        <form onSubmit={handleAdd} className="card p-4 sm:p-9 space-y-4 sm:space-y-6">
+          <div className="flex items-center gap-3">
+            <div className="h-9 w-9 sm:h-11 sm:w-11 rounded-xl sm:rounded-2xl bg-[var(--primary)]/10 text-[var(--primary)] flex items-center justify-center">
+              <Plus size={20} />
             </div>
             <div>
-              <h2 className="text-xl font-semibold tracking-tight text-[var(--text)]">
+              <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[var(--text)]">
                 Add New Assignment
               </h2>
-              <p className="text-sm text-[var(--muted)]">
+              <p className="text-xs sm:text-sm text-[var(--muted)]">
                 Capture a deadline and optional submission notes
               </p>
             </div>
@@ -878,15 +878,15 @@ function KpiCard({
   };
 
   return (
-    <div className="card card-glow p-6 space-y-4 transition">
-      <div className="flex items-center justify-between gap-2">
+    <div className="card card-glow p-3.5 sm:p-6 space-y-2.5 sm:space-y-4 transition">
+      <div className="flex items-center justify-between gap-1.5 sm:gap-2">
         <div
-          className={`h-10 w-10 rounded-2xl flex items-center justify-center ${iconBg}`}
+          className={`h-8 w-8 sm:h-10 sm:w-10 rounded-xl sm:rounded-2xl flex items-center justify-center ${iconBg}`}
         >
-          <Icon size={19} />
+          <Icon size={17} />
         </div>
         <span
-          className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+          className={`rounded-full px-2 sm:px-2.5 py-0.5 text-[10px] sm:text-xs font-semibold ${
             badgeClasses[badgeTone] || badgeClasses.indigo
           }`}
         >
@@ -895,13 +895,13 @@ function KpiCard({
       </div>
 
       <div>
-        <div className="text-3xl font-bold tracking-tight text-[var(--text)] tabular-nums">
+        <div className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] tabular-nums">
           {value}
         </div>
-        <div className="text-sm font-medium text-[var(--text)] mt-0.5">
+        <div className="text-xs sm:text-sm font-medium text-[var(--text)] mt-0.5 truncate">
           {label}
         </div>
-        <div className="text-xs text-[var(--muted)] mt-1 truncate">{sub}</div>
+        <div className="text-[11px] sm:text-xs text-[var(--muted)] mt-0.5 sm:mt-1 truncate">{sub}</div>
       </div>
     </div>
   );
