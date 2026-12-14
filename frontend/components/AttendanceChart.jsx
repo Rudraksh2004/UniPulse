@@ -59,7 +59,7 @@ export default function AttendanceChart({ data }) {
   }));
 
   return (
-    <div className="h-72 w-full">
+    <div className="h-52 sm:h-72 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           data={formatted}
