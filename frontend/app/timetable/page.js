@@ -229,18 +229,18 @@ export default function TimetablePage() {
   if (!user) return null;
 
   return (
-    <div className="space-y-8 pb-6">
+    <div className="space-y-5 sm:space-y-8 pb-6">
       {/* Hero Banner */}
       <Reveal>
-        <section className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-5 sm:p-8 lg:p-10 shadow-2xl shadow-indigo-500/15">
+        <section className="relative overflow-hidden rounded-2xl sm:rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-4 sm:p-8 lg:p-10 shadow-2xl shadow-indigo-500/15">
           <div className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-cyan-300/20 blur-3xl" />
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:20px_20px] opacity-35" />
 
-          <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1 text-xs font-medium">
-                <Sparkles size={13} />
+          <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4 sm:gap-6">
+            <div className="space-y-2 sm:space-y-3">
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-3 py-1 text-[11px] sm:text-xs font-medium">
+                <Sparkles size={12} />
                 <span>
                   {safeClasses.length} weekly{" "}
                   {safeClasses.length === 1 ? "class" : "classes"} •{" "}
@@ -249,10 +249,10 @@ export default function TimetablePage() {
               </div>
 
               <div>
-                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
+                <h1 className="text-2xl sm:text-4xl font-bold tracking-tight">
                   Weekly Timetable
                 </h1>
-                <p className="text-white/85 text-sm sm:text-base mt-1">
+                <p className="text-white/85 text-xs sm:text-base mt-1">
                   Organize your lectures, labs, and rooms in one clean schedule.
                 </p>
               </div>
@@ -261,7 +261,7 @@ export default function TimetablePage() {
             <button
               type="button"
               onClick={() => setShowForm((v) => !v)}
-              className="self-start md:self-center inline-flex items-center gap-2 rounded-xl bg-white text-slate-900 px-5 py-3 text-sm font-semibold shadow-lg shadow-black/10 hover:bg-white/90 active:scale-[0.98] transition cursor-pointer"
+              className="self-start md:self-center inline-flex items-center gap-2 rounded-xl bg-white text-slate-900 px-4 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm font-semibold shadow-lg shadow-black/10 hover:bg-white/90 active:scale-[0.98] transition cursor-pointer"
             >
               {showForm ? (
                 <>
@@ -375,7 +375,7 @@ export default function TimetablePage() {
                   key={d}
                   type="button"
                   onClick={() => setSelectedDay(d)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border ${
+                  className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border ${
                     active
                       ? "bg-[var(--primary)] text-white border-transparent shadow-md shadow-indigo-500/20"
                       : "bg-[var(--surface)] text-[var(--muted)] border-[var(--border)] hover:text-[var(--text)] hover:border-[var(--primary)]/40"
@@ -409,7 +409,7 @@ export default function TimetablePage() {
       {/* Weekly Schedule Grid */}
       <Reveal delay={0.1}>
         <div
-          className={`grid gap-6 ${
+          className={`grid gap-4 sm:gap-6 ${
             selectedDay === "All"
               ? "grid-cols-1 md:grid-cols-2 xl:grid-cols-3"
               : "grid-cols-1 max-w-3xl"
