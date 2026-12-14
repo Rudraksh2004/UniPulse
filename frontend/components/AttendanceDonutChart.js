@@ -58,8 +58,8 @@ export default function AttendanceDonutChart({ data }) {
   );
 
   return (
-    <div className="flex flex-col sm:flex-row items-center gap-6">
-      <div className="relative w-full sm:w-1/2 h-64">
+    <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+      <div className="relative w-full sm:w-1/2 h-52 sm:h-64">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
@@ -89,11 +89,11 @@ export default function AttendanceDonutChart({ data }) {
       </div>
 
       {/* Legend */}
-      <div className="w-full sm:w-1/2 space-y-2.5 max-h-60 overflow-y-auto pr-1">
+      <div className="w-full sm:w-1/2 space-y-2 sm:space-y-2.5 max-h-48 sm:max-h-60 overflow-y-auto pr-1">
         {formatted.map((item, i) => (
           <div
             key={`${item.name}-${i}`}
-            className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/60 px-3.5 py-2"
+            className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/60 px-3 py-1.5 sm:px-3.5 sm:py-2"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <span
