@@ -237,20 +237,20 @@ export default function ProfilePage() {
   const initials = getInitials(form.name);
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8 pb-10">
+    <div className="max-w-5xl mx-auto space-y-5 sm:space-y-8 pb-6 sm:pb-10">
       {/* Hero Profile Banner */}
       <Reveal>
         <section className="card overflow-hidden relative">
           {/* Top Gradient Cover */}
-          <div className="relative h-40 sm:h-48 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] overflow-hidden">
+          <div className="relative h-28 sm:h-48 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] overflow-hidden">
             <div className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-white/15 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-20 left-1/4 h-56 w-56 rounded-full bg-cyan-300/20 blur-3xl" />
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.16)_1px,transparent_1px)] [background-size:20px_20px] opacity-40" />
 
             {/* Top-right status pill */}
-            <div className="relative z-10 flex items-center justify-between p-5 sm:p-6">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 px-3.5 py-1.5 text-xs font-medium text-white">
-                <Sparkles size={13} />
+            <div className="relative z-10 flex items-center justify-between p-3.5 sm:p-6">
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-medium text-white">
+                <Sparkles size={12} />
                 <span>UniPulse Student Profile</span>
               </div>
 
@@ -263,19 +263,19 @@ export default function ProfilePage() {
           </div>
 
           {/* Identity Content */}
-          <div className="px-5 sm:px-8 pb-7 sm:pb-8">
-            <div className="relative flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 -mt-12 sm:-mt-16">
+          <div className="px-4 sm:px-8 pb-5 sm:pb-8">
+            <div className="relative flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 sm:gap-5 -mt-10 sm:-mt-16">
               {/* Avatar + Name */}
-              <div className="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-5">
-                <div className="relative w-24 h-24 sm:w-32 sm:h-32 shrink-0">
-                  <div className="w-full h-full rounded-3xl bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] p-1 shadow-2xl shadow-indigo-500/25 ring-4 ring-[var(--surface)]">
-                    <div className="w-full h-full rounded-[1.25rem] bg-slate-950/20 backdrop-blur-sm flex items-center justify-center text-white text-3xl sm:text-4xl font-bold tracking-tight">
+              <div className="flex flex-col sm:flex-row sm:items-end gap-3 sm:gap-5">
+                <div className="relative w-20 h-20 sm:w-32 sm:h-32 shrink-0">
+                  <div className="w-full h-full rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] p-1 shadow-2xl shadow-indigo-500/25 ring-4 ring-[var(--surface)]">
+                    <div className="w-full h-full rounded-[0.875rem] sm:rounded-[1.25rem] bg-slate-950/20 backdrop-blur-sm flex items-center justify-center text-white text-2xl sm:text-4xl font-bold tracking-tight">
                       {initials}
                     </div>
                   </div>
                   <span
                     title="Active Account"
-                    className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-500 border-4 border-[var(--surface)] shadow-md"
+                    className="absolute -bottom-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-emerald-500 border-4 border-[var(--surface)] shadow-md"
                   />
                 </div>
 
