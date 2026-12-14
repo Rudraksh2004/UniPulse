@@ -36,7 +36,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative mt-16 sm:mt-24 border-t border-[var(--border)] bg-[var(--surface)]/75 backdrop-blur-2xl overflow-hidden">
+    <footer className="relative mt-10 sm:mt-24 border-t border-[var(--border)] bg-[var(--surface)]/75 backdrop-blur-2xl overflow-hidden">
       {/* Glowing top accent hairline */}
       <div
         aria-hidden="true"
@@ -57,10 +57,10 @@ export default function Footer() {
         }}
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-12">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-6 sm:gap-10">
           {/* Brand & Mission */}
-          <div className="md:col-span-5 space-y-4">
+          <div className="col-span-2 md:col-span-5 space-y-3 sm:space-y-4">
             <Link href="/" className="inline-flex items-center gap-3 group">
               <div className="relative">
                 <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 opacity-30 blur-md group-hover:opacity-60 transition-opacity" />
@@ -94,11 +94,11 @@ export default function Footer() {
           </div>
 
           {/* Academics Links */}
-          <div className="md:col-span-3 space-y-3">
+          <div className="col-span-1 md:col-span-3 space-y-2.5 sm:space-y-3">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
               Academics
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2 sm:space-y-2.5">
               {academicLinks.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -120,12 +120,12 @@ export default function Footer() {
           </div>
 
           {/* Campus & Account Links */}
-          <div className="md:col-span-4 flex flex-col justify-between gap-6">
-            <div className="space-y-3">
+          <div className="col-span-1 md:col-span-4 flex flex-col justify-between gap-4 sm:gap-6">
+            <div className="space-y-2.5 sm:space-y-3">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
                 Workspace
               </h3>
-              <ul className="grid grid-cols-2 gap-2.5">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
                 {campusLinks.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -160,7 +160,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Legal & Craft Bar */}
-        <div className="mt-10 pt-6 border-t border-[var(--border)]/80 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-[var(--muted)] text-center sm:text-left">
+        <div className="mt-7 sm:mt-10 pt-5 sm:pt-6 border-t border-[var(--border)]/80 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs text-[var(--muted)] text-center sm:text-left">
           <p>
             © {new Date().getFullYear()}{" "}
             <span className="font-semibold text-[var(--text)]">
