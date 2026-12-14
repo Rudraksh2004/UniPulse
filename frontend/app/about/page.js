@@ -110,7 +110,7 @@ export default function AboutPage() {
   const { user } = useAuth();
 
   return (
-    <div className="max-w-5xl mx-auto space-y-10 pb-12">
+    <div className="max-w-5xl mx-auto space-y-6 sm:space-y-10 pb-8 sm:pb-12">
       {/* Top Breadcrumb / Back Bar */}
       <div className="flex items-center justify-between">
         <Link
@@ -134,22 +134,22 @@ export default function AboutPage() {
 
       {/* Hero Banner */}
       <Reveal>
-        <section className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-6 sm:p-12 shadow-2xl shadow-indigo-500/15">
+        <section className="relative overflow-hidden rounded-2xl sm:rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-5 sm:p-12 shadow-2xl shadow-indigo-500/15">
           <div className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-cyan-300/20 blur-3xl" />
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.15)_1px,transparent_1px)] [background-size:20px_20px] opacity-35" />
 
-          <div className="relative max-w-3xl space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1.5 text-xs font-medium tracking-wide">
-              <Compass size={14} />
+          <div className="relative max-w-3xl space-y-3 sm:space-y-5">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-medium tracking-wide">
+              <Compass size={13} />
               <span>About UniPulse</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.12]">
+            <h1 className="text-2xl sm:text-5xl font-bold tracking-tight leading-[1.15] sm:leading-[1.12]">
               Built by students, for calmer semesters.
             </h1>
 
-            <p className="text-white/85 text-base sm:text-lg leading-relaxed max-w-2xl">
+            <p className="text-white/85 text-sm sm:text-lg leading-relaxed max-w-2xl">
               We created UniPulse because college life shouldn&apos;t mean
               juggling five different apps, messy spreadsheets, and last-minute
               attendance math. Everything you need for your degree belongs in
@@ -178,8 +178,8 @@ export default function AboutPage() {
 
       {/* Mission & Stats Row */}
       <Reveal delay={0.05}>
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-8 card p-7 sm:p-9 space-y-4">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+          <div className="lg:col-span-8 card p-5 sm:p-9 space-y-3 sm:space-y-4">
             <span className="text-xs font-semibold uppercase tracking-widest text-[var(--primary)]">
               Why We Built It
             </span>
