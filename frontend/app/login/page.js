@@ -106,13 +106,13 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-4 pt-16 pb-6 sm:p-6 lg:p-10 overflow-hidden">
+    <div className="relative min-h-screen flex items-center justify-center px-3 pt-14 pb-5 sm:p-6 lg:p-10 overflow-hidden">
       {/* Main Split Container */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-5xl grid lg:grid-cols-12 rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] shadow-2xl shadow-slate-900/10 dark:shadow-black/60 overflow-hidden"
+        className="w-full max-w-5xl grid lg:grid-cols-12 rounded-2xl sm:rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] shadow-2xl shadow-slate-900/10 dark:shadow-black/60 overflow-hidden"
       >
         {/* LEFT SHOWCASE PANEL (Desktop) */}
         <div className="hidden lg:flex lg:col-span-6 relative flex-col justify-between p-10 bg-gradient-to-br from-[#0B1026] via-[#12193B] to-[#09152E] text-white overflow-hidden">
@@ -242,7 +242,7 @@ export default function AuthPage() {
           </div>
 
           {/* Segmented Tab Switcher */}
-          <div className="grid grid-cols-2 p-1 rounded-2xl bg-[var(--surface-muted)] border border-[var(--border)] mb-8">
+          <div className="grid grid-cols-2 p-1 rounded-xl sm:rounded-2xl bg-[var(--surface-muted)] border border-[var(--border)] mb-5 sm:mb-8">
             {[
               { id: "login", label: "Sign In" },
               { id: "signup", label: "Create Account" },
@@ -277,8 +277,8 @@ export default function AuthPage() {
           </div>
 
           {/* Header */}
-          <div className="space-y-1.5 mb-7">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)]">
+          <div className="space-y-1 sm:space-y-1.5 mb-5 sm:mb-7">
+            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-[var(--text)]">
               {mode === "login" ? "Welcome back" : "Get started with UniPulse"}
             </h1>
             <p className="text-sm text-[var(--muted)]">
