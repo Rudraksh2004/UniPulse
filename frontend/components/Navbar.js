@@ -51,27 +51,27 @@ export default function Navbar() {
   if (!user) return null;
 
   return (
-    <header className="fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl">
+    <header className="fixed top-2.5 sm:top-4 left-1/2 -translate-x-1/2 z-50 w-[96%] sm:w-[95%] max-w-7xl">
       <div
         className={`
-          backdrop-blur-2xl border rounded-2xl px-3.5 sm:px-6
+          backdrop-blur-2xl border rounded-xl sm:rounded-2xl px-3 sm:px-6
           flex items-center justify-between gap-2
           transition-all duration-300
           ${
             scrolled
-              ? "py-2 bg-white/85 dark:bg-zinc-900/80 shadow-2xl border-slate-200 dark:border-zinc-800"
-              : "py-2.5 sm:py-3 bg-white/70 dark:bg-zinc-900/60 shadow-xl border-slate-200/60 dark:border-zinc-800/60"
+              ? "py-1.5 sm:py-2 bg-white/85 dark:bg-zinc-900/80 shadow-2xl border-slate-200 dark:border-zinc-800"
+              : "py-2 sm:py-3 bg-white/70 dark:bg-zinc-900/60 shadow-xl border-slate-200/60 dark:border-zinc-800/60"
           }
         `}
       >
         {/* Logo */}
-        <Link href="/dashboard" className="flex items-center gap-2.5 shrink-0">
+        <Link href="/dashboard" className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <Image
             src="/icon.png"
             alt="UniPulse"
             width={38}
             height={38}
-            className="rounded-xl shadow-md w-9 h-9 sm:w-[42px] sm:h-[42px]"
+            className="rounded-lg sm:rounded-xl shadow-md w-8 h-8 sm:w-[42px] sm:h-[42px]"
           />
           <span className="font-bold text-base sm:text-lg bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent">
             UniPulse
@@ -183,16 +183,16 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      {mobileOpen && (
+          {/* Mobile Menu */}
+          {mobileOpen && (
         <div
           className="
-            lg:hidden mt-2.5 rounded-2xl
+            lg:hidden mt-2 rounded-2xl
             bg-white/95 dark:bg-zinc-900/95 backdrop-blur-2xl
             text-slate-800 dark:text-zinc-100
             border border-slate-200 dark:border-zinc-800
-            shadow-2xl p-3 space-y-1
-            max-h-[calc(100vh-6rem)] overflow-y-auto
+            shadow-2xl p-2 space-y-0.5
+            max-h-[calc(100vh-5rem)] overflow-y-auto
           "
         >
           {navItems.map((item) => {
@@ -205,7 +205,7 @@ export default function Navbar() {
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
                 className={`
-                  flex items-center gap-3 px-4 py-3 rounded-xl
+                  flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm
                   transition-all duration-200
                   ${
                     active
@@ -214,16 +214,16 @@ export default function Navbar() {
                   }
                 `}
               >
-                <Icon size={18} className="opacity-90" />
+                <Icon size={17} className="opacity-90" />
                 <span className="font-medium">{item.name}</span>
               </Link>
             );
           })}
 
-          <div className="border-t border-slate-200 dark:border-zinc-800 my-2" />
+          <div className="border-t border-slate-200 dark:border-zinc-800 my-1.5" />
 
           {/* Theme Toggle inside mobile menu on extra-small screens */}
-          <div className="sm:hidden flex items-center justify-between px-4 py-2.5">
+          <div className="sm:hidden flex items-center justify-between px-3 py-2">
             <span className="text-sm font-medium text-slate-600 dark:text-zinc-300">
               Appearance
             </span>
@@ -235,12 +235,12 @@ export default function Navbar() {
             href="/profile"
             onClick={() => setMobileOpen(false)}
             className="
-              flex items-center gap-3 px-4 py-3 rounded-xl
+              flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm
               text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 hover:text-slate-900 dark:hover:text-white
               transition
             "
           >
-            <User size={18} />
+            <User size={17} />
             <span className="font-medium">Profile</span>
           </Link>
 
