@@ -230,24 +230,24 @@ export default function Dashboard() {
   const attendanceHealthy = attendanceAvg >= 75 || safeAttendance.length === 0;
 
   return (
-    <div className="space-y-10 pb-6">
+    <div className="space-y-5 sm:space-y-10 pb-4 sm:pb-6">
       {/* Hero Banner */}
       <Reveal>
-        <section className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-5 sm:p-8 lg:p-10 shadow-2xl shadow-indigo-500/15">
+        <section className="relative overflow-hidden rounded-2xl sm:rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-4 sm:p-8 lg:p-10 shadow-2xl shadow-indigo-500/15">
           {/* Decorative Ambient Shapes */}
           <div className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-cyan-300/20 blur-3xl" />
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:20px_20px] opacity-35" />
 
-          <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-            <div className="space-y-4 max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1 text-xs font-medium tracking-wide">
-                <Sparkles size={13} />
+          <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-8">
+            <div className="space-y-2.5 sm:space-y-4 max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-3 py-1 text-[11px] sm:text-xs font-medium tracking-wide">
+                <Sparkles size={12} />
                 <span>{todayFormatted}</span>
               </div>
 
-              <div className="space-y-1.5">
-                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
+              <div className="space-y-1">
+                <h1 className="text-2xl sm:text-4xl font-bold tracking-tight">
                   {getGreeting()}, {user.name?.split(" ")[0] || user.name}
                 </h1>
                 <p className="text-white/85 text-sm sm:text-base max-w-xl">
@@ -269,26 +269,26 @@ export default function Dashboard() {
             </div>
 
             {/* Quick Action Pills */}
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-2 sm:gap-2.5">
               <Link
                 href="/timetable"
-                className="inline-flex items-center gap-2 rounded-xl bg-white text-slate-900 px-4 py-2.5 text-sm font-semibold shadow-lg shadow-black/10 hover:bg-white/90 transition"
+                className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-white text-slate-900 px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold shadow-lg shadow-black/10 hover:bg-white/90 transition"
               >
-                <CalendarDays size={16} className="text-indigo-600" />
+                <CalendarDays size={15} className="text-indigo-600" />
                 View Timetable
               </Link>
               <Link
                 href="/attendance"
-                className="inline-flex items-center gap-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 px-4 py-2.5 text-sm font-medium text-white transition"
+                className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-white transition"
               >
-                <BarChart3 size={16} />
+                <BarChart3 size={15} />
                 Log Attendance
               </Link>
               <Link
                 href="/assignments"
-                className="inline-flex items-center gap-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 px-4 py-2.5 text-sm font-medium text-white transition"
+                className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-white transition"
               >
-                <ClipboardList size={16} />
+                <ClipboardList size={15} />
                 Assignments
               </Link>
             </div>
@@ -298,9 +298,9 @@ export default function Dashboard() {
 
       {/* KPI Overview */}
       <Reveal delay={0.05}>
-        <section className="space-y-4">
+        <section className="space-y-3 sm:space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold tracking-tight text-[var(--text)]">
+            <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[var(--text)]">
               Academic Snapshot
             </h2>
             <span className="text-xs font-medium text-[var(--muted)]">
@@ -308,19 +308,19 @@ export default function Dashboard() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {loadingOverview || loadingTimetable || loadingExams ? (
               Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={i}
-                  className="card p-6 space-y-4"
+                  className="card p-3.5 sm:p-6 space-y-3 sm:space-y-4"
                 >
                   <div className="flex items-center justify-between">
-                    <Skeleton className="h-10 w-10 rounded-2xl" />
-                    <Skeleton className="h-5 w-16 rounded-full" />
+                    <Skeleton className="h-8 w-8 sm:h-10 sm:w-10 rounded-xl sm:rounded-2xl" />
+                    <Skeleton className="h-4 w-12 sm:h-5 sm:w-16 rounded-full" />
                   </div>
-                  <Skeleton className="h-9 w-20" />
-                  <Skeleton className="h-4 w-2/3" />
+                  <Skeleton className="h-7 w-16 sm:h-9 sm:w-20" />
+                  <Skeleton className="h-3.5 w-2/3 sm:h-4" />
                 </div>
               ))
             ) : (
@@ -406,14 +406,14 @@ export default function Dashboard() {
 
       {/* Today's Schedule & Upcoming Deadlines */}
       <Reveal delay={0.1}>
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
           {/* Today's Schedule */}
-          <div className="card p-5 sm:p-7 flex flex-col justify-between">
+          <div className="card p-4 sm:p-7 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-2 mb-5">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-indigo-500/12 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                    <Clock size={18} />
+              <div className="flex items-center justify-between gap-2 mb-3.5 sm:mb-5">
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-indigo-500/12 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                    <Clock size={16} />
                   </div>
                   <div>
                     <h3 className="text-base font-semibold text-[var(--text)]">
@@ -449,11 +449,11 @@ export default function Dashboard() {
                   </p>
                 </div>
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-2 sm:space-y-3">
                   {todaysClasses.slice(0, 4).map((cls, idx) => (
                     <div
                       key={cls._id || idx}
-                      className="flex items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)]/55 px-4 py-3.5 hover:border-[var(--primary)]/40 transition"
+                      className="flex items-center justify-between gap-3 sm:gap-4 rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)]/55 px-3 py-2.5 sm:px-4 sm:py-3.5 hover:border-[var(--primary)]/40 transition"
                     >
                       <div className="flex items-center gap-3.5 min-w-0">
                         <div className="h-10 w-1 rounded-full bg-gradient-to-b from-[var(--primary)] to-[var(--accent)] shrink-0" />
@@ -486,12 +486,12 @@ export default function Dashboard() {
           </div>
 
           {/* Upcoming Deadlines & Exams */}
-          <div className="card p-5 sm:p-7 flex flex-col justify-between">
+          <div className="card p-4 sm:p-7 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-2 mb-5">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-violet-500/12 text-violet-600 dark:text-violet-400 flex items-center justify-center">
-                    <ClipboardList size={18} />
+              <div className="flex items-center justify-between gap-2 mb-3.5 sm:mb-5">
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-violet-500/12 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+                    <ClipboardList size={16} />
                   </div>
                   <div>
                     <h3 className="text-base font-semibold text-[var(--text)]">
@@ -529,12 +529,12 @@ export default function Dashboard() {
                   </p>
                 </div>
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-2 sm:space-y-3">
                   {upcomingItems.map((item) => (
                     <Link
                       key={item.id}
                       href={item.href}
-                      className="flex items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)]/55 px-4 py-3.5 hover:border-[var(--primary)]/40 transition group"
+                      className="flex items-center justify-between gap-3 sm:gap-4 rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)]/55 px-3 py-2.5 sm:px-4 sm:py-3.5 hover:border-[var(--primary)]/40 transition group"
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
@@ -572,9 +572,9 @@ export default function Dashboard() {
 
       {/* Analytics Row */}
       <Reveal delay={0.15}>
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="card p-5 sm:p-7">
-            <div className="flex items-center justify-between gap-2 mb-6">
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+          <div className="card p-4 sm:p-7">
+            <div className="flex items-center justify-between gap-2 mb-4 sm:mb-6">
               <div>
                 <h2 className="text-base font-semibold text-[var(--text)]">
                   Attendance Overview
@@ -595,8 +595,8 @@ export default function Dashboard() {
             )}
           </div>
 
-          <div className="card p-5 sm:p-7">
-            <div className="flex items-center justify-between gap-2 mb-6">
+          <div className="card p-4 sm:p-7">
+            <div className="flex items-center justify-between gap-2 mb-4 sm:mb-6">
               <div>
                 <h2 className="text-base font-semibold text-[var(--text)]">
                   Subject Distribution
@@ -624,11 +624,11 @@ export default function Dashboard() {
 
       {/* Latest Notice */}
       <Reveal delay={0.2}>
-        <section className="card p-5 sm:p-7">
-          <div className="flex items-center justify-between gap-2 mb-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-amber-500/12 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                <Bell size={18} />
+        <section className="card p-4 sm:p-7">
+          <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-amber-500/12 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <Bell size={16} />
               </div>
               <div>
                 <h2 className="text-base font-semibold text-[var(--text)]">
@@ -701,40 +701,40 @@ function StatCard({
       <motion.div
         whileHover={{ y: -4 }}
         whileTap={{ scale: 0.985 }}
-        className="card card-glow h-full p-6 flex flex-col justify-between transition-all cursor-pointer"
+        className="card card-glow h-full p-3.5 sm:p-6 flex flex-col justify-between transition-all cursor-pointer"
       >
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-1.5 sm:gap-2">
           <div
-            className={`w-10 h-10 rounded-2xl flex items-center justify-center ${accentClass}`}
+            className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex items-center justify-center ${accentClass}`}
           >
-            <Icon size={19} />
+            <Icon size={17} />
           </div>
 
           {badge ? (
             <span
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${badgeColors[badgeTone]}`}
+              className={`inline-flex items-center gap-1 rounded-full px-2 sm:px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold ${badgeColors[badgeTone]}`}
             >
-              {badgeTone === "warning" && <AlertTriangle size={11} />}
+              {badgeTone === "warning" && <AlertTriangle size={10} />}
               {badge}
             </span>
           ) : (
             <ArrowUpRight
-              size={16}
+              size={15}
               className="text-[var(--muted)] opacity-0 group-hover:opacity-100 transition"
             />
           )}
         </div>
 
-        <div className="mt-5">
-          <p className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
+        <div className="mt-3 sm:mt-5">
+          <p className="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-[var(--muted)] truncate">
             {title}
           </p>
-          <p className="text-3xl font-bold tracking-tight text-[var(--text)] mt-1 tabular-nums">
+          <p className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mt-0.5 sm:mt-1 tabular-nums">
             {value}
           </p>
         </div>
 
-        <p className="text-xs text-[var(--muted)] mt-3 truncate">{subtitle}</p>
+        <p className="text-[11px] sm:text-xs text-[var(--muted)] mt-2 sm:mt-3 truncate">{subtitle}</p>
       </motion.div>
     </Link>
   );
