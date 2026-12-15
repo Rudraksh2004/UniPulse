@@ -273,24 +273,24 @@ export default function AttendancePage() {
   const isLoading = loadingRecords || loadingSummary;
 
   return (
-    <div className="space-y-5 sm:space-y-10 pb-6 sm:pb-10">
+    <div className="space-y-4 sm:space-y-10 pb-2 sm:pb-10">
       {/* ================= HERO BANNER ================= */}
       <Reveal>
-        <section className="relative overflow-hidden rounded-2xl sm:rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-4 sm:p-8 lg:p-10 shadow-2xl shadow-indigo-500/15">
+        <section className="relative overflow-hidden rounded-2xl sm:rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-white p-3.5 sm:p-8 lg:p-10 shadow-2xl shadow-indigo-500/15">
           {/* Decorative Ambient Orbs & Dot Grid */}
           <div className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-cyan-300/20 blur-3xl" />
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:20px_20px] opacity-35" />
 
-          <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-8">
-            <div className="space-y-2.5 sm:space-y-4 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-3 py-1 text-[11px] sm:text-xs font-medium tracking-wide">
+          <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-8">
+            <div className="space-y-2 sm:space-y-4 max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[11px] sm:text-xs font-medium tracking-wide">
                 <Sparkles size={12} />
                 <span>Attendance &amp; Analytics</span>
               </div>
 
-              <div className="space-y-1 sm:space-y-2">
-                <h1 className="text-2xl sm:text-4xl font-bold tracking-tight">
+              <div className="space-y-0.5 sm:space-y-2">
+                <h1 className="text-xl sm:text-4xl font-bold tracking-tight">
                   Stay Ahead of Your 75% Goal
                 </h1>
                 <p className="text-white/85 text-xs sm:text-base max-w-xl leading-relaxed">
