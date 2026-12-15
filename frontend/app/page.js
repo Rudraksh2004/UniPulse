@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import ThemeToggle from "../components/ThemeToggle";
 import {
   CalendarDays,
@@ -65,21 +65,28 @@ export default function LandingPage() {
   return (
     <div className="relative overflow-hidden">
       {/* Top Landing Header */}
-      <header className="sticky top-0 z-40 pt-3 sm:pt-4 px-3 sm:px-6">
+      <header className="sticky top-0 z-40 pt-2 sm:pt-4 px-2.5 sm:px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="flex items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-xl px-3.5 sm:px-6 py-2.5 sm:py-3 shadow-sm">
-            <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-              <Image
-                src="/icon.png"
-                alt="UniPulse"
-                width={34}
-                height={34}
-                className="rounded-xl shadow-sm group-hover:scale-105 transition-transform"
-              />
-              <span className="font-bold text-base sm:text-lg tracking-tight bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] bg-clip-text text-transparent">
-                UniPulse
-              </span>
-            </Link>
+          <div className="flex items-center justify-between gap-2 rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur-2xl px-3 sm:px-6 py-1.5 sm:py-3 shadow-sm">
+            <motion.div
+              whileHover={{ y: -2, scale: 1.02 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 460, damping: 24 }}
+              className="shrink-0"
+            >
+              <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group">
+                <Image
+                  src="/icon.png"
+                  alt="UniPulse"
+                  width={34}
+                  height={34}
+                  className="rounded-lg sm:rounded-xl shadow-sm w-7 h-7 sm:w-[34px] sm:h-[34px]"
+                />
+                <span className="font-bold text-sm sm:text-lg tracking-tight bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] bg-clip-text text-transparent">
+                  UniPulse
+                </span>
+              </Link>
+            </motion.div>
 
             <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[var(--muted)]">
               <Link
@@ -108,7 +115,7 @@ export default function LandingPage() {
               </Link>
             </nav>
 
-            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
               <div className="hidden sm:flex items-center">
                 <ThemeToggle />
               </div>
@@ -118,56 +125,70 @@ export default function LandingPage() {
               >
                 Log in
               </Link>
-              <button
+              <motion.button
+                whileHover={{ y: -1.5, scale: 1.02 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: "spring", stiffness: 460, damping: 24 }}
                 onClick={handleGetStarted}
-                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white rounded-xl gradient-brand shadow-md shadow-[var(--primary)]/20 hover:opacity-95 active:scale-[0.98] transition"
+                className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white rounded-lg sm:rounded-xl gradient-brand shadow-md shadow-[var(--primary)]/20 hover:opacity-95 transition cursor-pointer"
               >
                 Get Started
                 <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-              <button
+              </motion.button>
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.92 }}
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen((v) => !v)}
-                className="md:hidden p-2 rounded-xl text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-muted)] transition"
+                className="md:hidden p-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-muted)] transition cursor-pointer"
               >
-                {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-              </button>
+                {mobileMenuOpen ? <X size={19} /> : <Menu size={19} />}
+              </motion.button>
             </div>
           </div>
 
-          {mobileMenuOpen && (
-            <div className="md:hidden mt-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-2xl shadow-xl p-3 space-y-1">
-              {[
-                { label: "Preview", href: "#preview" },
-                { label: "Features", href: "#features" },
-                { label: "How it works", href: "#how-it-works" },
-                { label: "About", href: "/about" },
-                { label: "Log in", href: "/login" },
-              ].map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-4 py-2.5 rounded-xl text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-muted)] transition"
-                >
-                  {item.label}
-                </Link>
-              ))}
-              <div className="sm:hidden flex items-center justify-between px-4 pt-2 mt-1 border-t border-[var(--border)]">
-                <span className="text-sm font-medium text-[var(--muted)]">
-                  Appearance
-                </span>
-                <ThemeToggle />
-              </div>
-            </div>
-          )}
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -10, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, scale: 0.97 }}
+                transition={{ type: "spring", stiffness: 420, damping: 28 }}
+                className="md:hidden mt-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-2xl shadow-xl p-2 space-y-0.5 origin-top"
+              >
+                {[
+                  { label: "Preview", href: "#preview" },
+                  { label: "Features", href: "#features" },
+                  { label: "How it works", href: "#how-it-works" },
+                  { label: "About", href: "/about" },
+                  { label: "Log in", href: "/login" },
+                ].map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block px-3.5 py-2 rounded-xl text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-muted)] transition"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+                <div className="sm:hidden flex items-center justify-between px-3.5 pt-2 mt-1 border-t border-[var(--border)]">
+                  <span className="text-xs font-medium text-[var(--muted)]">
+                    Appearance
+                  </span>
+                  <div className="scale-90 origin-right">
+                    <ThemeToggle />
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </header>
 
       {/* HERO SECTION */}
-      <section className="relative pt-8 pb-10 sm:pt-24 sm:pb-24 px-3.5 sm:px-6">
+      <section className="relative pt-5 pb-8 sm:pt-24 sm:pb-24 px-3 sm:px-6">
         <div className="max-w-5xl mx-auto text-center space-y-5 sm:space-y-8">
           <motion.div
             variants={fadeUp}
