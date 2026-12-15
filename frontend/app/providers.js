@@ -37,7 +37,7 @@ export default function ClientProviders({ children }) {
         className={
           noPadding
             ? "relative z-10 min-h-screen"
-            : "relative z-10 max-w-7xl mx-auto px-3 sm:px-6 pt-20 sm:pt-28 pb-6 sm:pb-10"
+            : "relative z-10 max-w-7xl mx-auto px-2.5 sm:px-6 pt-16 sm:pt-26 pb-20 lg:pb-10"
         }
       >
         {children}
