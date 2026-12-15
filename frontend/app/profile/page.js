@@ -237,12 +237,12 @@ export default function ProfilePage() {
   const initials = getInitials(form.name);
 
   return (
-    <div className="max-w-5xl mx-auto space-y-5 sm:space-y-8 pb-6 sm:pb-10">
+    <div className="max-w-5xl mx-auto space-y-4 sm:space-y-8 pb-2 sm:pb-10">
       {/* Hero Profile Banner */}
       <Reveal>
         <section className="card overflow-hidden relative">
           {/* Top Gradient Cover */}
-          <div className="relative h-28 sm:h-48 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] overflow-hidden">
+          <div className="relative h-24 sm:h-48 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] overflow-hidden">
             <div className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-white/15 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-20 left-1/4 h-56 w-56 rounded-full bg-cyan-300/20 blur-3xl" />
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.16)_1px,transparent_1px)] [background-size:20px_20px] opacity-40" />
