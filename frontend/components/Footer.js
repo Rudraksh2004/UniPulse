@@ -36,7 +36,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative mt-10 sm:mt-24 border-t border-[var(--border)] bg-[var(--surface)]/75 backdrop-blur-2xl overflow-hidden">
+    <footer className="relative mt-8 sm:mt-20 border-t border-[var(--border)] bg-[var(--surface)]/75 backdrop-blur-2xl overflow-hidden">
       {/* Glowing top accent hairline */}
       <div
         aria-hidden="true"
@@ -57,8 +57,8 @@ export default function Footer() {
         }}
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-12">
-        <div className="grid grid-cols-2 md:grid-cols-12 gap-6 sm:gap-10">
+      <div className="relative max-w-7xl mx-auto px-3.5 sm:px-6 pt-5 pb-24 sm:py-12 lg:pb-12">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-5 sm:gap-10">
           {/* Brand & Mission */}
           <div className="col-span-2 md:col-span-5 space-y-3 sm:space-y-4">
             <Link href="/" className="inline-flex items-center gap-3 group">
