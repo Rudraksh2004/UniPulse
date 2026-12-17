@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -30,6 +30,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import DashboardTransition from "../../components/DashboardTransition";
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
@@ -66,7 +67,7 @@ function getPasswordStrength(pw) {
 
 export default function AuthPage() {
   const router = useRouter();
-  const { user, setUser } = useAuth();
+  const { user, setUser, setToken } = useAuth();
   const shouldReduceMotion = useReducedMotion();
 
   const [mode, setMode] = useState("login");
@@ -76,6 +77,11 @@ export default function AuthPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [shakeKey, setShakeKey] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [transitionInfo, setTransitionInfo] = useState({
+    mode: "login",
+    userName: "",
+  });
 
   // Cursor tracking for interactive 3D showcase panel
   const showcaseRef = useRef(null);
@@ -116,10 +122,14 @@ export default function AuthPage() {
 
   // AUTO REDIRECT IF ALREADY LOGGED IN
   useEffect(() => {
-    if (user) {
+    if (user && !isTransitioning) {
       router.replace("/dashboard");
     }
-  }, [user, router]);
+  }, [user, isTransitioning, router]);
+
+  const handleTransitionComplete = useCallback(() => {
+    router.replace("/dashboard");
+  }, [router]);
 
   const triggerShake = () => {
     setShakeKey((k) => k + 1);
@@ -164,6 +174,20 @@ export default function AuthPage() {
       }
 
       if (mode === "signup") {
+        if (data.token && data.user) {
+          localStorage.setItem("token", data.token);
+          localStorage.setItem("user", JSON.stringify(data.user));
+          setTransitionInfo({
+            mode: "signup",
+            userName: data.user.name || name,
+          });
+          setIsTransitioning(true);
+          setToken?.(data.token);
+          setUser(data.user);
+          router.prefetch("/dashboard");
+          toast.success("Account created! Welcome to UniPulse.");
+          return;
+        }
         toast.success("Account created! Please login.");
         setMode("login");
         setPassword("");
@@ -174,7 +198,14 @@ export default function AuthPage() {
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));
 
+      setTransitionInfo({
+        mode: "login",
+        userName: data.user?.name || "",
+      });
+      setIsTransitioning(true);
+      setToken?.(data.token);
       setUser(data.user);
+      router.prefetch("/dashboard");
       toast.success("Welcome back!");
     } catch (err) {
       toast.error(err.message);
@@ -186,6 +217,16 @@ export default function AuthPage() {
 
   const copy = SHOWCASE_COPY[mode];
   const strength = getPasswordStrength(password);
+
+  if (isTransitioning) {
+    return (
+      <DashboardTransition
+        mode={transitionInfo.mode}
+        userName={transitionInfo.userName}
+        onComplete={handleTransitionComplete}
+      />
+    );
+  }
 
   return (
     <div className="relative min-h-screen flex items-center justify-center px-3 pt-14 pb-5 sm:p-6 lg:p-10 overflow-hidden">
