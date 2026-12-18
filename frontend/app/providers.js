@@ -11,8 +11,9 @@ import Footer from "../components/Footer";
 export default function ClientProviders({ children }) {
   const pathname = usePathname();
 
-  const hideNavbar = pathname === "/" || pathname === "/login";
-  const noPadding = pathname === "/" || pathname === "/login";
+  const isAuthPage = pathname === "/login" || pathname === "/signup";
+  const hideNavbar = pathname === "/" || isAuthPage;
+  const noPadding = pathname === "/" || isAuthPage;
 
   return (
     <AuthProvider>
@@ -20,7 +21,7 @@ export default function ClientProviders({ children }) {
       <AmbientBackground />
 
       {/* 🌗 Floating Theme Toggle (only on pages without Navbar/Landing header) */}
-      {pathname === "/login" && (
+      {isAuthPage && (
         <div className="fixed top-4 right-4 sm:top-6 sm:right-6 z-[60]">
           <ThemeToggle />
         </div>
